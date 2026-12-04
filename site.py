@@ -1198,7 +1198,7 @@ def person_json_ld():
                        "Mandatory breach disclosure", "Broadband markets",
                        "Customer retention analytics"],
         "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
-                               ORCID_URL, SSRN_URL) if u],
+                               ORCID_URL, SSRN_URL, FIRM_URL) if u],
     }
     if not person["jobTitle"]:
         del person["jobTitle"]
