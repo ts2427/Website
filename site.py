@@ -81,6 +81,13 @@ RESEARCH_EMAIL = "ts2427@jagmail.southalabama.edu"
 # Address on my own domain; shown as a second contact line while non-empty.
 PROFESSIONAL_EMAIL = "timothy@thresholddatasciences.com"
 
+# Where the contact FORM delivers. School address for now, by choice.
+# BEFORE GRADUATION: switch this to the new academic address (or
+# PROFESSIONAL_EMAIL). A FormSubmit form posting to a closed inbox fails
+# silently. Any change triggers FormSubmit's one-time activation email to the
+# new address (click it, or nothing is delivered).
+FORM_EMAIL = RESEARCH_EMAIL
+
 FIRM_NAME = "Threshold Data Sciences"
 FIRM_URL = "https://thresholddatasciences.com"
 
@@ -357,7 +364,7 @@ SITE = {
     # Where the contact form posts (FormSubmit). Leave blank to use the local
     # Flask /contact route instead.
     "contact_endpoint": "https://formsubmit.co/"
-                        + (RESEARCH_EMAIL or PROFESSIONAL_EMAIL
+                        + (FORM_EMAIL or PROFESSIONAL_EMAIL
                            or "tspivey@pensacolastate.edu"),
     # Google Analytics 4 Measurement ID (looks like "G-XXXXXXXXXX"). Leave blank
     # to omit the tracking snippet entirely.
@@ -1256,7 +1263,7 @@ NAV_CSS = r"""
     }
     .nav-menu summary::-webkit-details-marker { display: none; }
     .nav-menu summary::before { content: "\2630"; font-size: 1rem; line-height: 1; }
-    .nav-menu[open] summary { color: var(--accent); border-color: var(--accent); }
+    .nav-menu[open] summary { color: var(--accent-text); border-color: var(--accent); }
     .nav-menu[open] summary::before { content: "\2715"; }
     .nav-menu ul {
       position: absolute; right: 0; top: calc(100% + .5rem); min-width: 200px;
@@ -1267,7 +1274,7 @@ NAV_CSS = r"""
       display: block; padding: .7rem 1.2rem; font-size: .95rem; font-weight: 500;
       color: var(--text); text-decoration: none;
     }
-    .nav-menu a:hover, .nav-menu a:focus { color: var(--accent); background: var(--sand); }
+    .nav-menu a:hover, .nav-menu a:focus { color: var(--accent-text); background: var(--sand); }
     @media (max-width: 767px) {
       .nav-links { display: none; }
       .nav-menu { display: block; }
@@ -1614,6 +1621,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       --blue:   #223b52;          /* deep navy secondary */
       --accent: #b8970a;          /* gold */
       --accent-lit: #e2c84b;      /* lit gold */
+      --accent-text: #7a6304;     /* gold for text on light backgrounds: 5.8:1 on white (#b8970a is 2.8:1) */
       --light:  #f8f2dc;          /* pale gold tint */
       --sand:   #f4f2ed;
       --text:   #16222d;
@@ -1659,7 +1667,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       text-decoration: none; font-size: .875rem; font-weight: 500;
       color: var(--muted); transition: color .2s;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--accent-text); }
 {{ nav_css | safe }}
     /* HERO */
     #hero {
@@ -1725,7 +1733,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .container { max-width: 1100px; margin: 0 auto; }
     .section-label {
       font-size: .72rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: .6rem;
+      text-transform: uppercase; color: var(--accent-text); margin-bottom: .6rem;
     }
     .section-title {
       font-family: 'Playfair Display', serif;
@@ -1752,7 +1760,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       display: block;
     }
     .about-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: .25rem; }
-    .about-role { font-size: .85rem; color: var(--accent); font-weight: 600; margin-bottom: .2rem; }
+    .about-role { font-size: .85rem; color: var(--accent-text); font-weight: 600; margin-bottom: .2rem; }
     .about-school { font-size: .82rem; color: var(--muted); }
     .about-second-role { font-size: .78rem; color: var(--muted); font-style: italic; margin: .3rem 0 .75rem; padding-top: .3rem; border-top: 1px solid var(--border); }
     .about-stat-row {
@@ -1766,7 +1774,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       display: flex; align-items: center; gap: .6rem;
       font-size: .83rem; color: var(--muted); text-decoration: none; transition: color .2s;
     }
-    .about-link:hover { color: var(--accent); }
+    .about-link:hover { color: var(--accent-text); }
     .about-link svg { width: 14px; flex-shrink: 0; }
     .about-bio p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin-bottom: 1rem; }
     .about-bio p:last-child { margin-bottom: 0; }
@@ -1796,7 +1804,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border);
       font-size: .88rem; color: var(--muted);
     }
-    .stream-related a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .stream-related a { color: var(--accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
     .stream-related a:hover { text-decoration: underline; }
     .paper-list { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
     .paper-title { font-size: .98rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
@@ -1821,7 +1829,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     .essay-featured { border-left: 4px solid var(--accent); }
     .essay-head { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .5rem; }
-    .essay-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .essay-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
     .essay-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; line-height: 1.35; color: var(--navy); }
     .essay-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
     .essay-abstract { font-size: .92rem; color: var(--muted); margin-top: .6rem; max-width: 780px; }
@@ -1845,7 +1853,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     #applied { background: var(--sand); }
 
     /* PAPER LABELS */
-    .pub-journal { font-size: .82rem; color: var(--accent); font-style: italic; margin-top: .15rem; }
+    .pub-journal { font-size: .82rem; color: var(--accent-text); font-style: italic; margin-top: .15rem; }
     .pub-type {
       display: inline-block; font-size: .7rem; font-weight: 700;
       letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
@@ -1856,7 +1864,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     #references { background: var(--white); }
     .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
     .ref-card { background: var(--sand); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
-    .ref-card a { color: var(--accent); text-decoration: none; }
+    .ref-card a { color: var(--accent-text); text-decoration: none; }
 
     /* TALKS & AWARDS */
     #talks { background: var(--sand); }
@@ -1874,10 +1882,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     .service-item { margin-bottom: 1.1rem; }
     .service-item:last-child { margin-bottom: 0; }
     .service-role { font-size: .92rem; font-weight: 600; color: var(--navy); }
-    .service-role em { color: var(--accent); }
+    .service-role em { color: var(--accent-text); }
     .service-years {
       font-size: .72rem; font-weight: 700; letter-spacing: .05em;
-      color: var(--accent); text-transform: uppercase; margin: .15rem 0 .3rem;
+      color: var(--accent-text); text-transform: uppercase; margin: .15rem 0 .3rem;
     }
     .service-item p { font-size: .82rem; color: var(--muted); line-height: 1.6; }
 
@@ -1902,7 +1910,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     .institution-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); }
     .institution-role { font-size: .85rem; color: var(--muted); margin-top: .1rem; }
-    .institution-years { font-size: .78rem; color: var(--accent); font-weight: 700; letter-spacing: .04em; margin: .2rem 0 .9rem; text-transform: uppercase; }
+    .institution-years { font-size: .78rem; color: var(--accent-text); font-weight: 700; letter-spacing: .04em; margin: .2rem 0 .9rem; text-transform: uppercase; }
     .institution-courses { display: flex; flex-direction: column; gap: .5rem; }
     .institution-courses span {
       font-size: .92rem; background: var(--white); border: 1px solid var(--border);
@@ -1946,10 +1954,10 @@ TEMPLATE = r"""<!DOCTYPE html>
       background: var(--white); border: 1px solid var(--border);
       border-radius: 10px; display: flex; align-items: center; justify-content: center;
     }
-    .contact-icon svg { width: 18px; color: var(--accent); }
+    .contact-icon svg { width: 18px; color: var(--accent-text); }
     .contact-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .2rem; }
     .contact-value { font-size: .95rem; color: var(--navy); font-weight: 500; }
-    .contact-value a { color: var(--accent); text-decoration: none; }
+    .contact-value a { color: var(--accent-text); text-decoration: none; }
     .contact-form {
       background: var(--white); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow);
@@ -2491,6 +2499,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       --blue:   #223b52;
       --accent: #b8970a;
       --accent-lit: #e2c84b;
+      --accent-text: #7a6304;
       --light:  #f8f2dc;
       --sand:   #f4f2ed;
       --text:   #16222d;
@@ -2536,7 +2545,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       text-decoration: none; font-size: .875rem; font-weight: 500;
       color: var(--muted); transition: color .2s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
 {{ nav_css | safe }}
     /* BLOG HEADER BAND */
     .blog-hero {
@@ -2596,12 +2605,12 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
     }
     .post-date {
       font-size: .75rem; font-weight: 700; letter-spacing: .05em;
-      color: var(--accent); background: var(--light);
+      color: var(--accent-text); background: var(--light);
       padding: .25rem .7rem; border-radius: 6px;
     }
     .post-card h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; line-height: 1.25; margin-bottom: .55rem; }
     .post-card h2 a { color: var(--navy); text-decoration: none; }
-    .post-card h2 a:hover { color: var(--accent); }
+    .post-card h2 a:hover { color: var(--accent-text); }
     .post-card p { font-size: .92rem; color: var(--muted); line-height: 1.7; }
     .post-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.1rem; flex-wrap: wrap; gap: .75rem; }
     .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -2610,7 +2619,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       padding: .25rem .8rem; border-radius: 999px; border: 1px solid rgba(184,151,10,.3);
     }
     .read-more {
-      font-size: .84rem; font-weight: 600; color: var(--accent); text-decoration: none;
+      font-size: .84rem; font-weight: 600; color: var(--accent-text); text-decoration: none;
     }
     .read-more:hover { text-decoration: underline; }
     .empty-note { text-align: center; color: var(--muted); font-size: .95rem; }
@@ -2630,7 +2639,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       margin: 2.4rem 0 .8rem;
     }
     .post-body h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 1.9rem 0 .6rem; }
-    .post-body a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(184,151,10,.45); }
+    .post-body a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid rgba(184,151,10,.45); }
     .post-body a:hover { border-bottom-color: var(--accent); }
     .post-body blockquote {
       border-left: 3px solid var(--accent);
@@ -2660,13 +2669,13 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
     }
     .editor-note strong {
       display: block; font-size: .7rem; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: .3rem;
+      text-transform: uppercase; color: var(--accent-text); margin-bottom: .3rem;
     }
     .post-end {
       margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
     }
-    .post-end a { font-size: .88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .post-end a { font-size: .88rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
     .post-end a:hover { text-decoration: underline; }
 
     /* FOOTER (same as main page) */

@@ -1,0 +1,35 @@
+name: Check generated pages are up to date
+
+# GitHub Pages serves the committed HTML in this branch, so the files must match
+# what site.py generates. This rebuilds them and fails if anything differs,
+# ignoring only the footer's "Last updated <Month Year>" line (it follows the
+# calendar, not the content).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, same pin as the TDS repo
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0, same pin as the TDS repo
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python site.py --build
+      - name: Generated files match the commit
+        run: |
+          if ! git diff --exit-code -I 'Last updated' -- . ; then
+            echo "::error::Committed HTML is out of date. Run 'python site.py --build' and commit the result."
+            exit 1
+          fi
+      - name: No leftover export tags or placeholder text in published pages
+        run: |
+          ! grep -n -i -E 'claude:viewport|>TODO|TODO:' index.html retention-playbook.html threshold/index.html blog/*.html
