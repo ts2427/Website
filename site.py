@@ -276,7 +276,7 @@ DEGREE_WORDING = {
         "job_title": "PhD Candidate",
         "hero_line": ("PhD Candidate, Business Administration (Business Analytics) · "
                       "University of South Alabama · Mitchell College of Business"),
-        "defense_line": "Dissertation defense: January 2027",
+        "defense_line": "PhD expected May 2027 (dissertation defense January 2027)",
         "about_role": "PhD Candidate — Business Analytics",
         "footer": "PhD Candidate, University of South Alabama · Mitchell College of Business",
         "bio_first": (

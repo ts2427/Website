@@ -1,7 +1,7 @@
 # "Teaching interests": course + one-line basis.
-# intro renders above the list. Update the "(expected 2027)" wording once the
+# intro renders above the list. Update the "(expected May 2027)" wording once the
 # degree is conferred.
-intro: "Information systems and analytics courses, with the PhD in Business Analytics (expected 2027):"
+intro: "Information systems and analytics courses, with the PhD in Business Analytics (expected May 2027):"
 items:
   - course: Business Analytics / Data Analytics
     basis: MBA in Business Analytics; dissertation data pipeline
