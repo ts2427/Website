@@ -19,6 +19,15 @@ settings block at the top of `site.py`. Values starting with `TODO` render nothi
 `retention-playbook.html` is a standalone page: `site.py` serves it but does not generate it. Its
 analysis code and results live in a separate repository.
 
+Its share card, `static/retention-card.png` (1200×630, used by `og:image`), comes from
+`scripts/make_card.py`. Edit the title or byline there and rerun it if the page title changes:
+
+```
+pip install pillow
+python scripts/make_card.py               # uses Georgia from C:/Windows/Fonts
+python scripts/make_card.py --font path/to/serif.ttf   # on other systems
+```
+
 ## Before you push
 
 Commit the regenerated HTML with the change that caused it. The **Check generated pages** workflow
