@@ -10,7 +10,7 @@ committed files in `main` (custom domain in `CNAME`).
 ```
 pip install -r requirements.txt
 python site.py            # local preview at http://127.0.0.1:5000
-python site.py --build    # writes index.html, blog/ and threshold/
+python site.py --build    # writes index.html, blog/, threshold/ and sitemap.xml
 ```
 
 Content lives in `content/*.yaml` (papers, courses, applied work, service, talks, awards…) and in the

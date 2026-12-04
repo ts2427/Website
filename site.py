@@ -4,7 +4,7 @@ Timothy D. Spivey — personal / academic site. Single file, no other assets.
 
     pip install -r requirements.txt
     python site.py            # dev server at http://127.0.0.1:5000
-    python site.py --build    # writes index.html + blog/ + threshold/
+    python site.py --build    # writes index.html + blog/ + threshold/ + sitemap.xml
 
 Settings are in the CONTENT section at the top; papers, courses, teaching
 interests, applied work, service, talks and awards live in content/*.yaml.
@@ -1467,6 +1467,36 @@ def blog_feed_xml():
     )
 
 
+def sitemap_xml():
+    """Pages whose canonical URL is on this site. Leaves out /threshold/ (a
+    redirect stub) and the series posts whose canonical is the firm site.
+    No lastmod on undated pages, so the build stays byte-for-byte stable."""
+    base = SITE["base_url"]
+    urls = [(f"{base}/", ""), (f"{base}/retention-playbook", ""),
+            (f"{base}/blog/", "")]
+    for p in _published_posts():
+        v = _post_view(p)
+        if v["canonical"] == v["url"]:
+            urls.append((v["url"], p["date"]))
+    rows = "".join(
+        f"  <url><loc>{xml_escape(u)}</loc>"
+        + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n"
+        for u, d in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + rows + "</urlset>\n")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    return app.response_class(sitemap_xml(), mimetype="application/xml")
+
+
+@app.route("/robots.txt")
+def robots():
+    return send_from_directory(HERE, "robots.txt", mimetype="text/plain")
+
+
 @app.route("/")
 def index():
     return render()
@@ -1572,6 +1602,11 @@ def build():
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(content)
         print("Wrote", path)
+
+    sm = os.path.join(HERE, "sitemap.xml")
+    with open(sm, "w", encoding="utf-8") as fh:
+        fh.write(sitemap_xml())
+    print("Wrote", sm)
 
     if not SITE["contact_endpoint"]:
         print("Note: set SITE['contact_endpoint'] to a Formspree URL - the "
