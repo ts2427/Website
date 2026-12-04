@@ -406,9 +406,9 @@ ABOUT = {
         "public firms, using 1,054 public breach records from 2006 to 2025 that "
         "resolve to 489 distinct breach events.",
 
-        "His broader work follows two lines. One examines security culture: how "
-        "fear-based policies, rigid IT controls and workplace surveillance can create "
-        "the very risks they are meant to prevent. The other extends into telecom "
+        "His broader work follows two lines. One examines security culture: whether "
+        "fear-based policies, rigid IT controls and workplace surveillance create "
+        "the risks they are meant to prevent. The other extends into telecom "
         "markets: how competition from fiber and fixed wireless shapes cable "
         "incumbents’ service and networks, and how operators should decide which "
         "customers to retain.",
