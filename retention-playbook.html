@@ -81,6 +81,9 @@ section.ch { padding-block: 48px 8px; border-top: 1px solid var(--line); margin-
 .ch-head .no { font: 300 40px/1 var(--f-display); color: var(--gold); grid-row: span 2; }
 .ch-head h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.12; }
 .ch-head .claim { color: var(--ink-2); max-width: 68ch; font-size: 17px; }
+.ch-head .ch-data, .ch-head .claim { grid-column: 2; }
+.ch-head .ch-data { margin: 2px 0 0; font: 500 13px/1.4 var(--f-body); letter-spacing: .02em; color: var(--ink-2); }
+.ch-head .ch-data b { font-weight: 700; color: var(--gold); }
 .prose { max-width: 70ch; display: grid; gap: 12px; color: var(--ink-2); }
 .prose strong { color: var(--ink); }
 .panel { background: var(--surface); border: 1px solid var(--line); padding: 20px; min-width: 0; }
@@ -192,6 +195,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 1 market -->
   <section class="ch" id="market">
     <div class="ch-head"><span class="no">1</span><h2>Cable broadband has a connect problem, and retention is the lever it controls</h2>
+      <p class="ch-data"><b>Data:</b> Q3 2026 public filings; ACSI and JD Power 2026 surveys</p>
       <p class="claim">In the third quarter of 2026 the two largest US cable operators lost broadband customers while AT&amp;T added customers on fiber and fixed wireless.</p></div>
     <div class="grid3" id="mkt"></div>
     <div class="grid2">
@@ -216,6 +220,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 2 who -->
   <section class="ch" id="who">
     <div class="ch-head"><span class="no">2</span><h2>Who leaves, and which patterns hold on real data</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark); UCI Iranian Churn (real)</p>
       <p class="claim">The textbook dataset shows the familiar pattern. The real operator data agree on some of it and disagree on the rest.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">IBM teaching sample: churn rate by segment, with 95% intervals</div>
@@ -237,6 +242,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 3 when -->
   <section class="ch" id="when">
     <div class="ch-head"><span class="no">3</span><h2>When they leave, and why the usual survival chart misleads here</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark)</p>
       <p class="claim">One of the most widely used churn datasets can't support the survival curve it is usually shown with. Reading it correctly changes the story.</p></div>
     <div class="prose">
       <p>The IBM sample is a snapshot. IBM's documentation describes its churn flag two ways: customers who "left within the last month" and customers who "left this quarter." Either way, it records departures over one short window, and customers who left before that window are not in the data at all. A Kaplan–Meier curve treats every current customer's tenure as an observed history and counts only one window of departures against it, so it understates risk badly.</p>
@@ -256,6 +262,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 4 why -->
   <section class="ch" id="why">
     <div class="ch-head"><span class="no">4</span><h2>Why they leave</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample, extended release with churn reasons (fictional benchmark)</p>
       <p class="claim">Competitor offers and service experience account for more than half of stated reasons, and the mix barely changes with tenure.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Stated reasons, grouped (<span id="rn"></span> departures, 95% intervals)</div>
@@ -270,6 +277,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 5 worth -->
   <section class="ch" id="worth">
     <div class="ch-head"><span class="no">5</span><h2>What a customer is worth depends on how you model retention</h2>
+      <p class="ch-data"><b>Parameters:</b> assumed, not estimated</p>
       <p class="claim">Two models that agree on first-year retention can disagree by a quarter on lifetime value.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Share of a new cohort still active, by month</div>
@@ -290,6 +298,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 6 contact -->
   <section class="ch" id="contact">
     <div class="ch-head"><span class="no">6</span><h2>Who to contact: calibrate first, then judge models by profit</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark); UCI Iranian Churn (real); Cell2Cell (real US wireless carrier)</p>
       <p class="claim">A model's ranking skill is not the decision. The decision needs honest probabilities and an explicit profit rule.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Model performance on three datasets (out-of-fold)</div>
@@ -329,6 +338,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 7 save -->
   <section class="ch" id="save">
     <div class="ch-head"><span class="no">7</span><h2>Who to save: risk is not the same as responsiveness</h2>
+      <p class="ch-data"><b>Data:</b> Hillstrom e-mail test (real, randomized; retail, not telecom)</p>
       <p class="claim">The customers most likely to leave are not always the ones an offer changes. That takes a randomized test to see.</p></div>
     <div class="prose">
       <p>Field experiments in retention have found that targeting by predicted risk can be ineffective, because the riskiest customers are not necessarily the most persuadable<sup><a href="#r7">7</a></sup>. Some outreach backfires: in one mobile carrier experiment, customers sent a well-meant plan recommendation churned at 10% over three months, against 6% in the untouched control group<sup><a href="#r8">8</a></sup>. Uplift models target the change an offer causes, not the risk itself<sup><a href="#r12">12</a></sup>.</p>
@@ -353,6 +363,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 8 locks -->
   <section class="ch" id="lock">
     <div class="ch-head"><span class="no">8</span><h2>Price locks: the break-even rule</h2>
+      <p class="ch-data"><b>Parameters:</b> your inputs</p>
       <p class="claim">A price guarantee pays only if it cuts churn by more than it cuts revenue per customer.</p></div>
     <div class="grid2">
       <div class="prose">
@@ -380,6 +391,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 9 responsibly -->
   <section class="ch" id="responsibly">
     <div class="ch-head"><span class="no">9</span><h2>Using this responsibly</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark)</p>
       <p class="claim">Removing sensitive attributes from a model changed who gets contacted only modestly. Audit who gets contacted, not just what goes into the model.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Who a top-20% contact list reaches (IBM sample)</div>
