@@ -4,8 +4,9 @@
   text: >-
     A public-data retention playbook for broadband. It follows churn analysis
     through to the targeting decision: calibrated models, profit-based contact
-    rules, uplift on a randomized experiment, and a fairness audit, with
-    findings checked against operators' public disclosures.
+    rules, uplift on a randomized experiment, and a fairness audit, with the
+    main findings checked against real operator data or a randomized experiment
+    where public data allow.
   cta_label: Open the playbook
   cta_href: retention-playbook.html
 
