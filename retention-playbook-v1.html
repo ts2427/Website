@@ -3,19 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Broadband Retention Playbook</title>
+<title>Who leaves, who to save, and what it costs | Timothy D. Spivey</title>
 <link rel="canonical" href="https://timothydspivey.com/retention-playbook">
 <meta name="robots" content="noindex">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d1b2a">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Most churn analysis stops at a risk score. This piece follows the decision all the way through, from who is likely to leave to whom it pays to contact.">
+<meta name="author" content="Timothy D. Spivey">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who leaves, who to save, and what it costs">
+<meta property="og:description" content="Most churn analysis stops at a risk score. This piece follows the decision all the way through, from who is likely to leave to whom it pays to contact.">
+<meta property="og:url" content="https://timothydspivey.com/retention-playbook">
+<meta property="og:image" content="https://timothydspivey.com/static/retention-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who leaves, who to save, and what it costs, by Timothy D. Spivey">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Who leaves, who to save, and what it costs",
+  "description": "Most churn analysis stops at a risk score. This piece follows the decision all the way through, from who is likely to leave to whom it pays to contact.",
+  "image": "https://timothydspivey.com/static/retention-card.png",
+  "datePublished": "2026-11",
+  "author": {"@type": "Person", "name": "Timothy D. Spivey", "url": "https://timothydspivey.com"},
+  "mainEntityOfPage": "https://timothydspivey.com/retention-playbook"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one reading column of numbered chapters; each chapter = claim, exhibit, what it means. Navy + gold per the Threshold Data Sciences identity. */
 :root {
   --bg: #f6f4ee; --surface: #ffffff; --ink: #0d1b2a; --ink-2: #3b4757; --muted: #6b7482; --line: #dcd8cc; --line-2: #ebe8df;
-  --navy: #0d1b2a; --gold: #9a7d06; --gold-soft: rgba(184,151,10,.14); --on-navy: #f4f1e6; --on-navy-2: #c9c2a8;
+  --navy: #0d1b2a; --gold: #7a6304; --gold-soft: rgba(184,151,10,.14); --on-navy: #f4f1e6; --on-navy-2: #c9c2a8;
   --s1: #1f5fa8; --s2: #c2571a; --s3: #2f8a5b; --s4: #7a6a9e; --s1-soft: rgba(31,95,168,.14); --s2-soft: rgba(194,87,26,.16);
   --good: #2f8a5b; --bad: #b8322f;
   --f-display: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -75,6 +97,9 @@ section.ch { padding-block: 48px 8px; border-top: 1px solid var(--line); margin-
 .ch-head .no { font: 300 40px/1 var(--f-display); color: var(--gold); grid-row: span 2; }
 .ch-head h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.12; }
 .ch-head .claim { color: var(--ink-2); max-width: 68ch; font-size: 17px; }
+.ch-head .ch-data, .ch-head .claim { grid-column: 2; }
+.ch-head .ch-data { margin: 2px 0 0; font: 500 13px/1.4 var(--f-body); letter-spacing: .02em; color: var(--ink-2); }
+.ch-head .ch-data b { font-weight: 700; color: var(--gold); }
 .prose { max-width: 70ch; display: grid; gap: 12px; color: var(--ink-2); }
 .prose strong { color: var(--ink); }
 .panel { background: var(--surface); border: 1px solid var(--line); padding: 20px; min-width: 0; }
@@ -164,7 +189,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
 </style>
 </head>
 <body>
-<div role="note" style="background:#0d1b2a;color:#fff;padding:12px 20px;font:500 15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center">Archived: version 1 (IBM sample data), archived 25 Nov 2026. <a href="/retention-playbook" style="color:#ffd27a;font-weight:600">See the current version →</a></div>
+<div role="note" style="background:#0d1b2a;color:#fff;padding:12px 20px;font:500 15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center">Archived: version 1 (IBM sample data), live until 7 Dec 2026. <a href="/retention-playbook" style="color:#ffd27a;font-weight:600">See the current version →</a></div>
 
 <header class="mast">
   <div class="wrap">
@@ -173,7 +198,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
     <h1>Who leaves, who to save, and <em>what it costs</em></h1>
     <p class="lede">Most churn analysis stops at a risk score. This piece follows the decision all the way through, from who is likely to leave to whom it pays to contact. It rebuilds the standard analysis on four public datasets, fixes the places where the usual charts mislead, and shows what changes when every probability is calibrated and every list is judged by profit.</p>
     <p class="lede" style="font-size:15px">Why public and partly fictional data? No operator publishes customer-level records, for privacy and legal reasons. So the methods are shown on a standard public teaching dataset, and the main findings are checked against real operator data or a randomized experiment wherever public data allow. <a href="#data-why" style="color:#e2c84b">How the data were chosen</a>.</p>
-    <div class="byline"><span>By <b>Timothy D. Spivey</b></span><span>Threshold Data Sciences</span><span>November 2026</span><span>Independent analysis of public data</span></div>
+    <div class="byline"><span>By <b>Timothy D. Spivey</b></span><span>Threshold Data Sciences</span><span>November 2026</span><span>Independent analysis of public data; no employer data used.</span></div>
     <nav class="toc" aria-label="Chapters"><a href="#market">The market</a><a href="#who">Who</a><a href="#when">When</a><a href="#why">Why</a><a href="#worth">Worth</a><a href="#contact">Contact</a><a href="#save">Save</a><a href="#lock">Price locks</a><a href="#responsibly">Responsibly</a><a href="#methods">Methods</a></nav>
   </div>
 </header>
@@ -187,6 +212,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 1 market -->
   <section class="ch" id="market">
     <div class="ch-head"><span class="no">1</span><h2>Cable broadband has a connect problem, and retention is the lever it controls</h2>
+      <p class="ch-data"><b>Data:</b> Q3 2026 public filings; ACSI and JD Power 2026 surveys</p>
       <p class="claim">In the third quarter of 2026 the two largest US cable operators lost broadband customers while AT&amp;T added customers on fiber and fixed wireless.</p></div>
     <div class="grid3" id="mkt"></div>
     <div class="grid2">
@@ -211,6 +237,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 2 who -->
   <section class="ch" id="who">
     <div class="ch-head"><span class="no">2</span><h2>Who leaves, and which patterns hold on real data</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark); UCI Iranian Churn (real)</p>
       <p class="claim">The textbook dataset shows the familiar pattern. The real operator data agree on some of it and disagree on the rest.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">IBM teaching sample: churn rate by segment, with 95% intervals</div>
@@ -232,6 +259,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 3 when -->
   <section class="ch" id="when">
     <div class="ch-head"><span class="no">3</span><h2>When they leave, and why the usual survival chart misleads here</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark)</p>
       <p class="claim">One of the most widely used churn datasets can't support the survival curve it is usually shown with. Reading it correctly changes the story.</p></div>
     <div class="prose">
       <p>The IBM sample is a snapshot. IBM's documentation describes its churn flag two ways: customers who "left within the last month" and customers who "left this quarter." Either way, it records departures over one short window, and customers who left before that window are not in the data at all. A Kaplan–Meier curve treats every current customer's tenure as an observed history and counts only one window of departures against it, so it understates risk badly.</p>
@@ -251,6 +279,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 4 why -->
   <section class="ch" id="why">
     <div class="ch-head"><span class="no">4</span><h2>Why they leave</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample, extended release with churn reasons (fictional benchmark)</p>
       <p class="claim">Competitor offers and service experience account for more than half of stated reasons, and the mix barely changes with tenure.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Stated reasons, grouped (<span id="rn"></span> departures, 95% intervals)</div>
@@ -265,6 +294,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 5 worth -->
   <section class="ch" id="worth">
     <div class="ch-head"><span class="no">5</span><h2>What a customer is worth depends on how you model retention</h2>
+      <p class="ch-data"><b>Parameters:</b> assumed, not estimated</p>
       <p class="claim">Two models that agree on first-year retention can disagree by a quarter on lifetime value.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Share of a new cohort still active, by month</div>
@@ -285,6 +315,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 6 contact -->
   <section class="ch" id="contact">
     <div class="ch-head"><span class="no">6</span><h2>Who to contact: calibrate first, then judge models by profit</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark); UCI Iranian Churn (real); Cell2Cell (real US wireless carrier)</p>
       <p class="claim">A model's ranking skill is not the decision. The decision needs honest probabilities and an explicit profit rule.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Model performance on three datasets (out-of-fold)</div>
@@ -324,6 +355,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 7 save -->
   <section class="ch" id="save">
     <div class="ch-head"><span class="no">7</span><h2>Who to save: risk is not the same as responsiveness</h2>
+      <p class="ch-data"><b>Data:</b> Hillstrom e-mail test (real, randomized; retail, not telecom)</p>
       <p class="claim">The customers most likely to leave are not always the ones an offer changes. That takes a randomized test to see.</p></div>
     <div class="prose">
       <p>Field experiments in retention have found that targeting by predicted risk can be ineffective, because the riskiest customers are not necessarily the most persuadable<sup><a href="#r7">7</a></sup>. Some outreach backfires: in one mobile carrier experiment, customers sent a well-meant plan recommendation churned at 10% over three months, against 6% in the untouched control group<sup><a href="#r8">8</a></sup>. Uplift models target the change an offer causes, not the risk itself<sup><a href="#r12">12</a></sup>.</p>
@@ -348,6 +380,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 8 locks -->
   <section class="ch" id="lock">
     <div class="ch-head"><span class="no">8</span><h2>Price locks: the break-even rule</h2>
+      <p class="ch-data"><b>Parameters:</b> your inputs</p>
       <p class="claim">A price guarantee pays only if it cuts churn by more than it cuts revenue per customer.</p></div>
     <div class="grid2">
       <div class="prose">
@@ -375,6 +408,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; display
   <!-- 9 responsibly -->
   <section class="ch" id="responsibly">
     <div class="ch-head"><span class="no">9</span><h2>Using this responsibly</h2>
+      <p class="ch-data"><b>Data:</b> IBM Telco sample (fictional benchmark)</p>
       <p class="claim">Removing sensitive attributes from a model changed who gets contacted only modestly. Audit who gets contacted, not just what goes into the model.</p></div>
     <div class="grid2">
       <div class="panel"><div class="panel-title">Who a top-20% contact list reaches (IBM sample)</div>

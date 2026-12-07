@@ -140,8 +140,8 @@ KIND_LABELS = {
 # Optional "Related" link under a research stream.
 STREAM_RELATED = {
     "broadband": {
-        "text": ("Related: a retention playbook for broadband operators, using public "
-                 "telecom churn data and a randomized e-mail experiment."),
+        "text": ("Related: a pre-registered retention playbook for broadband operators, "
+                 "built on real public churn data."),
         "label": "Open the playbook",
         "href": "retention-playbook.html",
     },

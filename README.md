@@ -25,9 +25,9 @@ share card, Article JSON-LD) and copies its charts to `static/retention-playbook
 python scripts/build_playbook_page.py --source ../retention-playbook/docs/review_draft/index.html \n    --charts ../retention-playbook/results/figures/svg
 ```
 
-Version 1 (IBM sample data, tag `playbook-v1`) is archived at `retention-playbook-v1.html`: the tagged file
-unchanged except for an archive banner and `noindex`; its canonical link points to the current page, and the
-sitemap lists only the current page.
+Version 1 (IBM sample data) is archived at `retention-playbook-v1.html`: the last live v1 (as on `main` before
+v2; frozen earlier as tag `playbook-v1`), unchanged except for an archive banner and `noindex`; its canonical
+link points to the current page, and the sitemap lists only the current page.
 
 Its share card, `static/retention-card.png` (1200×630, used by `og:image`), comes from
 `scripts/make_card.py`. Edit the title or byline there and rerun it if the page title changes:
