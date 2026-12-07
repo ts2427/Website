@@ -145,6 +145,9 @@ def build(source: Path, charts: Path) -> dict:
     if missing:
         raise SystemExit(f"build_playbook_page: charts not found in {charts}: {missing}")
     page = page.replace('src="figs/', f'src="{CHART_URL}')
+    page = page.replace('href="figs/', f'href="{CHART_URL}')      # "Open full size" links to the same SVGs
+    if 'figs/' in page:
+        raise SystemExit("build_playbook_page: a figs/ path was left unrewritten")
     if CHART_DIR.exists():
         shutil.rmtree(CHART_DIR)
     CHART_DIR.mkdir(parents=True)

@@ -130,14 +130,14 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
 
 <style>
 .hero{background:var(--navy);color:#eef3f8}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,40px);align-items:center}.hero figure{width:100%;max-width:900px;margin-inline:auto}
 .kick{color:#9fb7cf;font-size:14px;margin:0 0 12px}
 .hero h1{font-size:clamp(32px,4.4vw,50px);color:#fff}
 .hero .lede{color:#c9d6e3;font-size:17px;margin:18px 0 22px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .fig-k{border-top:2px solid #2c4560;padding-top:10px}
 .fig-k b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
-.fig-k span{font-size:13.5px;color:#a9bbcd;line-height:1.4;display:block;margin-top:4px}
+.fig-k>span{font-size:13.5px;color:#a9bbcd;line-height:1.4;display:block;margin-top:4px}
 .fig-k.hot b{color:#ffb38a;white-space:normal;font-size:clamp(18px,1.9vw,22px)}
 .card{background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.18)}
 .card img{display:block;width:100%;height:auto}
@@ -150,6 +150,7 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
    <p class="kick">Timothy D. Spivey · Threshold Data Sciences · Version 2, December 2026</p>
    <h1>Who leaves, who to save, and what it costs</h1>
    <p class="lede">Proactive save calls break even near <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span> per save, unless the call itself pushes customers out.</p>
+   <p class="short-link"><a href="#short-version">Short on time? Read the short version.</a></p>
    <div class="figs">
     <div class="fig-k"><b data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</b><span>value of a save at which outreach starts paying (GBM, <span data-r="config.us_rate_low" data-fmt="pct2">1.25%</span> monthly churn, no backfire; exploratory)</span></div>
     <div class="fig-k hot"><b data-r="page.contact_share.tile">Under 1%</b><span>of customers worth calling if contact adds <span data-r="config.backfire_pp.one" data-fmt="{:g}">1</span> point of churn, even at a <span data-r="page.grid_max" data-fmt="usd0">$3,000</span> save (exploratory)</span></div>
@@ -158,8 +159,8 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
    </div>
   </div>
   <figure style="margin:0">
-   <div class="card"><img src="/static/retention-playbook/ch6_value_of_save_backfire.svg" alt="Campaign profit per 1,000 customers against the value of a save, for backfire of 0, 0.5 and 1 percentage points. Profit rises steeply with no backfire and stays near zero with 1 point of backfire."></div>
-   <figcaption class="cap">Exploratory model on a 2002-era US wireless dataset, recalibrated to <span data-r="benchmarks.kagan.q3_2025" data-fmt="pct2">1.25%</span> monthly churn. If contact adds half a point of churn, break-even rises to about <span data-r="page.backfire.b05">$1,560</span>; at one point, fewer than <span data-r="page.contact_share.one_in">1 in 100</span> customers are worth calling. <span style="opacity:.8">(§10 D10. Backfire = extra churn caused among contacted customers who would have stayed.)</span></figcaption>
+   <div class="card"><a href="/static/retention-playbook/ch6_value_of_save_backfire.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch6_value_of_save_backfire.svg" alt="Campaign profit per 1,000 customers against the value of a save, for backfire of 0, 0.5 and 1 percentage points. Profit rises steeply with no backfire and stays near zero with 1 point of backfire."></a></div>
+   <figcaption class="cap">Exploratory model on a 2002-era US wireless dataset, recalibrated to <span data-r="benchmarks.kagan.q3_2025" data-fmt="pct2">1.25%</span> monthly churn. If contact adds half a point of churn, break-even rises to about <span data-r="page.backfire.b05">$1,560</span>; at one point, fewer than <span data-r="page.contact_share.one_in">1 in 100</span> customers are worth calling. <span style="opacity:.8">(§10 D10. Backfire = extra churn caused among contacted customers who would have stayed.)</span> <a href="/static/retention-playbook/ch6_value_of_save_backfire.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption>
   </figure>
  </div>
 </header>
@@ -167,6 +168,9 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
 <style>
 .prose p{margin:0 0 14px}
 .prose p.sowhat{font-weight:600}
+.plain{background:var(--soft);border-radius:8px;padding:12px 16px;margin:14px 0 0;max-width:68ch}.plain h3{font-size:15px;font-weight:600;margin:0 0 6px}.plain p{margin:0}
+.short{padding-left:20px;max-width:70ch;font-size:17px}.short li{margin:8px 0}
+.short-link{margin:10px 0 0;font-size:15px}.short-link a{color:inherit;text-decoration:underline}
 .prose{margin-top:22px}
 </style>
 <section class="band ch" id="intro"><div class="wrap prose">
@@ -185,7 +189,7 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
 @media(max-width:900px){.nav{position:static}}
 </style>
 <nav class="nav" aria-label="Chapters"><div class="scroll">
- <a href="#intro">Introduction</a><a href="#market">Market</a><a href="#who">Who leaves</a><a href="#when">When</a><a href="#why">Why</a><a href="#worth">Worth</a><a href="#contact">Who to contact</a><a href="#save">Who to save</a><a href="#locks">Price locks</a><a href="#fair">Responsibly</a><a href="#together">Putting it together</a><a href="#bridge">Does this apply?</a><a href="#rules">Regulation</a><a href="#methods">Data and methods</a><a href="#closing">Closing</a><a href="#open">Open items</a><a href="#references">References</a>
+ <a href="#intro">Introduction</a><a href="#market">Market</a><a href="#who">Who leaves</a><a href="#when">When</a><a href="#why">Why</a><a href="#worth">Worth</a><a href="#contact">Who to contact</a><a href="#save">Who to save</a><a href="#locks">Price locks</a><a href="#fair">Responsibly</a><a href="#together">Putting it together</a><a href="#bridge">Does this apply?</a><a href="#rules">Regulation</a><a href="#methods">Data and methods</a><a href="#closing">Closing</a><a href="#short-version">Short version</a><a href="#references">References</a>
 </div></nav>
 
 <style>
@@ -196,7 +200,7 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
 .find{font:600 clamp(18px,2vw,21px)/1.35 "Inter Tight",sans-serif;margin:10px 0 18px;max-width:60ch}
 .chip{display:inline-block;font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0;max-width:100%;white-space:normal}
 .chip.c{border-color:#2f7a4f;color:light-dark(#22603c,#7fd1a2)}.chip.x{border-color:#b7791f;color:light-dark(#8a5a12,#f0c070)}.chip.r{border-color:#3b6ea5;color:light-dark(#2b5a8c,#9cc3ee)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:18px}.grid>*{width:100%;max-width:900px;margin-inline:auto}.card>a{display:block}.enlarge{white-space:nowrap}
 .grid.one{grid-template-columns:minmax(0,1fr)}
 figure{margin:0}
 .ch .card{box-shadow:0 0 0 1px var(--line)}
@@ -212,8 +216,8 @@ figure{margin:0}
  <p class="find">US evidence first: at Frontier, churn on the older copper service rose in each third quarter from 2023 to 2025 while fiber held steady.</p>
  <span class="chip">Descriptive</span><span class="chip c">Confirmatory H1 pending (hand-coding)</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch6_us_churn_benchmarks.svg" alt="Frontier consumer monthly churn by quarter, Q1 2023 to Q3 2025, fiber versus copper, with a same-quarter comparison panel."></div>
-  <figcaption>Frontier 10-Q and 10-K filings, verified word for word. Q4 2023 is derived from the annual average (hollow). The series ends with the Q3 2025 10-Q: Verizon completed its acquisition of Frontier in January 2026 (<a class="cite" href="#ref-frontier2026merger" data-cite="frontier2026merger">8-K</a>).</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch6_us_churn_benchmarks.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch6_us_churn_benchmarks.svg" alt="Frontier consumer monthly churn by quarter, Q1 2023 to Q3 2025, fiber versus copper, with a same-quarter comparison panel."></a></div>
+  <figcaption>Frontier 10-Q and 10-K filings, verified word for word. Q4 2023 is derived from the annual average (hollow). The series ends with the Q3 2025 10-Q: Verizon completed its acquisition of Frontier in January 2026 (<a class="cite" href="#ref-frontier2026merger" data-cite="frontier2026merger">8-K</a>). <a href="/static/retention-playbook/ch6_us_churn_benchmarks.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
   <ul class="facts">
    <li>Q3 copper churn: <b><span data-r="benchmarks.frontier.copper.q3_2023" data-fmt="pct2">2.18%</span> → <span data-r="benchmarks.frontier.copper.q3_2024" data-fmt="pct2">2.37%</span> → <span data-r="benchmarks.frontier.copper.q3_2025" data-fmt="pct2">2.57%</span></b> (2023–2025). Q3 fiber: <b><span data-r="benchmarks.frontier.fiber.q3_2023" data-fmt="pct2">1.47%</span> → <span data-r="benchmarks.frontier.fiber.q3_2024" data-fmt="pct2">1.49%</span> → <span data-r="benchmarks.frontier.fiber.q3_2025" data-fmt="pct2">1.41%</span></b>.</li>
    <li>Frontier's own explanation for copper, Q3 2025 10-Q (p. 39): "driven primarily by the impact of inflationary price increases" (<a class="cite" href="#ref-frontier2025q3" data-cite="frontier2025q3">Frontier 2025</a>).</li>
@@ -234,8 +238,8 @@ figure{margin:0}
  <p class="find">A complaint is the clearest warning: customers who complained churned at about <span data-r="page.complained.rate" data-fmt="pct0">83%</span>, against about <span data-r="page.not_complained.rate" data-fmt="pct0">10%</span> for those who didn't.</p>
  <span class="chip r">Replication</span><span class="chip x">Cell2Cell odds ratios exploratory</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch2_segments_complained.svg" alt="Churn rate by whether the customer complained: far higher for the small group who complained than for everyone else."></div>
-  <figcaption>UCI Iranian Churn (CC BY 4.0; <a class="cite" href="#ref-uci2020iranian" data-cite="uci2020iranian">UCI 2020</a>), n = <span data-r="data_iranian.n" data-fmt="int">2,850</span> after removing <span data-r="data_iranian.duplicates_removed" data-fmt="int">300</span> duplicates. Wilson 95% intervals.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch2_segments_complained.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch2_segments_complained.svg" alt="Churn rate by whether the customer complained: far higher for the small group who complained than for everyone else."></a></div>
+  <figcaption>UCI Iranian Churn (CC BY 4.0; <a class="cite" href="#ref-uci2020iranian" data-cite="uci2020iranian">UCI 2020</a>), n = <span data-r="data_iranian.n" data-fmt="int">2,850</span> after removing <span data-r="data_iranian.duplicates_removed" data-fmt="int">300</span> duplicates. Wilson 95% intervals. <a href="/static/retention-playbook/ch2_segments_complained.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
   <ul class="facts">
    <li>Real customer data from a mobile operator, replacing IBM's fictional sample.</li>
    <li>In the reduced model, filing a complaint carries the largest odds ratio of any driver (<span data-r="page.top_odds_ratio" data-fmt="{:.0f}">52</span>, yes vs no); call failures, at <span data-r="page.call_failures_odds_ratio" data-fmt="{:.1f}">2.1</span> per standard deviation, matter far less. Association, not cause.</li>
@@ -249,6 +253,7 @@ figure{margin:0}
   <p>A repeat truck roll is the easiest of these signals to find. Dispatch systems already track it, usually as a technician quality measure. It is rarely sent to the team that could save the account.</p>
   <p>Segment averages hide this. A base-wide churn rate blends a small, very high-risk group with a large, low-risk one, and describes neither.</p>
   <p class="sowhat">So what: flag every account with a recent repeat care call, repeat truck roll or billing dispute, and report churn for flagged and unflagged accounts separately.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>Customers who complain are the ones who leave. In this data, <span data-r="page.complained.rate" data-fmt="pct0">83%</span> of customers who complained left, against <span data-r="page.not_complained.rate" data-fmt="pct0">10%</span> who didn't. If you track one thing, track complaints and repeat problems.</p></aside>
  </div>
 </div></section>
 
@@ -257,10 +262,10 @@ figure{margin:0}
  <p class="find">A one-month snapshot says <span data-r="ch3.snapshot.rate" data-fmt="pct0">9%</span> churn. Followed for a year, <span data-r="page.lost_12m" data-fmt="pct0">39%</span> of new members are gone, most in the first months.</p>
  <span class="chip c">Confirmatory H3a–H3c</span><span class="chip x">Month-12 diagnostic exploratory</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch3_km.svg" alt="Kaplan-Meier survival of new members over 24 months: auto-renew members stay far longer than manual-renewal members."></div>
-  <figcaption>KKBox WSDM Cup 2018 (<a class="cite" href="#ref-kkbox2017" data-cite="kkbox2017">KKBox 2017</a>; academic research and education only), <span data-r="ch3.n_members" data-fmt="int">537,850</span> new monthly members.</figcaption></figure>
-  <figure><div class="card"><img src="/static/retention-playbook/ch3_hazard.svg" alt="Monthly renewal hazard by payment set-up: manual renewal starts high and falls; auto-renew starts lower and drops to a low level."></div>
-  <figcaption>Discrete-time hazard with member-level cluster-bootstrap 95% bands.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch3_km.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch3_km.svg" alt="Kaplan-Meier survival of new members over 24 months: auto-renew members stay far longer than manual-renewal members."></a></div>
+  <figcaption>KKBox WSDM Cup 2018 (<a class="cite" href="#ref-kkbox2017" data-cite="kkbox2017">KKBox 2017</a>; academic research and education only), <span data-r="ch3.n_members" data-fmt="int">537,850</span> new monthly members. <a href="/static/retention-playbook/ch3_km.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch3_hazard.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch3_hazard.svg" alt="Monthly renewal hazard by payment set-up: manual renewal starts high and falls; auto-renew starts lower and drops to a low level."></a></div>
+  <figcaption>Discrete-time hazard with member-level cluster-bootstrap 95% bands. <a href="/static/retention-playbook/ch3_hazard.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
  </div>
  <ul class="facts" style="margin-top:18px">
   <li>12-month survival <b><span data-r="ch3.survival_12m" data-fmt="pct1">60.9%</span></b>; snapshot churn <b><span data-r="ch3.snapshot.rate" data-fmt="pct1">9.0%</span></b> (n = <span data-r="ch3.snapshot.n" data-fmt="int">970,960</span>). H3c supported.</li>
@@ -274,6 +279,7 @@ figure{margin:0}
   <p>For a cable install, the lesson is the first 90 days. In one US telecom provider's billing data from 2002–2004, subscribers held on through a three-month introductory offer and many dropped service soon after it ended (<a class="cite" href="#ref-schweidel2008understanding" data-cite="schweidel2008understanding">Schweidel, Fader &amp; Bradlow 2008</a>).</p>
   <p>The first 90 days already have natural checkpoints: the install appointment, the first bill and the first service call. Each is a chance to confirm the customer got what the sale described.</p>
   <p class="sowhat">So what: put an install follow-up call and a first-bill explanation call on the retention team's list, and plan staffing from cohort survival curves, not monthly snapshots.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>Most losses happen early, and a monthly number hides it. A one-month snapshot shows <span data-r="ch3.snapshot.rate" data-fmt="pct0">9%</span>, but <span data-r="page.lost_12m" data-fmt="pct0">39%</span> of new members were gone within a year. Customers on auto-renew stay much longer, partly out of habit.</p></aside>
  </div>
 </div></section>
 
@@ -282,14 +288,15 @@ figure{margin:0}
  <p class="find">In US complaints to the FCC about internet service, billing has grown from <span data-r="page.fcc.billing_2015" data-fmt="pct0">30%</span> of complaints in <span data-r="page.fcc.first_year" data-fmt="{}">2015</span> to <span data-r="page.fcc.billing_2025" data-fmt="pct0">43%</span> in <span data-r="page.fcc.last_year" data-fmt="{}">2025</span>.</p>
  <span class="chip">Descriptive</span><span class="chip x">NTIA reasons pending (gated)</span>
  <div class="grid one">
-  <figure><div class="card"><img src="/static/retention-playbook/ch4_fcc_issue_by_year.svg" alt="Heatmap of FCC internet complaint shares by issue and year, 2015 to 2025. Billing's share rises over the period; availability peaks in 2020."></div>
-  <figcaption>FCC Consumer Complaints (<a class="cite" href="#ref-fcc_cgb_complaints" data-cite="fcc_cgb_complaints">FCC</a>), Internet form, <span data-r="page.fcc.first_year" data-fmt="{}">2015</span>–<span data-r="page.fcc.last_year" data-fmt="{}">2025</span> full years. Consumer-selected categories, not verified by the FCC; carriers not identified. Open Internet category ended after 2018.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch4_fcc_issue_by_year.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch4_fcc_issue_by_year.svg" alt="Heatmap of FCC internet complaint shares by issue and year, 2015 to 2025. Billing's share rises over the period; availability peaks in 2020."></a></div>
+  <figcaption>FCC Consumer Complaints (<a class="cite" href="#ref-fcc_cgb_complaints" data-cite="fcc_cgb_complaints">FCC</a>), Internet form, <span data-r="page.fcc.first_year" data-fmt="{}">2015</span>–<span data-r="page.fcc.last_year" data-fmt="{}">2025</span> full years. Consumer-selected categories, not verified by the FCC; carriers not identified. Open Internet category ended after 2018. <a href="/static/retention-playbook/ch4_fcc_issue_by_year.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
  </div>
  <div class="prose">
   <p>Complaints tell you what bothers customers enough to write to a regulator. They cannot tell you why any one customer left. The FCC's public complaint file holds <span data-r="ch4.fcc.total" data-fmt="int">611,849</span> informal complaints filed through the Internet form since <span data-r="page.fcc_first_month">October 2014</span> (<a class="cite" href="#ref-fcc_cgb_complaints" data-cite="fcc_cgb_complaints">FCC</a>). The FCC is explicit about the limits: the data represent information selected by the consumer, and the FCC does not verify the facts alleged. The public file does not name carriers.</p>
   <p>Read as a trend, the file is still useful. Billing's share of Internet complaints rose from <span data-r="page.fcc.billing_2015" data-fmt="pct0">30%</span> in <span data-r="page.fcc.first_year" data-fmt="{}">2015</span> to <span data-r="page.fcc.billing_2025" data-fmt="pct0">43%</span> in <span data-r="page.fcc.last_year" data-fmt="{}">2025</span>. Availability complaints peaked at <span data-r="page.fcc.availability_peak" data-fmt="pct0">40%</span> in <span data-r="page.fcc.availability_peak_year" data-fmt="{}">2020</span>; the file does not say why.</p>
   <p>The billing trend sits alongside two pricing facts. Promotional rates end, and the jump to the regular rate is the moment a bill surprises people. The FCC's broadband labels make that jump visible before purchase. In July 2026 the Commission streamlined broadband labels but kept the statutory requirement (47 U.S.C. §1753(b)(1)) to disclose whether a price is introductory and the price after it ends; its §8.1(a) amendments await OMB approval (<a class="cite" href="#ref-fcc2026labels" data-cite="fcc2026labels">FCC 26-48</a>; <a class="cite" href="#ref-usc1753" data-cite="usc1753">47 U.S.C. §1753</a>).</p>
   <p class="sowhat">So what: treat billing calls as an early warning of promotion roll-off, and check each account's next bill in the month its promotion ends.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>Billing is now the biggest reason people complain about their internet service to the FCC: <span data-r="page.fcc.billing_2015" data-fmt="pct0">30%</span> of complaints in <span data-r="page.fcc.first_year" data-fmt="{}">2015</span>, <span data-r="page.fcc.billing_2025" data-fmt="pct0">43%</span> in <span data-r="page.fcc.last_year" data-fmt="{}">2025</span>. The bill is where customers feel a price change.</p></aside>
  </div>
 </div></section>
 
@@ -298,8 +305,8 @@ figure{margin:0}
  <p class="find">Assuming everyone churns at the same rate fails the holdout test badly and undervalues the customers who stay.</p>
  <span class="chip c">Confirmatory H5a–H5c</span><span class="chip x">US translation exploratory</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch5_forecast.svg" alt="Observed survival against fitted sBG, BdW and constant-retention models over 18 months; the constant model falls well below the observed points in the holdout."></div>
-  <figcaption>KKBox, pooled 2015 cohorts (n = <span data-r="ch5.cohort_members" data-fmt="int">81,431</span>); calibration months 1–<span data-r="ch5.calibration_periods">9</span>, holdout <span data-r="page.ch5_holdout_first">10</span>–<span data-r="page.ch5_holdout_last">18</span>.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch5_forecast.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch5_forecast.svg" alt="Observed survival against fitted sBG, BdW and constant-retention models over 18 months; the constant model falls well below the observed points in the holdout."></a></div>
+  <figcaption>KKBox, pooled 2015 cohorts (n = <span data-r="ch5.cohort_members" data-fmt="int">81,431</span>); calibration months 1–<span data-r="ch5.calibration_periods">9</span>, holdout <span data-r="page.ch5_holdout_first">10</span>–<span data-r="page.ch5_holdout_last">18</span>. <a href="/static/retention-playbook/ch5_forecast.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
   <ul class="facts">
    <li>Holdout error: shifted-beta-geometric <b><span data-r="ch5.holdout_mape_pct.sbg" data-fmt="{:.1f}%">4.1%</span></b>, beta-discrete-Weibull <b><span data-r="ch5.holdout_mape_pct.bdw" data-fmt="{:.1f}%">5.7%</span></b>, constant retention <b><span data-r="ch5.holdout_mape_pct.constant" data-fmt="{:.1f}%">37.7%</span></b>.</li>
    <li>Lifetime value: <b><span data-r="ch5.clv.sbg" data-fmt="usd0">$1,162</span></b> (sBG) vs <b><span data-r="ch5.clv.constant" data-fmt="usd0">$389</span></b> (constant), at Chapter 5's registered <span data-r="ch5.clv.monthly_margin" data-fmt="usd0">$35</span> monthly margin (the synthesis base case is below).</li>
@@ -311,6 +318,7 @@ figure{margin:0}
   <p>In this data, valuing customers with a single average churn rate makes a mature base look cheaper than it is. We fit three retention models to KKBox cohorts on early months and scored them on held-out later months (holdout errors above, as mean absolute percentage error). The shifted-beta-geometric model (sBG; <a class="cite" href="#ref-fader2007project" data-cite="fader2007project">Fader &amp; Hardie 2007</a>) and the beta-discrete-Weibull (<a class="cite" href="#ref-fader2018revisited" data-cite="fader2018revisited">Fader et al. 2018</a>) tracked the holdout closely. Constant retention, the "average churn" approach, missed by a wide margin. These errors hold for this holdout only.</p>
   <p>Those errors flow into value (lifetime values above). The reason is sorting. Customers differ in their propensity to leave; the high-propensity ones leave first, so the survivors are more loyal than the average suggests. Fader and Hardie showed that ignoring this heterogeneity biases the residual value of a customer base downward (<a class="cite" href="#ref-fader2010customer" data-cite="fader2010customer">Fader &amp; Hardie 2010</a>). At US churn rates, as a scenario, the gap narrows but stays material (range above).</p>
   <p class="sowhat">So what: set the save-offer budget for a long-tenure customer from a cohort model, not from the base-wide churn rate, because that customer is worth more than the average implies.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>You can forecast how many customers you'll keep. A model that expects loyal customers to stay longer missed by about <span data-r="ch5.holdout_mape_pct.sbg" data-fmt="{:.0f}%">4%</span>; assuming a flat churn rate missed by about <span data-r="ch5.holdout_mape_pct.constant" data-fmt="{:.0f}%">38%</span>. The flat assumption also undervalues each customer, <span data-r="ch5.clv.constant" data-fmt="usd0">$389</span> against <span data-r="ch5.clv.sbg" data-fmt="usd0">$1,162</span>.</p></aside>
  </div>
 </div></section>
 
@@ -319,12 +327,12 @@ figure{margin:0}
  <p class="find">Outreach starts paying once a save is worth about <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span>, but only with a calibrated model, and only if contact doesn't backfire.</p>
  <span class="chip r">Replication (re-analysis, §10 D3)</span><span class="chip x">Value of a save, calibration tail, backfire exploratory</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch6_value_of_save_simple.svg" alt="Profit per 1,000 customers rises with the value of a save, with the break-even and its 95 percent interval marked."></div>
-  <figcaption>Gradient boosting at <span data-r="config.us_rate_low" data-fmt="pct2">1.25%</span> monthly churn: break-even <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span> (95% interval <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].lo" data-fmt="usd0">$900</span>–<span data-r="ch6.value_of_save.breakeven[gbm@1.25%].hi" data-fmt="usd0">$940</span>). Registered offer and contact cost; acceptance <span data-r="ch6.gamma_mean" data-fmt="pct0">30%</span>.</figcaption></figure>
-  <figure><div class="card"><img src="/static/retention-playbook/ch6_profit.svg" alt="Campaign profit by share contacted. Corrected probabilities show losses at every share; uncorrected probabilities wrongly show a large profit."></div>
-  <figcaption>The trap: raw probabilities from an oversampled file promise profit that the real base rate doesn't deliver.</figcaption></figure>
-  <figure><div class="card"><img src="/static/retention-playbook/ch6_reliability_tail.svg" alt="Predicted against observed churn among the customers each model would contact. Logistic regression overstates churn; gradient boosting slightly understates it."></div>
-  <figcaption>Among the customers it would contact, logistic regression predicted about <span data-r="page.logistic_tail_ratio" data-fmt="{:.1f}">1.6</span>× the churn that happened (exploratory).</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch6_value_of_save_simple.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch6_value_of_save_simple.svg" alt="Profit per 1,000 customers rises with the value of a save, with the break-even and its 95 percent interval marked."></a></div>
+  <figcaption>Gradient boosting at <span data-r="config.us_rate_low" data-fmt="pct2">1.25%</span> monthly churn: break-even <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span> (95% interval <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].lo" data-fmt="usd0">$900</span>–<span data-r="ch6.value_of_save.breakeven[gbm@1.25%].hi" data-fmt="usd0">$940</span>). Registered offer and contact cost; acceptance <span data-r="ch6.gamma_mean" data-fmt="pct0">30%</span>. <a href="/static/retention-playbook/ch6_value_of_save_simple.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch6_profit.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch6_profit.svg" alt="Campaign profit by share contacted. Corrected probabilities show losses at every share; uncorrected probabilities wrongly show a large profit."></a></div>
+  <figcaption>The trap: raw probabilities from an oversampled file promise profit that the real base rate doesn't deliver. <a href="/static/retention-playbook/ch6_profit.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch6_reliability_tail.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch6_reliability_tail.svg" alt="Predicted against observed churn among the customers each model would contact. Logistic regression overstates churn; gradient boosting slightly understates it."></a></div>
+  <figcaption>Among the customers it would contact, logistic regression predicted about <span data-r="page.logistic_tail_ratio" data-fmt="{:.1f}">1.6</span>× the churn that happened (exploratory). <a href="/static/retention-playbook/ch6_reliability_tail.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
   <ul class="facts">
    <li>Cell2Cell (Kaggle file), n = <span data-r="ch6.n" data-fmt="int">49,776</span>. AUC: gradient boosting <b><span data-r="ch6.gbm.auc.est" data-fmt="{:.3f}">0.672</span></b>, logistic <b><span data-r="ch6.logistic.auc.est" data-fmt="{:.3f}">0.606</span></b>.</li>
    <li>Break-even value of a save, gradient boosting: <b><span data-r="ch6.value_of_save.breakeven[gbm@registered].est" data-fmt="usd0">$640</span></b> (<span data-r="config.registered_churn" data-fmt="pct1">1.8%</span> churn), <b><span data-r="ch6.value_of_save.breakeven[gbm@1.41%].est" data-fmt="usd0">$820</span></b> (<span data-r="config.us_rate_high" data-fmt="pct2">1.41%</span>), <b><span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span></b> (<span data-r="config.us_rate_low" data-fmt="pct2">1.25%</span>). Exploratory.</li>
@@ -338,6 +346,7 @@ figure{margin:0}
   <p>Backfire changes the arithmetic. If the call itself raises churn among the customers who get it, the break-even climbs fast; at one point of backfire almost nobody is worth calling (scenarios above). Backfire is documented: in the South American carrier's field experiment above, plan-recommendation outreach raised three-month churn (<a class="cite" href="#ref-ascarza2016perils" data-cite="ascarza2016perils">Ascarza, Iyengar &amp; Schleicher 2016</a>). That was plan-recommendation outreach, not a save offer. Profit-based evaluation reaches the same conclusion: judge a model by campaign profit, not accuracy (<a class="cite" href="#ref-verbeke2012new" data-cite="verbeke2012new">Verbeke et al. 2012</a>; <a class="cite" href="#ref-lemmens2020managing" data-cite="lemmens2020managing">Lemmens &amp; Gupta 2020</a>).</p>
   <p>A save call is also an interruption. Calling a customer who was not planning to leave can remind them of their price, their contract end date or a competitor's offer. That is what the holdout is built to catch.</p>
   <p class="sowhat">So what: before you scale save calls, run them with a random holdout and price each save with calibrated scores.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>A churn score tells you who might leave, not whether calling them pays. A save call pays only if a saved customer is worth about <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span> or more, and only if the call doesn't push people out. If calling raises churn by even <span data-r="config.backfire_pp.one" data-fmt="{:g}">1</span> point, almost no one is worth calling.</p></aside>
  </div>
 </div></section>
 
@@ -346,8 +355,8 @@ figure{margin:0}
  <p class="find">Targeting the customers an offer can change scores higher than targeting the customers most likely to leave, at every share tested.</p>
  <span class="chip r">Replication</span><span class="chip x">Orange Belgium churn-uplift pending (gated)</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch7_policy.svg" alt="Policy value at each share treated: uplift targeting above risk targeting at each share."></div>
-  <figcaption>Hillstrom: a randomized email-marketing test, not a retention campaign (<span data-r="data_hillstrom.n" data-fmt="int">64,000</span> customers; <a class="cite" href="#ref-hillstrom2008" data-cite="hillstrom2008">Hillstrom 2008</a>). Outcome is site visits, not churn.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch7_policy.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch7_policy.svg" alt="Policy value at each share treated: uplift targeting above risk targeting at each share."></a></div>
+  <figcaption>Hillstrom: a randomized email-marketing test, not a retention campaign (<span data-r="data_hillstrom.n" data-fmt="int">64,000</span> customers; <a class="cite" href="#ref-hillstrom2008" data-cite="hillstrom2008">Hillstrom 2008</a>). Outcome is site visits, not churn. <a href="/static/retention-playbook/ch7_policy.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
   <ul class="facts">
    <li>Uplift targeting beats risk targeting at every share tested, and the paired 95% interval for the difference is above zero at each share. Difference in two-week site-visit rate, uplift minus risk, by share treated: <span data-r="config.shares.0" data-fmt="pct0">10%</span>: <span data-r="ch7.policy_value.rows.0.diff" data-fmt="pp2">+0.31 pp</span> (<span data-r="ch7.policy_value.rows.0.diff_lo" data-fmt="x100_2">0.06</span> to <span data-r="ch7.policy_value.rows.0.diff_hi" data-fmt="x100_2">0.55</span>); <span data-r="config.shares.1" data-fmt="pct0">20%</span>: <span data-r="ch7.policy_value.rows.1.diff" data-fmt="pp2">+0.54 pp</span> (<span data-r="ch7.policy_value.rows.1.diff_lo" data-fmt="x100_2">0.24</span> to <span data-r="ch7.policy_value.rows.1.diff_hi" data-fmt="x100_2">0.88</span>); <span data-r="config.shares.2" data-fmt="pct0">30%</span>: <span data-r="ch7.policy_value.rows.2.diff" data-fmt="pp2">+0.75 pp</span> (<span data-r="ch7.policy_value.rows.2.diff_lo" data-fmt="x100_2">0.41</span> to <span data-r="ch7.policy_value.rows.2.diff_hi" data-fmt="x100_2">1.13</span>); <span data-r="config.shares.3" data-fmt="pct0">50%</span>: <span data-r="ch7.policy_value.rows.3.diff" data-fmt="pp2">+1.09 pp</span> (<span data-r="ch7.policy_value.rows.3.diff_lo" data-fmt="x100_2">0.69</span> to <span data-r="ch7.policy_value.rows.3.diff_hi" data-fmt="x100_2">1.47</span>). Site visits, not churn.</li>
    <li>This is the decision Chapter 6's backfire result points to: score who responds to contact, not just who is at risk (<a class="cite" href="#ref-ascarza2018retention" data-cite="ascarza2018retention">Ascarza 2018</a>).</li>
@@ -358,6 +367,7 @@ figure{margin:0}
   <p>Risk tells you who is likely to leave. Uplift tells you whose behaviour your contact will change. Those are different lists. We illustrate the difference with the Hillstrom email experiment (<a class="cite" href="#ref-hillstrom2008" data-cite="hillstrom2008">Hillstrom 2008</a>): the retailer randomly assigned recent customers to a men's email, a women's email or no email, and tracked site visits for two weeks. The outcome is visits, not churn, so this is a method demonstration. Targeting by estimated uplift scored higher than targeting by baseline risk at every share treated that we tested (<span data-r="page.uplift_shares">10%, 20%, 30% and 50%</span>). The paired 95% interval for the difference stays above zero at every share, though at <span data-r="config.share_first" data-fmt="pct0">10%</span> treated it only just clears zero (bullet above).</p>
   <p>The retention literature reaches the same conclusion with churn data. Ascarza's field experiments found that the customers at highest risk of churning are not necessarily the best targets for proactive programs, and that programs fail less from offering the wrong incentive than from applying the wrong targeting rule (<a class="cite" href="#ref-ascarza2018retention" data-cite="ascarza2018retention">Ascarza 2018</a>). Use risk to diagnose; use uplift to decide. A churn-uplift analysis on Orange Belgium data is pending.</p>
   <p class="sowhat">So what: hold out a random slice of every retention campaign you run from now on, because you cannot estimate uplift without one.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>Call the customers a call will change, not the ones most likely to leave. In a randomized test, targeting by expected response beat targeting by risk at every level tested. (That test was email marketing; the telecom test comes in v2.1.)</p></aside>
  </div>
 </div></section>
 
@@ -366,10 +376,10 @@ figure{margin:0}
  <p class="find">How long a lock lasts barely matters on its own. If churn jumps when the lock ends, short locks become expensive.</p>
  <span class="chip">Deterministic</span><span class="chip x">Roll-off scenarios exploratory</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch8_break_even_lines.svg" alt="Break-even churn reduction rises with the forgone price increase, one line per baseline churn rate."></div>
-  <figcaption>Closed form: break-even ≈ g × (1 + d/c). At <span data-r="config.rolloff.churn" data-fmt="pct2">1.25%</span> churn, giving up a <span data-r="config.rolloff.increase" data-fmt="pct0">5%</span> increase needs churn to fall by about <span data-r="page.rolloff.no_spike" data-fmt="pct0">8%</span>.</figcaption></figure>
-  <figure><div class="card"><img src="/static/retention-playbook/ch8_rolloff.svg" alt="Break-even churn reduction by lock length for post-lock churn spikes of 1.25, 1.5 and 2 times; short locks need much larger reductions."></div>
-  <figcaption>Scenarios, not estimates. With a <span data-r="config.rolloff.spike" data-fmt="{:g}">2</span>× spike after the lock, a <span data-r="config.rolloff.lock_short" data-fmt="int">12</span>-month lock needs about <span data-r="page.rolloff.x2_12m" data-fmt="pct1">15.6%</span> vs <span data-r="page.rolloff.x2_60m" data-fmt="pct1">9.1%</span> for <span data-r="config.rolloff.lock_long" data-fmt="int">60</span> months.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch8_break_even_lines.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch8_break_even_lines.svg" alt="Break-even churn reduction rises with the forgone price increase, one line per baseline churn rate."></a></div>
+  <figcaption>Closed form: break-even ≈ g × (1 + d/c). At <span data-r="config.rolloff.churn" data-fmt="pct2">1.25%</span> churn, giving up a <span data-r="config.rolloff.increase" data-fmt="pct0">5%</span> increase needs churn to fall by about <span data-r="page.rolloff.no_spike" data-fmt="pct0">8%</span>. <a href="/static/retention-playbook/ch8_break_even_lines.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch8_rolloff.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch8_rolloff.svg" alt="Break-even churn reduction by lock length for post-lock churn spikes of 1.25, 1.5 and 2 times; short locks need much larger reductions."></a></div>
+  <figcaption>Scenarios, not estimates. With a <span data-r="config.rolloff.spike" data-fmt="{:g}">2</span>× spike after the lock, a <span data-r="config.rolloff.lock_short" data-fmt="int">12</span>-month lock needs about <span data-r="page.rolloff.x2_12m" data-fmt="pct1">15.6%</span> vs <span data-r="page.rolloff.x2_60m" data-fmt="pct1">9.1%</span> for <span data-r="config.rolloff.lock_long" data-fmt="int">60</span> months. <a href="/static/retention-playbook/ch8_rolloff.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
  </div>
  <ul class="facts" style="margin-top:18px">
   <li>US context: Charter offers guaranteed pricing for up to three years with bundles (<a class="cite" href="#ref-charter2025tenk" data-cite="charter2025tenk">Charter 10-K</a>); Comcast launched an optional five-year price guarantee for new Xfinity Internet customers on 15 April 2025 (<a class="cite" href="#ref-comcast2025guarantee" data-cite="comcast2025guarantee">Comcast 2025</a>).</li>
@@ -381,6 +391,7 @@ figure{margin:0}
   <p>To operations, a lock that ends is a scheduled event, not a surprise. The end dates sit in the billing system months ahead, and the same records that set the promotion can drive the renewal offer and the care staffing.</p>
   <p>US operators are now testing long locks. Charter's 10-K describes bundles with guaranteed pricing for up to three years (<a class="cite" href="#ref-charter2025tenk" data-cite="charter2025tenk">Charter 10-K</a>). Comcast's optional five-year guarantee for new Xfinity Internet customers started at $55 a month with no annual contract (<a class="cite" href="#ref-comcast2025guarantee" data-cite="comcast2025guarantee">Comcast 2025</a>). Nothing on this page tells you whether these locks reduced churn.</p>
   <p class="sowhat">So what: for every promotion or lock that ends next quarter, schedule the renewal offer, the price notice and the care staffing now, and measure churn in the month after it ends.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>A price lock pays if it cuts churn enough to cover the price increase you give up. At <span data-r="config.rolloff.churn" data-fmt="pct2">1.25%</span> monthly churn, giving up a <span data-r="config.rolloff.increase" data-fmt="pct0">5%</span> increase needs churn to fall about <span data-r="page.rolloff.no_spike" data-fmt="pct0">8%</span>. How long the lock lasts doesn't matter, unless customers leave in a rush when it ends.</p></aside>
  </div>
 </div></section>
 
@@ -389,8 +400,8 @@ figure{margin:0}
  <p class="find">Equal accuracy overall isn't fairness: check who a model selects and who it gets wrong, group by group.</p>
  <span class="chip r">Replication</span><span class="chip x">ACS household broadband pending (gated)</span>
  <div class="grid">
-  <figure><div class="card"><img src="/static/retention-playbook/ch9_group_metrics.svg" alt="Selection rate, true-positive rate and false-positive rate by age group, with true-positive rates suppressed for small groups."></div>
-  <figcaption>UCI Iranian Churn, model fitted without age. Rates suppressed below <span data-r="ch9.rules.tpr_min_churners">20</span> churners.</figcaption></figure>
+  <figure><div class="card"><a href="/static/retention-playbook/ch9_group_metrics.svg" target="_blank" rel="noopener" title="Open full size (new tab)"><img src="/static/retention-playbook/ch9_group_metrics.svg" alt="Selection rate, true-positive rate and false-positive rate by age group, with true-positive rates suppressed for small groups."></a></div>
+  <figcaption>UCI Iranian Churn, model fitted without age. Rates suppressed below <span data-r="ch9.rules.tpr_min_churners">20</span> churners. <a href="/static/retention-playbook/ch9_group_metrics.svg" target="_blank" rel="noopener" class="enlarge">Open full size</a></figcaption></figure>
   <ul class="facts">
    <li>Retention offers can move money from loyal customers to at-risk ones. The UK regulator measures this gap in broadband pricing (<a class="cite" href="#ref-ofcom2026pricing" data-cite="ofcom2026pricing">Ofcom (2026), Pricing and consumer engagement, Figures 27 (p. 46) and 29 (p. 48)</a>).</li>
    <li>Auto-renew likely lowers measured churn partly through inertia, which is what cancellation laws target.</li>
@@ -404,6 +415,7 @@ figure{margin:0}
   <p>A responsible save desk follows from this. Make a disconnect order as easy to place as a new connect. Tell customers what the post-promotion price will be before it arrives. Offer the best available rate to loyal customers, not only to those who threaten to leave. Audit who receives offers.</p>
   <p>The simplest audit uses data the billing system already holds: compare what long-tenured customers pay with the best rate given to customers who called to cancel in the same quarter.</p>
   <p class="sowhat">So what: check whether your save offers are paid for by higher rates on customers who never call, and if they are, offer those loyal customers the same rate.</p>
+  <aside class="plain" aria-label="In plain terms"><h3>In plain terms</h3><p>Taking age out of a model doesn't take age out of its decisions. Check who actually receives offers, and give loyal customers the same deals as those who threaten to leave.</p></aside>
  </div>
 </div></section>
 
@@ -514,6 +526,18 @@ td.dj{font-style:italic}
 .open ol{padding-left:20px;max-width:70ch}.open li{margin:6px 0}
 .refs{padding-left:20px;max-width:90ch;font-size:14.5px;overflow-wrap:anywhere}.refs li{margin:6px 0}
 </style>
+<section class="band" id="short-version"><div class="wrap">
+ <h2 style="font-size:clamp(24px,2.6vw,32px)">The short version</h2>
+ <ul class="short">
+  <li>Customers who complain leave: <span data-r="page.complained.rate" data-fmt="pct0">83%</span> against <span data-r="page.not_complained.rate" data-fmt="pct0">10%</span>.</li>
+  <li>Most customers who leave do it early: <span data-r="page.lost_12m" data-fmt="pct0">39%</span> of new members gone within a year.</li>
+  <li>Billing is the top internet complaint to the FCC: <span data-r="page.fcc.billing_2025" data-fmt="pct0">43%</span> of complaints in <span data-r="page.fcc.last_year" data-fmt="{}">2025</span>.</li>
+  <li>A save call pays only above about <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span> per saved customer, and only if it doesn't backfire.</li>
+  <li>Target the customers a call will change, not just the riskiest.</li>
+  <li>Test every retention program against a random group you don't call, before you scale it.</li>
+ </ul>
+</div></section>
+
 <section class="band open" id="open"><div class="wrap">
  <p>Coming in v2.1: Chapter 1 (operator filings) and the ACP chapter.</p>
  <p style="color:var(--mute);font-size:14px"><span data-r="config.release.current">Version 2, 7 Dec 2026.</span> <a data-r="config.release.v1_label" data-href="config.release.v1_url" href="/retention-playbook-v1">Version 1</a> <span data-r="config.release.v1_rest">(IBM sample data), live until 7 Dec 2026.</span> <a data-r="config.code.text" data-href="config.code.url">Code and aggregate results are available on request.</a></p>
