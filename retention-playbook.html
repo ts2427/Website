@@ -60,6 +60,35 @@ a.cite{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 </style>
 
 <style>
+/* Print and PDF (7 Dec 2026): Letter, 0.6in margins, footer with title, address and page number */
+@page{size:Letter;margin:0.6in;
+ @bottom-left{content:"Who leaves, who to save, and what it costs \00B7  timothydspivey.com/retention-playbook";
+   font:8.5pt Inter,system-ui,sans-serif;color:#555}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8.5pt Inter,system-ui,sans-serif;color:#555}}
+@media print{
+ :root{color-scheme:light}
+ html,body{background:#fff!important;color:#111!important}
+ body{padding-top:0!important}
+ .draft,.nav,nav.site-nav,.skip-link,footer.site-footer,.no-print,.enlarge{display:none!important}
+ .band{padding:12pt 0!important;background:#fff!important;color:#111!important;border:0!important}
+ .wrap{max-width:none!important;padding:0!important}
+ .hero,.hero *{color:#111!important;background:transparent!important}
+ .hero h1{font-size:26pt!important;margin:4pt 0!important}
+ .fig-k{border-top-color:#ccc!important}
+ .card{box-shadow:none!important;border:1px solid #ddd!important;background:#fff!important}
+ figure,.hero figure,.grid>*{width:100%!important;max-width:100%!important}
+ figure,.card,.plain,table,.facts li,.fig-k{break-inside:avoid;page-break-inside:avoid}
+ h1,h2,h3,.head,.find{break-after:avoid;page-break-after:avoid}
+ .plain{background:#f3f6f9!important;border:1px solid #dde3ea!important}
+ a{color:inherit!important;text-decoration:none!important}
+ .scroll{overflow:visible!important}
+ .scroll,table,tr{break-inside:avoid;page-break-inside:avoid}
+ .refs{padding-left:2.6em!important}
+ table{font-size:9.5pt!important} th,td{padding:3pt 5pt!important;line-height:1.3!important}
+}
+</style>
+
+<style>
 .site-nav, .site-footer, .skip-link {
   --s-navy:#0d1b2a; --s-accent:#b8970a; --s-accent-text:#7a6304; --s-sand:#f4f2ed; --s-text:#16222d;
   --s-muted:#5a6a78; --s-border:#ddd9cd; --s-white:#ffffff; --s-radius:12px; --s-shadow-lg:0 12px 48px rgba(13,27,42,.14);
@@ -150,7 +179,8 @@ footer.site-footer strong { color:rgba(255,255,255,.8); }
    <p class="kick">Timothy D. Spivey · Threshold Data Sciences · Version 2, December 2026</p>
    <h1>Who leaves, who to save, and what it costs</h1>
    <p class="lede">Proactive save calls break even near <span data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</span> per save, unless the call itself pushes customers out.</p>
-   <p class="short-link"><a href="#short-version">Short on time? Read the short version.</a></p>
+   <p class="short-link"><a href="#short-version">Short on time? Read the short version.</a>
+    <span class="no-print"> · <a href="/static/retention-playbook/Retention-Playbook-v2-Timothy-D-Spivey.pdf" download>Download PDF</a></span></p>
    <div class="figs">
     <div class="fig-k"><b data-r="ch6.value_of_save.breakeven[gbm@1.25%].est" data-fmt="usd0">$920</b><span>value of a save at which outreach starts paying (GBM, <span data-r="config.us_rate_low" data-fmt="pct2">1.25%</span> monthly churn, no backfire; exploratory)</span></div>
     <div class="fig-k hot"><b data-r="page.contact_share.tile">Under 1%</b><span>of customers worth calling if contact adds <span data-r="config.backfire_pp.one" data-fmt="{:g}">1</span> point of churn, even at a <span data-r="page.grid_max" data-fmt="usd0">$3,000</span> save (exploratory)</span></div>
@@ -540,6 +570,7 @@ td.dj{font-style:italic}
 
 <section class="band open" id="open"><div class="wrap">
  <p>Coming in v2.1: Chapter 1 (operator filings) and the ACP chapter.</p>
+ <p class="no-print"><a href="/static/retention-playbook/Retention-Playbook-v2-Timothy-D-Spivey.pdf" download>Download PDF</a> (Letter, for printing)</p>
  <p style="color:var(--mute);font-size:14px"><span data-r="config.release.current">Version 2, 7 Dec 2026.</span> <a data-r="config.release.v1_label" data-href="config.release.v1_url" href="/retention-playbook-v1">Version 1</a> <span data-r="config.release.v1_rest">(IBM sample data), live until 7 Dec 2026.</span> <a data-r="config.code.text" data-href="config.code.url">Code and aggregate results are available on request.</a></p>
  <p style="color:var(--mute);font-size:14px">Analysis built in Python from public data; no employer data. © 2026 Timothy D. Spivey.</p>
 </div></section>

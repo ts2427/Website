@@ -6,7 +6,7 @@
 The playbook repository owns the page's content and numbers (its template is prerendered from results.json).
 This script adds only what belongs to this site: the site's nav and footer (from site.py, so they match the other
 pages), Google Analytics (site.py's measurement ID), the canonical link, favicon, share card and Article JSON-LD,
-and it copies the charts the page uses to static/retention-playbook/. Rerun it after the page is rebuilt.
+and it copies the charts the page uses, and its PDF, to static/retention-playbook/. Rerun it after the page is rebuilt.
 The archived first version stays at retention-playbook-v1.html (from tag playbook-v1).
 """
 from __future__ import annotations
@@ -144,6 +144,11 @@ def build(source: Path, charts: Path) -> dict:
     missing = [n for n in used if not (charts / n).exists()]
     if missing:
         raise SystemExit(f"build_playbook_page: charts not found in {charts}: {missing}")
+    pdfs = sorted(set(re.findall(r'href="([^"/:]+\.pdf)"', page)))     # the page's PDF, built beside it
+    for name in pdfs:
+        if not (source.parent / name).exists():
+            raise SystemExit(f"build_playbook_page: {name} not found beside the source page (rebuild the page)")
+        page = page.replace(f'href="{name}"', f'href="{CHART_URL}{name}"')
     page = page.replace('src="figs/', f'src="{CHART_URL}')
     page = page.replace('href="figs/', f'href="{CHART_URL}')      # "Open full size" links to the same SVGs
     if 'figs/' in page:
@@ -153,8 +158,10 @@ def build(source: Path, charts: Path) -> dict:
     CHART_DIR.mkdir(parents=True)
     for n in used:
         shutil.copy2(charts / n, CHART_DIR / n)
+    for name in pdfs:
+        shutil.copy2(source.parent / name, CHART_DIR / name)
     OUT.write_text(page, encoding="utf-8")
-    return {"page": str(OUT.relative_to(HERE)), "charts": len(used)}
+    return {"page": str(OUT.relative_to(HERE)), "charts": len(used), "pdf": pdfs}
 
 
 if __name__ == "__main__":
