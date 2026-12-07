@@ -17,7 +17,17 @@ Content lives in `content/*.yaml` (papers, courses, applied work, service, talks
 settings block at the top of `site.py`. Values starting with `TODO` render nothing.
 
 `retention-playbook.html` is a standalone page: `site.py` serves it but does not generate it. Its
-analysis code and results live in a separate repository.
+analysis code and results live in a separate repository (`retention-playbook`), which prerenders the page;
+`scripts/build_playbook_page.py` fits that page into this site (nav, footer, Google Analytics, canonical link,
+share card, Article JSON-LD) and copies its charts to `static/retention-playbook/`:
+
+```
+python scripts/build_playbook_page.py --source ../retention-playbook/docs/review_draft/index.html \n    --charts ../retention-playbook/results/figures/svg
+```
+
+Version 1 (IBM sample data, tag `playbook-v1`) is archived at `retention-playbook-v1.html`: the tagged file
+unchanged except for an archive banner and `noindex`; its canonical link points to the current page, and the
+sitemap lists only the current page.
 
 Its share card, `static/retention-card.png` (1200×630, used by `og:image`), comes from
 `scripts/make_card.py`. Edit the title or byline there and rerun it if the page title changes:

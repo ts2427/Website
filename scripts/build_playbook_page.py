@@ -1,0 +1,162 @@
+"""Build retention-playbook.html from the playbook repository's prerendered page, fitted into this site.
+
+    python scripts/build_playbook_page.py --source <retention-playbook>/docs/review_draft/index.html \
+        --charts <retention-playbook>/results/figures/svg
+
+The playbook repository owns the page's content and numbers (its template is prerendered from results.json).
+This script adds only what belongs to this site: the site's nav and footer (from site.py, so they match the other
+pages), Google Analytics (site.py's measurement ID), the canonical link, favicon, share card and Article JSON-LD,
+and it copies the charts the page uses to static/retention-playbook/. Rerun it after the page is rebuilt.
+The archived first version stays at retention-playbook-v1.html (from tag playbook-v1).
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import importlib.util
+import json
+import re
+import shutil
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+OUT = HERE / "retention-playbook.html"
+CHART_DIR = HERE / "static" / "retention-playbook"
+CHART_URL = "/static/retention-playbook/"
+PUBLISHED = "2026-12-07"
+
+
+def load_site():
+    """Import site.py under another name (a module called `site` would collide with Python's own)."""
+    spec = importlib.util.spec_from_file_location("spivey_site", HERE / "site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# Site chrome, scoped so it cannot restyle the page's own elements. Values are the site's (blog pages).
+CHROME_CSS = """
+<style>
+.site-nav, .site-footer, .skip-link {
+  --s-navy:#0d1b2a; --s-accent:#b8970a; --s-accent-text:#7a6304; --s-sand:#f4f2ed; --s-text:#16222d;
+  --s-muted:#5a6a78; --s-border:#ddd9cd; --s-white:#ffffff; --s-radius:12px; --s-shadow-lg:0 12px 48px rgba(13,27,42,.14);
+}
+body { padding-top: 64px; }
+[id] { scroll-margin-top: 120px; }
+.nav { top: 64px; }                        /* the page's sticky chapter bar sits below the fixed site nav */
+.skip-link { position:absolute; left:1rem; top:-3rem; z-index:200; background:var(--s-navy); color:var(--s-white);
+  padding:.6rem 1rem; border-radius:8px; font:600 .875rem 'Inter',sans-serif; text-decoration:none; }
+.skip-link:focus { top:.75rem; }
+nav.site-nav { position:fixed; top:0; left:0; right:0; z-index:100; backdrop-filter:blur(14px) saturate(160%);
+  background:rgba(255,255,255,.88); border-bottom:1px solid var(--s-border); height:64px; display:flex; align-items:center;
+  font-family:'Inter',sans-serif; line-height:1.65; }
+.site-nav .nav-inner { max-width:1100px; margin:0 auto; padding:0 2rem; width:100%; display:flex; align-items:center;
+  justify-content:space-between; }
+.site-nav .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--s-navy);
+  text-decoration:none; }
+.site-nav .nav-links { display:flex; gap:2rem; list-style:none; margin:0; padding:0; }
+.site-nav .nav-links a { text-decoration:none; font-size:.875rem; font-weight:500; color:var(--s-muted); transition:color .2s; }
+.site-nav .nav-links a:hover { color:var(--s-accent-text); }
+.site-nav .nav-menu { display:none; position:relative; }
+.site-nav .nav-menu summary { list-style:none; cursor:pointer; user-select:none; display:inline-flex; align-items:center;
+  gap:.45rem; font-size:.875rem; font-weight:600; color:var(--s-navy); padding:.45rem .85rem;
+  border:1px solid var(--s-border); border-radius:8px; background:var(--s-white); }
+.site-nav .nav-menu summary::-webkit-details-marker { display:none; }
+.site-nav .nav-menu summary::before { content:"\\2630"; font-size:1rem; line-height:1; }
+.site-nav .nav-menu[open] summary { color:var(--s-accent-text); border-color:var(--s-accent); }
+.site-nav .nav-menu[open] summary::before { content:"\\2715"; }
+.site-nav .nav-menu ul { position:absolute; right:0; top:calc(100% + .5rem); min-width:200px; list-style:none;
+  margin:0; padding:.4rem 0; background:var(--s-white); border:1px solid var(--s-border); border-radius:var(--s-radius);
+  box-shadow:var(--s-shadow-lg); }
+.site-nav .nav-menu a { display:block; padding:.7rem 1.2rem; font-size:.95rem; font-weight:500; color:var(--s-text);
+  text-decoration:none; }
+.site-nav .nav-menu a:hover, .site-nav .nav-menu a:focus { color:var(--s-accent-text); background:var(--s-sand); }
+@media (max-width: 767px) {
+  .site-nav .nav-links { display:none; }
+  .site-nav .nav-menu { display:block; }
+  .site-nav .nav-inner { padding:0 1.25rem; }
+}
+footer.site-footer { background:var(--s-navy); color:rgba(255,255,255,.5); text-align:center; padding:2rem;
+  font:.82rem/1.65 'Inter',sans-serif; }
+footer.site-footer p { margin:0; }
+footer.site-footer strong { color:rgba(255,255,255,.8); }
+</style>
+"""
+
+
+def once(text: str, old: str, new: str) -> str:
+    if text.count(old) != 1:
+        raise SystemExit(f"build_playbook_page: expected one match for {old[:60]!r}, found {text.count(old)}")
+    return text.replace(old, new)
+
+
+def head_extras(site: dict, page: str) -> str:
+    base = site["base_url"]
+    url = f"{base}/retention-playbook"
+    title = re.search(r'<meta property="og:title" content="([^"]*)"', page).group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(title),
+          "description": html.unescape(desc), "image": f"{base}/static/retention-card.png",
+          "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+          "author": {"@type": "Person", "name": "Timothy D. Spivey", "url": base}, "mainEntityOfPage": url}
+    ga = site.get("ga_measurement_id")
+    ga_html = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
+               "<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}\n"
+               f"gtag('js', new Date()); gtag('config', '{ga}');</script>\n") if ga else ""
+    return (f'<link rel="canonical" href="{url}">\n'
+            '<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">\n'
+            '<meta name="theme-color" content="#0d1b2a">\n'
+            '<meta name="author" content="Timothy D. Spivey">\n'
+            f'<meta property="og:image" content="{base}/static/retention-card.png">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="Who leaves, who to save, and what it costs, by Timothy D. Spivey">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            f'<script type="application/ld+json">\n{json.dumps(ld, indent=2, ensure_ascii=False)}\n</script>\n'
+            '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n'
+            + ga_html)
+
+
+def build(source: Path, charts: Path) -> dict:
+    mod = load_site()
+    site = mod.SITE
+    page = source.read_text(encoding="utf-8")
+    for bad in ("TODO", "claude:viewport", "<!--"):
+        if bad in page:
+            raise SystemExit(f"build_playbook_page: the source page contains {bad!r}; fix it in the playbook repo")
+    if f'<meta property="og:url" content="{site["base_url"]}/retention-playbook">' not in page:
+        raise SystemExit("build_playbook_page: og:url must be the main page URL")
+
+    with mod.app.test_request_context():
+        nav = mod.nav_html(on_blog=True)
+        foot = mod.render_template_string(mod._BLOG_FOOT, site=site, year=date.today().year)
+    nav = once(nav, '<nav aria-label="Main">', '<nav aria-label="Main" class="site-nav">')
+    foot = re.search(r"<footer>.*?</footer>", foot, re.S).group(0).replace("<footer>", '<footer class="site-footer">', 1)
+
+    page = once(page, '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
+                '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head_extras(site, page))
+    page = once(page, "</head>", CHROME_CSS + "</head>")
+    page = once(page, "<body>\n", "<body>\n" + nav + "\n")
+    page = once(page, '<header class="band hero">', '<header class="band hero" id="main">')
+    page = once(page, "</body>", foot + "\n</body>")
+
+    used = sorted(set(re.findall(r'src="figs/([^"]+\.svg)"', page)))
+    missing = [n for n in used if not (charts / n).exists()]
+    if missing:
+        raise SystemExit(f"build_playbook_page: charts not found in {charts}: {missing}")
+    page = page.replace('src="figs/', f'src="{CHART_URL}')
+    if CHART_DIR.exists():
+        shutil.rmtree(CHART_DIR)
+    CHART_DIR.mkdir(parents=True)
+    for n in used:
+        shutil.copy2(charts / n, CHART_DIR / n)
+    OUT.write_text(page, encoding="utf-8")
+    return {"page": str(OUT.relative_to(HERE)), "charts": len(used)}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", type=Path, required=True, help="the playbook repo's docs/review_draft/index.html")
+    ap.add_argument("--charts", type=Path, required=True, help="the playbook repo's results/figures/svg")
+    a = ap.parse_args()
+    print(build(a.source, a.charts))

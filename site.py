@@ -1553,6 +1553,13 @@ def retention_playbook():
     return send_from_directory(HERE, "retention-playbook.html")
 
 
+# The archived first version (tag playbook-v1), noindex; Pages serves it from the .html file.
+@app.route("/retention-playbook-v1")
+@app.route("/retention-playbook-v1.html")
+def retention_playbook_v1():
+    return send_from_directory(HERE, "retention-playbook-v1.html")
+
+
 @app.route("/contact", methods=["POST"])
 def contact():
     """Local fallback — prints the submission to your terminal.
