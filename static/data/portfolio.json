@@ -1,0 +1,564 @@
+{
+ "version": 1,
+ "generated_by": "tools/build_portfolio_data.py",
+ "cards": [
+  {
+   "id": "wtngd",
+   "eyebrow": "Open dataset · 22 hurricanes, 2017–2026",
+   "title": "When the Network Goes Dark",
+   "question": "Why do cell sites go quiet in hurricanes, and how fast do they come back?",
+   "views": [
+    {
+     "id": "causes",
+     "label": "Causes"
+    },
+    {
+     "id": "zones",
+     "label": "By wind zone"
+    }
+   ],
+   "causes": [
+    {
+     "key": "power",
+     "label": "Power",
+     "value": 58.0,
+     "display": "58.0%"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "value": 30.1,
+     "display": "30.1%"
+    },
+    {
+     "key": "damage",
+     "label": "Damage",
+     "value": 6.4,
+     "display": "6.4%"
+    },
+    {
+     "key": "unattributed",
+     "label": "Unattributed",
+     "value": 5.9,
+     "display": "5.9%"
+    }
+   ],
+   "causes_total": 100.4,
+   "causes_note": "Share of cell sites out, by the cause the FCC reports give, 17 storms pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).",
+   "zones": [
+    {
+     "key": "inside 64 kt",
+     "label": "Inside 64-kt winds",
+     "value": 32.4,
+     "display": "32.4%"
+    },
+    {
+     "key": "outside 34 kt",
+     "label": "Outside 34-kt winds",
+     "value": 0.7,
+     "display": "0.7%"
+    }
+   ],
+   "zones_note": "Peak share of cell sites out, by county wind zone.",
+   "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Half of the sites out were back in a median of 2 days after the peak.",
+   "shows": "Building a checked, versioned dataset from 178 FCC reports; survival analysis.",
+   "links": [
+    {
+     "label": "Full report",
+     "href": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/"
+    },
+    {
+     "label": "Code",
+     "href": "https://github.com/ts2427/when-the-network-goes-dark-data"
+    },
+    {
+     "label": "Data (DOI)",
+     "href": "https://doi.org/10.5281/zenodo.24757924"
+    }
+   ],
+   "source": [
+    {
+     "repository": "when-the-network-goes-dark-data",
+     "ref": "v4.0.1 (17e698b)",
+     "path": "data/analysis/results.json",
+     "sha256": "72656de052629f961e3d8f47e587d5b06aa8e30aab1da13b8d96b40d6fa9e529",
+     "committed": true
+    },
+    {
+     "repository": "when-the-network-goes-dark-data",
+     "ref": "v4.0.1 (17e698b)",
+     "path": "data/analysis/storms.csv",
+     "sha256": "5a4a146957caeabc8234166addb140c033a59f37a1ab5fd0daa7bcc8321b200b",
+     "committed": true
+    }
+   ],
+   "built_at": "2026-12-10T18:24:33Z"
+  },
+  {
+   "id": "btngd",
+   "eyebrow": "Forecast test · rule fixed before scoring",
+   "title": "Before the Network Goes Dark",
+   "question": "Two days before landfall, can the official forecast point to the counties that will lose the most cell sites?",
+   "views": [
+    {
+     "id": "forecast",
+     "label": "48-hour forecast"
+    },
+    {
+     "id": "observed",
+     "label": "Actual winds"
+    }
+   ],
+   "lead_hours": 48,
+   "storms": [
+    {
+     "name": "Michael",
+     "forecast": 5.6,
+     "observed": 11.7,
+     "forecast_display": "+5.6",
+     "observed_display": "+11.7"
+    },
+    {
+     "name": "Dorian",
+     "forecast": -0.3,
+     "observed": 10.9,
+     "forecast_display": "−0.3",
+     "observed_display": "+10.9"
+    },
+    {
+     "name": "Laura",
+     "forecast": 51.8,
+     "observed": 58.2,
+     "forecast_display": "+51.8",
+     "observed_display": "+58.2"
+    },
+    {
+     "name": "Sally",
+     "forecast": -47.9,
+     "observed": 0.4,
+     "forecast_display": "−47.9",
+     "observed_display": "+0.4"
+    },
+    {
+     "name": "Delta",
+     "forecast": 0.0,
+     "observed": 17.8,
+     "forecast_display": "0.0",
+     "observed_display": "+17.8"
+    },
+    {
+     "name": "Zeta",
+     "forecast": -2.0,
+     "observed": 1.0,
+     "forecast_display": "−2.0",
+     "observed_display": "+1.0"
+    },
+    {
+     "name": "Ida",
+     "forecast": 9.8,
+     "observed": 19.3,
+     "forecast_display": "+9.8",
+     "observed_display": "+19.3"
+    },
+    {
+     "name": "Ian",
+     "forecast": 26.3,
+     "observed": 21.8,
+     "forecast_display": "+26.3",
+     "observed_display": "+21.8"
+    },
+    {
+     "name": "Idalia",
+     "forecast": 4.3,
+     "observed": 0.0,
+     "forecast_display": "+4.3",
+     "observed_display": "0.0"
+    },
+    {
+     "name": "Francine",
+     "forecast": -29.4,
+     "observed": 10.2,
+     "forecast_display": "−29.4",
+     "observed_display": "+10.2"
+    },
+    {
+     "name": "Helene",
+     "forecast": -14.9,
+     "observed": 1.5,
+     "forecast_display": "−14.9",
+     "observed_display": "+1.5"
+    },
+    {
+     "name": "Milton",
+     "forecast": 16.9,
+     "observed": 16.9,
+     "forecast_display": "+16.9",
+     "observed_display": "+16.9"
+    },
+    {
+     "name": "Isaias",
+     "forecast": 16.9,
+     "observed": 18.4,
+     "forecast_display": "+16.9",
+     "observed_display": "+18.4"
+    }
+   ],
+   "scale": 58.2,
+   "summary": {
+    "forecast": "Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses",
+    "observed": "Gain by storm with actual winds: 12 wins, 1 tie"
+   },
+   "axis_note": "Points gained over ranking counties by size: share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse.",
+   "result": "With actual winds the rule wins 12 of 13 storms; with the 48-hour forecast, 7. The forecast’s track error, not the rule, is the limit.",
+   "verdict": "NO-GO",
+   "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
+   "links": [],
+   "links_note": "Write-up and code coming.",
+   "source": [
+    {
+     "repository": "before-the-network-goes-dark",
+     "ref": "87d73ac",
+     "path": "results/scores_by_storm.csv",
+     "sha256": "c505487fadb9ce54c5d2f739b1d252da3bffdcee4b3fff47cfe3474ef5038387",
+     "committed": true
+    },
+    {
+     "repository": "before-the-network-goes-dark",
+     "ref": "87d73ac",
+     "path": "src/metrics.py",
+     "sha256": "373d1fc615b9f32800a25e0635e843399652cb079dc1697be38ebc8fffdc4c46",
+     "committed": true
+    }
+   ],
+   "built_at": "2026-12-10T18:24:33Z"
+  },
+  {
+   "id": "retention",
+   "eyebrow": "Customer retention · industry playbook",
+   "title": "The Retention Playbook",
+   "question": "When is a save offer worth what it costs?",
+   "margins": [
+    {
+     "value": 35,
+     "display": "$35"
+    },
+    {
+     "value": 50,
+     "display": "$50"
+    },
+    {
+     "value": 65,
+     "display": "$65"
+    }
+   ],
+   "months": [
+    {
+     "value": 6,
+     "display": "6 mo"
+    },
+    {
+     "value": 12,
+     "display": "12 mo"
+    },
+    {
+     "value": 24,
+     "display": "24 mo"
+    }
+   ],
+   "default": {
+    "margin": 50,
+    "months": 12
+   },
+   "grid": {
+    "35x6": {
+     "value": 210,
+     "display": "$210"
+    },
+    "35x12": {
+     "value": 420,
+     "display": "$420"
+    },
+    "35x24": {
+     "value": 840,
+     "display": "$840"
+    },
+    "50x6": {
+     "value": 300,
+     "display": "$300"
+    },
+    "50x12": {
+     "value": 600,
+     "display": "$600"
+    },
+    "50x24": {
+     "value": 1200,
+     "display": "$1,200"
+    },
+    "65x6": {
+     "value": 390,
+     "display": "$390"
+    },
+    "65x12": {
+     "value": 780,
+     "display": "$780"
+    },
+    "65x24": {
+     "value": 1560,
+     "display": "$1,560"
+    }
+   },
+   "note": "Illustrative: monthly margin times the extra months a save keeps, before discounting. The full playbook adds churn rates, offer costs and backfire.",
+   "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
+   "links": [
+    {
+     "label": "Full playbook",
+     "href": "/retention-playbook"
+    }
+   ],
+   "source": [
+    {
+     "note": "Illustrative values; no results file is read."
+    }
+   ],
+   "built_at": "2026-12-10T18:24:33Z"
+  },
+  {
+   "id": "medicaid",
+   "eyebrow": "Program evaluation · “Did it work?”",
+   "title": "Medicaid expansion and uninsured rates",
+   "question": "Did states that expanded Medicaid see fewer uninsured residents?",
+   "points": [
+    {
+     "t": -5,
+     "t_display": "−5",
+     "estimate": 0.6,
+     "lo": -0.88,
+     "hi": 2.08,
+     "readout": "Year −5: 0.6 pp (95% interval −0.9 to 2.1)"
+    },
+    {
+     "t": -4,
+     "t_display": "−4",
+     "estimate": 0.18,
+     "lo": -0.93,
+     "hi": 1.29,
+     "readout": "Year −4: 0.2 pp (95% interval −0.9 to 1.3)"
+    },
+    {
+     "t": -3,
+     "t_display": "−3",
+     "estimate": -0.24,
+     "lo": -1.25,
+     "hi": 0.76,
+     "readout": "Year −3: −0.2 pp (95% interval −1.2 to 0.8)"
+    },
+    {
+     "t": -2,
+     "t_display": "−2",
+     "estimate": 0.34,
+     "lo": -0.45,
+     "hi": 1.14,
+     "readout": "Year −2: 0.3 pp (95% interval −0.5 to 1.1)"
+    },
+    {
+     "t": -1,
+     "t_display": "−1",
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "readout": "Year −1: reference year (0 by construction)"
+    },
+    {
+     "t": 0,
+     "t_display": "0",
+     "estimate": -4.09,
+     "lo": -5.84,
+     "hi": -2.34,
+     "readout": "Year 0: −4.1 pp (95% interval −5.8 to −2.3)"
+    },
+    {
+     "t": 1,
+     "t_display": "+1",
+     "estimate": -6.88,
+     "lo": -9.82,
+     "hi": -3.93,
+     "readout": "Year +1: −6.9 pp (95% interval −9.8 to −3.9)"
+    },
+    {
+     "t": 2,
+     "t_display": "+2",
+     "estimate": -7.46,
+     "lo": -10.66,
+     "hi": -4.25,
+     "readout": "Year +2: −7.5 pp (95% interval −10.7 to −4.2)"
+    },
+    {
+     "t": 3,
+     "t_display": "+3",
+     "estimate": -8.39,
+     "lo": -11.56,
+     "hi": -5.21,
+     "readout": "Year +3: −8.4 pp (95% interval −11.6 to −5.2)"
+    },
+    {
+     "t": 4,
+     "t_display": "+4",
+     "estimate": -8.02,
+     "lo": -11.56,
+     "hi": -4.48,
+     "readout": "Year +4: −8.0 pp (95% interval −11.6 to −4.5)"
+    },
+    {
+     "t": 5,
+     "t_display": "+5",
+     "estimate": -8.62,
+     "lo": -12.11,
+     "hi": -5.12,
+     "readout": "Year +5: −8.6 pp (95% interval −12.1 to −5.1)"
+    }
+   ],
+   "y_ticks": [
+    {
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "value": -5,
+     "display": "−5"
+    },
+    {
+     "value": -10,
+     "display": "−10"
+    },
+    {
+     "value": -15,
+     "display": "−15"
+    }
+   ],
+   "chart_note": "Change in the uninsured rate among low-income adults, percentage points, by year relative to expansion, with 95% intervals. Select a year for its estimate.",
+   "takeaway": "Expansion lowered the uninsured rate among low-income adults by 7.2 percentage points (95% interval 4.6 to 9.7).",
+   "shows": "Difference-in-differences with staggered adoption.",
+   "links": [
+    {
+     "label": "Full analysis",
+     "href": "https://thresholddatasciences.com/analysis/medicaid-expansion-uninsured/"
+    }
+   ],
+   "source": [
+    {
+     "repository": "ThresholdDataSciences",
+     "ref": "e25db8a",
+     "path": "content/data/medicaid-event-study.csv",
+     "sha256": "8981c88a0634e7317f206ee3f35eea877ede50b81e9337f21ef9ffc5252fe6d9",
+     "committed": true
+    },
+    {
+     "repository": "ThresholdDataSciences",
+     "ref": "e25db8a",
+     "path": "content/analysis/medicaid-expansion-uninsured.md",
+     "sha256": "b55bcfafdeab791595b4fa8759d468c56d034eecb15cfd8262db7fd950e339ae",
+     "committed": true
+    }
+   ],
+   "built_at": "2026-12-10T18:24:33Z"
+  },
+  {
+   "id": "mlb",
+   "eyebrow": "Sports analytics · in progress",
+   "title": "What would a .500 rule change in MLB’s playoffs?",
+   "question": "Replaying 54 league-seasons under a .500 minimum and record-only seeding.",
+   "of": 54,
+   "views": [
+    {
+     "id": "count",
+     "label": "League-seasons"
+    },
+    {
+     "id": "share",
+     "label": "Share"
+    }
+   ],
+   "outcomes": [
+    {
+     "key": "field",
+     "label": "Playoff field changes",
+     "n": 5,
+     "share": 9.3,
+     "share_display": "9.3%"
+    },
+    {
+     "key": "byes",
+     "label": "Byes move",
+     "n": 13,
+     "share": 24.1,
+     "share_display": "24.1%"
+    },
+    {
+     "key": "seeds",
+     "label": "Seeds change",
+     "n": 34,
+     "share": 63.0,
+     "share_display": "63.0%"
+    }
+   ],
+   "chart_note": {
+    "count": "League-seasons out of 54 where the proposed rules change the outcome.",
+    "share": "Share of the 54 league-seasons where the proposed rules change the outcome."
+   },
+   "aria": "Of 54 league-seasons: playoff field changes in 5, byes move in 13, seeds change in 34",
+   "takeaway": "The .500 rule rarely binds; dropping automatic division berths changes far more.",
+   "takeaway_label": "So far",
+   "shows": "Policy simulation on historical data (Lahman database).",
+   "links": [],
+   "source": [
+    {
+     "note": "MLB postseason analysis, Dec 2026 (file not yet in a repo)",
+     "constants": true
+    }
+   ],
+   "built_at": "2026-12-10T18:24:34Z"
+  },
+  {
+   "id": "breach",
+   "eyebrow": "Data engineering · dissertation",
+   "title": "Breach disclosure research pipeline",
+   "question": "Turning public breach records into events a study can trust.",
+   "flow": [
+    {
+     "display": "1,054",
+     "label": "public records"
+    },
+    {
+     "display": "489",
+     "label": "distinct events"
+    }
+   ],
+   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The data are licensed, so there is no public download.",
+   "links": [],
+   "source": [
+    {
+     "repository": "Website",
+     "ref": "ee6fe8e",
+     "path": "content/applied.yaml",
+     "sha256": "fff3a20e5e21b36e31cabda4091e2f21b8c328b1d364f88e86631cfb84f2b7c1",
+     "committed": true
+    }
+   ],
+   "built_at": "2026-12-10T18:24:35Z"
+  },
+  {
+   "id": "fiber",
+   "eyebrow": "Working paper · 2027",
+   "title": "Competition Without Discipline?",
+   "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
+   "note": "Results appear here once the paper is submitted.",
+   "links": [],
+   "source": [
+    {
+     "note": "Text only; no results are shown."
+    }
+   ],
+   "built_at": "2026-12-10T18:24:35Z"
+  }
+ ]
+}
