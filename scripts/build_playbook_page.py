@@ -25,6 +25,7 @@ OUT = HERE / "retention-playbook.html"
 CHART_DIR = HERE / "static" / "retention-playbook"
 CHART_URL = "/static/retention-playbook/"
 PUBLISHED = "2026-12-07"
+MODIFIED = "2026-12-09"
 
 
 def load_site():
@@ -96,10 +97,18 @@ def head_extras(site: dict, page: str) -> str:
     url = f"{base}/retention-playbook"
     title = re.search(r'<meta property="og:title" content="([^"]*)"', page).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(title),
-          "description": html.unescape(desc), "image": f"{base}/static/retention-card.png",
-          "datePublished": PUBLISHED, "dateModified": PUBLISHED,
-          "author": {"@type": "Person", "name": "Timothy D. Spivey", "url": base}, "mainEntityOfPage": url}
+    author = {"@type": "Person", "name": "Timothy D. Spivey", "url": base}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ScholarlyArticle", "@id": f"{url}#article", "headline": html.unescape(title),
+         "description": html.unescape(desc), "image": f"{base}/static/retention-card.png",
+         "datePublished": PUBLISHED, "dateModified": MODIFIED, "author": author, "mainEntityOfPage": url,
+         "isBasedOn": f"{url}#dataset"},
+        {"@type": "Dataset", "@id": f"{url}#dataset",
+         "name": "Aggregate results: Who leaves, who to save, and what it costs",
+         "description": "Aggregate results and chart data behind the page, built from public datasets; Orange Belgium-"
+                        "derived outputs are CC BY-NC-ND 4.0, the rest CC BY 4.0. No customer-level data.",
+         "creator": author, "license": "https://creativecommons.org/licenses/by/4.0/", "url": url,
+         "isAccessibleForFree": True}]}
     ga = site.get("ga_measurement_id")
     ga_html = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
                "<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}\n"
@@ -136,8 +145,9 @@ def build(source: Path, charts: Path) -> dict:
     page = once(page, '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
                 '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head_extras(site, page))
     page = once(page, "</head>", CHROME_CSS + "</head>")
+    # the page brings its own <main id="main"> and skip link (§10 D47); keep the site's skip link only
+    page = once(page, '<a class="skip-link" href="#main">Skip to content</a>\n', '')
     page = once(page, "<body>\n", "<body>\n" + nav + "\n")
-    page = once(page, '<header class="band hero">', '<header class="band hero" id="main">')
     page = once(page, "</body>", foot + "\n</body>")
 
     used = sorted(set(re.findall(r'src="figs/([^"]+\.svg)"', page)))
