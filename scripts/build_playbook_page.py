@@ -25,7 +25,8 @@ OUT = HERE / "retention-playbook.html"
 CHART_DIR = HERE / "static" / "retention-playbook"
 CHART_URL = "/static/retention-playbook/"
 PUBLISHED = "2026-12-07"
-MODIFIED = "2026-12-09"
+MODIFIED = "2026-12-10"
+STANDALONE_NAME = "Who-leaves-who-to-save-v2.html"   # offline copy, published beside the PDF
 
 
 def load_site():
@@ -170,8 +171,12 @@ def build(source: Path, charts: Path) -> dict:
         shutil.copy2(charts / n, CHART_DIR / n)
     for name in pdfs:
         shutil.copy2(source.parent / name, CHART_DIR / name)
+    standalone = source.parent / "standalone.html"            # single-file offline copy (playbook §10 D52)
+    if not standalone.exists():
+        raise SystemExit("build_playbook_page: standalone.html not found beside the source page (rebuild the page)")
+    shutil.copy2(standalone, CHART_DIR / STANDALONE_NAME)
     OUT.write_text(page, encoding="utf-8")
-    return {"page": str(OUT.relative_to(HERE)), "charts": len(used), "pdf": pdfs}
+    return {"page": str(OUT.relative_to(HERE)), "charts": len(used), "pdf": pdfs, "standalone": STANDALONE_NAME}
 
 
 if __name__ == "__main__":

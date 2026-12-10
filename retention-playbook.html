@@ -23,7 +23,7 @@
       "description": "A pre-registered analysis of public churn data: who leaves, when they leave, why, and when a retention call is worth making for a cable broadband operator.",
       "image": "https://timothydspivey.com/static/retention-card.png",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "author": {
         "@type": "Person",
         "name": "Timothy D. Spivey",
@@ -322,12 +322,12 @@ table.mini{font-size:13px}table.mini th,table.mini td{padding:4px 6px}
  <div class="grid">
   <ul class="facts">
    <li>Out-of-sample forecast error (later months the models never saw): shifted-beta-geometric <b><span data-r="ch5.holdout_mape_pct.sbg" data-fmt="{:.1f}%">4.1%</span></b> pooled (<span data-r="page.review.ch5_cohorts.sbg_lo" data-fmt="{:.1f}%">1.6%</span>–<span data-r="page.review.ch5_cohorts.sbg_hi" data-fmt="{:.1f}%">18.4%</span> across the <span data-r="page.review.ch5_cohorts.n" data-fmt="{:d}">7</span> monthly cohorts; constant retention <span data-r="page.review.ch5_cohorts.constant_lo" data-fmt="{:.0f}%">26%</span>–<span data-r="page.review.ch5_cohorts.constant_hi" data-fmt="{:.0f}%">52%</span>), beta-discrete-Weibull <b><span data-r="ch5.holdout_mape_pct.bdw" data-fmt="{:.1f}%">5.7%</span></b>, constant retention <b><span data-r="ch5.holdout_mape_pct.constant" data-fmt="{:.1f}%">37.7%</span></b>.</li>
-   <li>Lifetime value: <b><span data-r="ch5.clv.sbg" data-fmt="usd0">$1,162</span></b> (sBG) vs <b><span data-r="ch5.clv.constant" data-fmt="usd0">$389</span></b> (constant), at Chapter 3's registered <span data-r="ch5.clv.monthly_margin" data-fmt="usd0">$35</span> monthly margin (the synthesis base case is below).</li>
+   <li>Lifetime value: <b><span data-r="ch5.clv.sbg" data-fmt="usd0">$1,162</span></b> (sBG) vs <b><span data-r="ch5.clv.constant" data-fmt="usd0">$389</span></b> (constant), at the registered <span data-r="ch5.clv.monthly_margin" data-fmt="usd0">$35</span> monthly margin (the synthesis base case is below).</li>
   </ul>
  </div></div>
  <div class="prose">
   <p>We fit three retention models to KKBox cohorts on early months and scored them on later months they never saw. The shifted-beta-geometric model (sBG; <a class="cite" href="#ref-fader2007project" data-cite="fader2007project">Fader &amp; Hardie 2007</a>) and the beta-discrete-Weibull (<a class="cite" href="#ref-fader2018revisited" data-cite="fader2018revisited">Fader et al. 2018</a>) tracked those months closely; constant retention, the "average churn" approach, missed by a wide margin. These errors hold for this out-of-sample check only.</p>
-  <p class="plainline"><b>In plain terms:</b> a customer kept is worth about <span data-r="synthesis.clv.clv_sbg.value" data-fmt="usd0">$1,660</span> (exploratory synthesis) at a <span data-r="synthesis_margin.base_case_monthly_margin" data-fmt="usd0">$50</span> monthly margin, and assuming a flat churn rate undervalues them (<span data-r="ch5.clv.constant" data-fmt="usd0">$389</span> against <span data-r="ch5.clv.sbg" data-fmt="usd0">$1,162</span> at Chapter 3's <span data-r="ch5.clv.monthly_margin" data-fmt="usd0">$35</span> margin).</p>
+  <p class="plainline"><b>In plain terms:</b> a customer kept is worth about <span data-r="synthesis.clv.clv_sbg.value" data-fmt="usd0">$1,660</span> (exploratory synthesis) at a <span data-r="synthesis_margin.base_case_monthly_margin" data-fmt="usd0">$50</span> monthly margin, and assuming a flat churn rate undervalues them (<span data-r="ch5.clv.constant" data-fmt="usd0">$389</span> against <span data-r="ch5.clv.sbg" data-fmt="usd0">$1,162</span> at a <span data-r="ch5.clv.monthly_margin" data-fmt="usd0">$35</span> margin).</p>
   <p class="sowhat">So what: set the save-offer budget for a long-tenure customer from a cohort model, not from the base-wide churn rate, because that customer is worth more than the average implies.</p>
  <h3 class="sub" id="stakes">What a small change in churn is worth <span class="chip x" style="vertical-align:middle">Exploratory (§10 D49)</span></h3>
  <div class="grid">
