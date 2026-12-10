@@ -56,6 +56,12 @@ contains an export tag or `TODO` text. Locally, also run the tests:
 python -m unittest discover -s tests    # the browser checks need Chrome or Edge, and are skipped without one
 ```
 
+## Each January
+
+The footer's copyright year is `COPYRIGHT_YEAR` in `site.py`, not the calendar (so the build is the same on every day
+of the year). Each January, change it, run `python site.py --build`, rebuild the playbook page with
+`scripts/build_playbook_page.py`, and commit both; CI's playbook check fails until the playbook page is rebuilt.
+
 ## Contact form
 
 The form posts through FormSubmit to `FORM_EMAIL` in `site.py` (currently the school address). Switch it

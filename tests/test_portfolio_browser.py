@@ -37,6 +37,8 @@ CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 ]
 BROWSER = next((c for c in CANDIDATES if c and Path(c).exists()), None)
+# CI sets PORTFOLIO_REQUIRE_BROWSER=1: there a missing browser is a failure, not a skip.
+REQUIRE = os.environ.get("PORTFOLIO_REQUIRE_BROWSER") == "1"
 
 WRAPPER = """<!doctype html>
 <html><head><meta charset="utf-8"></head>
@@ -100,10 +102,12 @@ def strip_analytics(page: str) -> str:
     return out
 
 
-@unittest.skipUnless(BROWSER, "no Chrome or Edge found (set PORTFOLIO_CHROME)")
+@unittest.skipUnless(BROWSER or REQUIRE, "no Chrome or Edge found (set PORTFOLIO_CHROME)")
 class PortfolioInBrowser(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not BROWSER:
+            raise AssertionError("PORTFOLIO_REQUIRE_BROWSER=1 but no Chrome or Edge was found (set PORTFOLIO_CHROME)")
         data = json.loads(DATA.read_text(encoding="utf-8"))
         cls.retention = next(c for c in data["cards"] if c["id"] == "retention")
         grid = {k: v["value"] for k, v in cls.retention["grid"].items()}
@@ -113,7 +117,9 @@ class PortfolioInBrowser(unittest.TestCase):
             shutil.copyfile(SIM, tmp / "static" / "js" / "retention-sim.js")
             (tmp / "portfolio.html").write_text(strip_analytics(PAGE.read_text(encoding="utf-8")), encoding="utf-8")
             (tmp / "wrapper.html").write_text(WRAPPER.replace("__GRID__", json.dumps(grid)), encoding="utf-8")
-            cmd = [BROWSER, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+            # On CI runners (Ubuntu 24.04) Chrome's sandbox can be blocked by AppArmor; the page is a local test copy.
+            sandbox = ["--no-sandbox"] if os.environ.get("CI") else []
+            cmd = [BROWSER, *sandbox, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                    "--allow-file-access-from-files", f"--user-data-dir={tmp / 'profile'}",
                    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE fonts.googleapis.com, EXCLUDE fonts.gstatic.com",
                    "--virtual-time-budget=8000", "--dump-dom", (tmp / "wrapper.html").as_uri()]
@@ -122,7 +128,7 @@ class PortfolioInBrowser(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
         m = re.search(r'data-results="([^"]*)"', dom)
         if not m:
-            raise AssertionError("the browser returned no measurements")
+            raise AssertionError("the browser returned no measurements; output began: " + dom[:300])
         cls.results = json.loads(html.unescape(m.group(1)))
 
     def test_no_horizontal_overflow_at_375(self):

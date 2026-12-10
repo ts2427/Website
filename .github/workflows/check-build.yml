@@ -39,6 +39,22 @@ jobs:
         run: python tools/check_links.py .
       - name: Playbook page nav, footer and head match site.py
         run: python tools/check_playbook_chrome.py
+      - name: Browser for the browser tests
+        run: |
+          # The runner image ships Google Chrome; if it ever doesn't, install Playwright's Chromium instead.
+          if command -v google-chrome >/dev/null; then
+            echo "PORTFOLIO_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pip install playwright
+            python -m playwright install --with-deps chromium
+            echo "PORTFOLIO_CHROME=$(python -c 'from playwright.sync_api import sync_playwright as s; p = s().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+          fi
+      - name: Tests (browser tests included)
+        env:
+          PORTFOLIO_REQUIRE_BROWSER: "1"
+        run: |
+          "$PORTFOLIO_CHROME" --version
+          python -m unittest discover -s tests -v
       - name: No leftover export tags or placeholder text in published pages
         run: |
           if grep -n -i -E 'claude:viewport|>TODO|TODO:' *.html blog/*.html threshold/index.html; then

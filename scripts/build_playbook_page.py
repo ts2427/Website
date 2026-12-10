@@ -17,7 +17,6 @@ import importlib.util
 import json
 import re
 import shutil
-from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
@@ -163,7 +162,7 @@ def site_chrome(mod) -> tuple[str, str, str]:
     site = mod.SITE
     with mod.app.test_request_context():
         nav = mod.nav_html(on_blog=True)
-        foot = mod.render_template_string(mod._BLOG_FOOT, site=site, year=date.today().year)
+        foot = mod.render_template_string(mod._BLOG_FOOT, site=site)   # year: site.py COPYRIGHT_YEAR
         common = mod.render_template_string(mod.HEAD_COMMON, site=site)
     nav = once(nav, '<nav aria-label="Main">', '<nav aria-label="Main" class="site-nav">')
     foot = re.search(r"<footer>.*?</footer>", foot, re.S).group(0).replace("<footer>", '<footer class="site-footer">', 1)

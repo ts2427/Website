@@ -91,6 +91,10 @@ PROFESSIONAL_EMAIL = "timothy@thresholddatasciences.com"
 # new address (click it, or nothing is delivered).
 FORM_EMAIL = RESEARCH_EMAIL
 
+# Footer copyright year on every page (and the playbook page). Set by hand: change it each January, then rebuild
+# the site and the playbook page. A fixed year keeps the build the same on every day of the year.
+COPYRIGHT_YEAR = 2026
+
 # The Person's JSON-LD @id; other pages (portfolio, playbook) point their author at it.
 PERSON_ID = "https://timothydspivey.com/#person"
 
@@ -380,6 +384,7 @@ SITE = {
     "institution": "University of South Alabama · Mitchell College of Business",
     # The one disclaimer, in every footer and nowhere else.
     "disclaimer": "Views are my own. Public data only; no employer data or input.",
+    "copyright_year": COPYRIGHT_YEAR,
     # Shown under telecom and workplace posts (post flag "employer_note": True).
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
                       "employer information was used."),
@@ -1382,7 +1387,7 @@ BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; p
 FOOTER = r"""<footer>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
 {% if footer_home %}  <p class="footer-links">Writing: <a href="/blog/">Threshold Effects</a></p>
-{% endif %}  <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
+{% endif %}  <p style="margin-top:.4rem">&copy; {{ site.copyright_year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
   <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}{% if footer_home %} {{ site.ai_note }}{% endif %}</p>
   <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a></p>
 </footer>"""
@@ -1491,7 +1496,6 @@ def render(building=False):
         portrait_sized=all(os.path.exists(os.path.join(HERE, "static", "img", f"headshot-{n}.{ext}"))
                            for n in (330, 660) for ext in ("jpg", "webp")),
         form_action=action,
-        year=date.today().year,
     )
 
 
@@ -1563,7 +1567,6 @@ def render_blog():
         page_title=f"{BLOG['name']} | {SITE['name']}",
         page_desc=BLOG["meta_description"],
         page_url=f"{SITE['base_url']}/blog/",
-        year=date.today().year,
     )
 
 
@@ -1580,7 +1583,6 @@ def render_post(post):
         page_desc=view["summary"],
         page_url=view["url"],
         canonical=view["canonical"],
-        year=date.today().year,
     )
 
 
@@ -1636,7 +1638,6 @@ def render_privacy():
         page_title=f"Privacy | {SITE['name']}",
         page_desc="What timothydspivey.com collects (Google Analytics, Google Fonts, the contact form) and how to opt out.",
         page_url=f"{SITE['base_url']}/privacy",
-        year=date.today().year,
     )
 
 
@@ -1660,7 +1661,6 @@ def render_portfolio():
         page_desc=("Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with "
                    "a small interactive preview and links to the full analysis, code and data."),
         page_url=f"{SITE['base_url']}/portfolio",
-        year=date.today().year,
     )
 
 
@@ -3072,7 +3072,7 @@ def _render_simple(template, title, desc, path):
     return render_template_string(
         template, site=SITE, nav_html=nav_html(on_blog=True), nav_css=NAV_CSS, blog=BLOG,
         og_type="website", noindex=True, page_title=f"{title} | {SITE['name']}", page_desc=desc,
-        page_url=f"{SITE['base_url']}{path}", year=date.today().year)
+        page_url=f"{SITE['base_url']}{path}")
 
 
 def render_thanks():
