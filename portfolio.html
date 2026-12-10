@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data portfolio | Timothy D. Spivey</title>
+  <meta name="description" content="Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with a small interactive preview and links to the full analysis, code and data." />
+  <meta property="og:title" content="Data portfolio | Timothy D. Spivey" />
+  <meta property="og:description" content="Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with a small interactive preview and links to the full analysis, code and data." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://timothydspivey.com/portfolio" />
+  <link rel="canonical" href="https://timothydspivey.com/portfolio" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <link rel="alternate" type="application/rss+xml" title="Threshold Effects" href="/blog/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q1XYCGEW06"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q1XYCGEW06');
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --blue:   #223b52;
+      --accent: #b8970a;
+      --accent-lit: #e2c84b;
+      --accent-text: #7a6304;
+      --light:  #f8f2dc;
+      --sand:   #f4f2ed;
+      --text:   #16222d;
+      --muted:  #5a6a78;
+      --border: #ddd9cd;
+      --white:  #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(13,27,42,.08);
+      --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV (same as main page) */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      backdrop-filter: blur(14px) saturate(160%);
+      background: rgba(255,255,255,.88);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex; align-items: center;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--navy); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .875rem; font-weight: 500;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -3rem; z-index: 200;
+      background: var(--navy); color: var(--white); padding: .6rem 1rem;
+      border-radius: 8px; font-size: .875rem; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: .75rem; }
+    .nav-menu { display: none; position: relative; }
+    .nav-menu summary {
+      list-style: none; cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .875rem; font-weight: 600; color: var(--navy);
+      padding: .45rem .85rem; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--white);
+    }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu summary::before { content: "\2630"; font-size: 1rem; line-height: 1; }
+    .nav-menu[open] summary { color: var(--accent-text); border-color: var(--accent); }
+    .nav-menu[open] summary::before { content: "\2715"; }
+    .nav-menu ul {
+      position: absolute; right: 0; top: calc(100% + .5rem); min-width: 200px;
+      list-style: none; padding: .4rem 0; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    }
+    .nav-menu a {
+      display: block; padding: .7rem 1.2rem; font-size: .95rem; font-weight: 500;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-menu a:hover, .nav-menu a:focus { color: var(--accent-text); background: var(--sand); }
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .nav-menu { display: block; }
+      .nav-inner { padding: 0 1.25rem; }
+    }
+
+    /* BLOG HEADER BAND */
+    .blog-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #16293d 60%, var(--blue) 100%);
+      padding: 9.5rem 2rem 4.5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .blog-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,.06)'/%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+    }
+    .blog-hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .blog-kicker {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent-lit); margin-bottom: .75rem;
+    }
+    .blog-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 700;
+      color: var(--white); line-height: 1.12; margin-bottom: 1rem;
+    }
+    .blog-tagline { font-size: 1.02rem; color: rgba(255,255,255,.72); max-width: 620px; margin: 0 auto; }
+    .blog-hero-meta {
+      display: flex; gap: .9rem; justify-content: center; align-items: center; flex-wrap: wrap;
+      font-size: .82rem; color: rgba(255,255,255,.6); margin-top: 1.25rem;
+    }
+    .blog-hero-meta a { color: var(--accent-lit); text-decoration: none; }
+    .blog-hero-meta a:hover { text-decoration: underline; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .82rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--accent-lit); text-decoration: none; margin-bottom: 1.25rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* POST LIST */
+    .wrap { max-width: 780px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+    .post-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .post-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.9rem 2rem;
+      transition: all .22s; position: relative; overflow: hidden;
+    }
+    .post-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-lit));
+      transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .post-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .post-card:hover::before { transform: scaleX(1); }
+    .post-card-meta {
+      display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+      font-size: .78rem; color: var(--muted); margin-bottom: .6rem;
+    }
+    .post-date {
+      font-size: .75rem; font-weight: 700; letter-spacing: .05em;
+      color: var(--accent-text); background: var(--light);
+      padding: .25rem .7rem; border-radius: 6px;
+    }
+    .post-card h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; line-height: 1.25; margin-bottom: .55rem; }
+    .post-card h2 a { color: var(--navy); text-decoration: none; }
+    .post-card h2 a:hover { color: var(--accent-text); }
+    .post-card p { font-size: .92rem; color: var(--muted); line-height: 1.7; }
+    .post-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.1rem; flex-wrap: wrap; gap: .75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag {
+      background: var(--light); color: var(--blue); font-size: .74rem; font-weight: 600;
+      padding: .25rem .8rem; border-radius: 999px; border: 1px solid rgba(184,151,10,.3);
+    }
+    .read-more {
+      font-size: .84rem; font-weight: 600; color: var(--accent-text); text-decoration: none;
+    }
+    .read-more:hover { text-decoration: underline; }
+    .empty-note { text-align: center; color: var(--muted); font-size: .95rem; }
+
+    /* ARTICLE */
+    .post-header-meta {
+      display: flex; gap: .9rem; justify-content: center; align-items: center; flex-wrap: wrap;
+      font-size: .84rem; color: rgba(255,255,255,.65); margin-top: 1.1rem;
+    }
+    .post-header-meta .tag { background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.25); }
+    article { max-width: 720px; margin: 0 auto; padding: 3.5rem 2rem 4rem; }
+    .post-body { font-size: 1.03rem; line-height: 1.8; }
+    .post-body p { margin-bottom: 1.3rem; }
+    .post-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; color: var(--navy); line-height: 1.25;
+      margin: 2.4rem 0 .8rem;
+    }
+    .post-body h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 1.9rem 0 .6rem; }
+    .post-body a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid rgba(184,151,10,.45); }
+    .post-body a:hover { border-bottom-color: var(--accent); }
+    .post-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: .3rem 0 .3rem 1.3rem; margin: 1.6rem 0;
+      color: var(--muted); font-style: italic;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 1.3rem 1.5rem; }
+    .post-body li { margin-bottom: .45rem; }
+    .post-body code {
+      background: var(--sand); border: 1px solid var(--border); border-radius: 4px;
+      padding: .1rem .4rem; font-size: .87em;
+    }
+    .post-body pre {
+      background: var(--navy); color: #dbe7f3;
+      padding: 1.25rem 1.4rem; border-radius: 8px;
+      overflow-x: auto; margin-bottom: 1.3rem; font-size: .88rem; line-height: 1.6;
+    }
+    .post-body pre code { background: none; border: none; color: inherit; padding: 0; font-size: inherit; }
+    .post-body img { max-width: 100%; border-radius: 8px; display: block; margin: 1.6rem auto; }
+    .post-body figcaption { text-align: center; font-size: .8rem; color: var(--muted); margin-top: -1rem; margin-bottom: 1.6rem; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2.2rem 0; }
+    .editor-note {
+      background: var(--light); border: 1px solid rgba(184,151,10,.35);
+      border-left: 4px solid var(--accent); border-radius: 8px;
+      padding: 1rem 1.25rem; margin-bottom: 2rem;
+      font-size: .92rem; line-height: 1.65; color: var(--blue);
+    }
+    .editor-note strong {
+      display: block; font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent-text); margin-bottom: .3rem;
+    }
+    .post-end {
+      margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .post-end a { font-size: .88rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
+    .post-end a:hover { text-decoration: underline; }
+
+    /* FOOTER (same as main page) */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.5);
+      text-align: center; padding: 2rem; font-size: .82rem;
+    }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    @media (max-width: 768px) {
+      .blog-hero { padding: 8rem 1.5rem 3.5rem; }
+      .wrap, article { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* PORTFOLIO (.pf-*) */
+    .pf-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #16293d 60%, var(--blue) 100%);
+      padding: 9.5rem 2rem 4.5rem; position: relative; overflow: hidden;
+    }
+    .pf-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,.06)'/%3E%3C/svg%3E") repeat;
+    }
+    .pf-hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+    .pf-hero .blog-kicker { margin-bottom: 1rem; }
+    .pf-hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5.5vw, 3.25rem); font-weight: 700;
+      color: var(--white); line-height: 1.12; max-width: 820px; margin-bottom: 1rem;
+    }
+    .pf-intro { font-size: 1.06rem; line-height: 1.6; color: rgba(255,255,255,.78); max-width: 720px; }
+    .pf-skills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; list-style: none; }
+    .pf-skills li {
+      font-size: .8rem; padding: .35rem .8rem; border-radius: 999px;
+      border: 1px solid rgba(226,200,75,.5); color: #f8f2dc;
+    }
+    .pf-wrap { background: var(--sand); padding: 4rem 2rem 5rem; }
+    .pf-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start;
+    }
+    .pf-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0;
+    }
+    .pf-card--pending { border-style: dashed; border-color: #c9c2ad; }
+    .pf-eyebrow {
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .pf-card h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1.2; color: var(--navy); }
+    .pf-question { font-size: .95rem; line-height: 1.55; color: #3f4d59; }
+    .pf-text { font-size: .95rem; line-height: 1.55; }
+    .pf-small { font-size: .82rem; line-height: 1.55; color: var(--muted); }
+    .pf-toggle { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pf-btn {
+      font: inherit; font-size: .875rem; cursor: pointer; min-height: 44px; padding: .6rem 1rem;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--text);
+    }
+    .pf-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 600; }
+    .pf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pf-panel { display: flex; flex-direction: column; gap: .6rem; }
+    .pf-panel[hidden] { display: none; }
+    .pf-stack { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
+    .pf-seg-power { background: #a8870a; }
+    .pf-seg-transport { background: var(--blue); }
+    .pf-seg-damage { background: #2b2f36; }
+    .pf-seg-unattributed { background: #c9ccd1; }
+    .pf-legend { font-size: .875rem; line-height: 1.6; color: #3f4d59; }
+    .pf-legend .pf-key-power { color: var(--accent-text); }
+    .pf-legend .pf-key-transport { color: var(--blue); }
+    .pf-row { display: flex; align-items: center; gap: .75rem; font-size: .875rem; }
+    .pf-row-label { flex: 0 0 9.5rem; }
+    .pf-track { flex: 1; background: #efece4; height: 22px; border-radius: 4px; min-width: 0; }
+    .pf-fill { height: 22px; background: var(--blue); border-radius: 4px; }
+    .pf-row-value { flex: 0 0 3.6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; }
+    .pf-drow { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
+    .pf-drow-name { flex: 0 0 4.6rem; }
+    .pf-dtrack { flex: 1; position: relative; height: 14px; background: var(--sand); min-width: 0; }
+    .pf-dtrack::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #8a8a8a; }
+    .pf-dbar { position: absolute; top: 2px; height: 10px; border-radius: 2px; }
+    .pf-dbar--gain { background: var(--blue); left: 50%; }
+    .pf-dbar--loss { background: #a8870a; right: 50%; }
+    .pf-drow-value { flex: 0 0 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .pf-picker { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .pf-picker-label { flex: 0 0 9.5rem; font-size: .875rem; }
+    .pf-result {
+      background: var(--light); border-radius: 8px; padding: 1rem;
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem;
+    }
+    .pf-result span { font-size: .875rem; color: #3f4d59; }
+    .pf-result output { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--navy); }
+    .pf-chart { width: 100%; height: auto; display: block; }
+    .pf-chart text { font-family: 'Inter', sans-serif; font-size: 11px; fill: var(--muted); }
+    .pf-chart .pf-ci { stroke: var(--blue); stroke-width: 2; }
+    .pf-chart .pf-pt { fill: var(--blue); }
+    .pf-chart .pf-pt--ref { fill: var(--white); stroke: var(--blue); stroke-width: 2; }
+    .pf-chart .pf-zero { stroke: #8a8a8a; stroke-width: 1; }
+    .pf-chart .pf-grid-line { stroke: #efece4; stroke-width: 1; }
+    .pf-chart .pf-sel { fill: rgba(184,151,10,.16); }
+    .pf-years { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .pf-years .pf-btn { min-width: 44px; padding: .5rem .55rem; font-size: .8rem; }
+    .pf-readout { font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 1.5em; }
+    .pf-flow { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .pf-flow-box { background: var(--light); border-radius: 8px; padding: .85rem 1.1rem; text-align: center; }
+    .pf-flow-box strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--navy); line-height: 1.2; }
+    .pf-flow-box span { font-size: .82rem; color: #3f4d59; }
+    .pf-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; font-weight: 500; }
+    .pf-links a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid rgba(184,151,10,.45); }
+    .pf-links a:hover { border-bottom-color: var(--accent); }
+    .pf-foot {
+      max-width: 1100px; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--border);
+      font-size: .82rem; color: var(--muted); line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+      .pf-grid { grid-template-columns: minmax(0, 1fr); }
+      .pf-hero { padding: 8rem 1.5rem 3.5rem; }
+      .pf-wrap { padding: 3rem 1.25rem 4rem; }
+      .pf-card { padding: 1.4rem; }
+      .pf-row-label, .pf-picker-label { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Timothy D. Spivey</a>
+    <ul class="nav-links">
+      <li><a href="/#research">Research</a></li><li><a href="/#teaching">Teaching</a></li><li><a href="/#applied">Applied research</a></li><li><a href="/portfolio" class="active" aria-current="page">Portfolio</a></li><li><a href="/timothy-spivey-cv.pdf">CV</a></li><li><a href="/#contact">Contact</a></li>
+    </ul>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="/#research">Research</a></li><li><a href="/#teaching">Teaching</a></li><li><a href="/#applied">Applied research</a></li><li><a href="/portfolio" class="active" aria-current="page">Portfolio</a></li><li><a href="/timothy-spivey-cv.pdf">CV</a></li><li><a href="/#contact">Contact</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+
+<header class="pf-hero">
+  <div class="pf-hero-inner">
+    <div class="blog-kicker">Data portfolio</div>
+    <h1>Public data, honest tests, decisions people can use</h1>
+    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Try the small version here; the full page, code and data are one click away.</p>
+    <ul class="pf-skills" aria-label="Skills">
+      <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
+    </ul>
+  </div>
+</header>
+
+<main class="pf-wrap" id="main">
+  <div class="pf-grid">
+
+
+  <article class="pf-card" id="pf-wtngd" data-pf-toggle>
+
+    <p class="pf-eyebrow">Open dataset · 22 hurricanes, 2017–2026</p>
+    <h2>When the Network Goes Dark</h2>
+    <p class="pf-question">Why do cell sites go quiet in hurricanes, and how fast do they come back?</p>
+
+    <div class="pf-toggle" role="group" aria-label="Choose a view">
+      <button type="button" class="pf-btn" data-pf-view="causes" aria-pressed="true">Causes</button><button type="button" class="pf-btn" data-pf-view="zones" aria-pressed="false">By wind zone</button>
+    </div>
+    <div class="pf-panel" data-pf-panel="causes">
+      <div class="pf-stack" role="img" aria-label="Cell sites out by cause: power 58.0%, transport 30.1%, damage 6.4%, unattributed 5.9%">
+        <div class="pf-seg-power" style="width: 57.77%"></div><div class="pf-seg-transport" style="width: 29.98%"></div><div class="pf-seg-damage" style="width: 6.37%"></div><div class="pf-seg-unattributed" style="width: 5.88%"></div>
+      </div>
+      <p class="pf-legend"><strong class="pf-key-power">Power 58.0%</strong> &middot; <strong class="pf-key-transport">Transport 30.1%</strong> &middot; <strong>Damage 6.4%</strong> &middot; Unattributed 5.9%</p>
+      <p class="pf-small">Share of cell sites out, by the cause the FCC reports give, 17 storms pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).</p>
+    </div>
+    <div class="pf-panel" data-pf-panel="zones" hidden>
+      
+      <div class="pf-row"><span class="pf-row-label">Inside 64-kt winds</span><div class="pf-track"><div class="pf-fill" style="width: 92.00%"></div></div><span class="pf-row-value">32.4%</span></div><div class="pf-row"><span class="pf-row-label">Outside 34-kt winds</span><div class="pf-track"><div class="pf-fill" style="width: 1.99%"></div></div><span class="pf-row-value">0.7%</span></div>
+      <p class="pf-small">Peak share of cell sites out, by county wind zone.</p>
+    </div>
+    <p class="pf-text"><strong>Takeaway:</strong> Towers mostly stand; they go quiet when they lose power or their network link. Half of the sites out were back in a median of 2 days after the peak.</p>
+
+    <p class="pf-small">Shows: Building a checked, versioned dataset from 178 FCC reports; survival analysis.</p>
+    <p class="pf-links"><a href="https://thresholddatasciences.com/analysis/when-the-network-goes-dark/">Full report</a><a href="https://github.com/ts2427/when-the-network-goes-dark-data">Code</a><a href="https://doi.org/10.5281/zenodo.24757924">Data (DOI)</a></p>
+  </article>
+
+
+  <article class="pf-card" id="pf-btngd" data-pf-toggle>
+
+    <p class="pf-eyebrow">Forecast test · rule fixed before scoring</p>
+    <h2>Before the Network Goes Dark</h2>
+    <p class="pf-question">Two days before landfall, can the official forecast point to the counties that will lose the most cell sites?</p>
+
+    <div class="pf-toggle" role="group" aria-label="Choose which winds">
+      <button type="button" class="pf-btn" data-pf-view="forecast" aria-pressed="true">48-hour forecast</button><button type="button" class="pf-btn" data-pf-view="observed" aria-pressed="false">Actual winds</button>
+    </div>
+    
+    <div class="pf-panel" data-pf-panel="forecast">
+      <div class="pf-diverge" role="img" aria-label="Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses">
+        
+        <div class="pf-drow"><span class="pf-drow-name">Michael</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 4.62%"></div></div><span class="pf-drow-value">+5.6</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Dorian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 0.25%"></div></div><span class="pf-drow-value">−0.3</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Laura</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 42.72%"></div></div><span class="pf-drow-value">+51.8</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Sally</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 39.51%"></div></div><span class="pf-drow-value">−47.9</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Delta</span><div class="pf-dtrack"></div><span class="pf-drow-value">0.0</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Zeta</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 1.65%"></div></div><span class="pf-drow-value">−2.0</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Ida</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 8.08%"></div></div><span class="pf-drow-value">+9.8</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Ian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 21.69%"></div></div><span class="pf-drow-value">+26.3</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Idalia</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 3.55%"></div></div><span class="pf-drow-value">+4.3</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Francine</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 24.25%"></div></div><span class="pf-drow-value">−29.4</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Helene</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 12.29%"></div></div><span class="pf-drow-value">−14.9</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Isaias</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        
+      </div>
+    </div>
+    
+    <div class="pf-panel" data-pf-panel="observed" hidden>
+      <div class="pf-diverge" role="img" aria-label="Gain by storm with actual winds: 12 wins, 1 tie">
+        
+        <div class="pf-drow"><span class="pf-drow-name">Michael</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 9.65%"></div></div><span class="pf-drow-value">+11.7</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Dorian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 8.99%"></div></div><span class="pf-drow-value">+10.9</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Laura</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 48.00%"></div></div><span class="pf-drow-value">+58.2</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Sally</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 0.33%"></div></div><span class="pf-drow-value">+0.4</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Delta</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 14.68%"></div></div><span class="pf-drow-value">+17.8</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Zeta</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 0.82%"></div></div><span class="pf-drow-value">+1.0</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Ida</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 15.92%"></div></div><span class="pf-drow-value">+19.3</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Ian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 17.98%"></div></div><span class="pf-drow-value">+21.8</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Idalia</span><div class="pf-dtrack"></div><span class="pf-drow-value">0.0</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Francine</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 8.41%"></div></div><span class="pf-drow-value">+10.2</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Helene</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 1.24%"></div></div><span class="pf-drow-value">+1.5</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        
+        <div class="pf-drow"><span class="pf-drow-name">Isaias</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 15.18%"></div></div><span class="pf-drow-value">+18.4</span></div>
+        
+      </div>
+    </div>
+    
+    <p class="pf-small">Points gained over ranking counties by size: share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse.</p>
+    <p class="pf-text"><strong>Result: NO-GO.</strong> With actual winds the rule wins 12 of 13 storms; with the 48-hour forecast, 7. The forecast’s track error, not the rule, is the limit.</p>
+
+    <p class="pf-small">Shows: Pass/fail rule set in advance, leakage tests, reporting a negative result.</p>
+    <p class="pf-small">Write-up and code coming.</p>
+  </article>
+
+
+  <article class="pf-card" id="pf-retention" data-pf-calc='{&#34;35x6&#34;:&#34;$210&#34;,&#34;35x12&#34;:&#34;$420&#34;,&#34;35x24&#34;:&#34;$840&#34;,&#34;50x6&#34;:&#34;$300&#34;,&#34;50x12&#34;:&#34;$600&#34;,&#34;50x24&#34;:&#34;$1,200&#34;,&#34;65x6&#34;:&#34;$390&#34;,&#34;65x12&#34;:&#34;$780&#34;,&#34;65x24&#34;:&#34;$1,560&#34;}'>
+
+    <p class="pf-eyebrow">Customer retention · industry playbook</p>
+    <h2>The Retention Playbook</h2>
+    <p class="pf-question">When is a save offer worth what it costs?</p>
+    <div class="pf-picker" role="group" aria-label="Monthly margin"><span class="pf-picker-label">Monthly margin</span>
+      <button type="button" class="pf-btn" data-pf-margin="35" aria-pressed="false">$35</button><button type="button" class="pf-btn" data-pf-margin="50" aria-pressed="true">$50</button><button type="button" class="pf-btn" data-pf-margin="65" aria-pressed="false">$65</button>
+    </div>
+    <div class="pf-picker" role="group" aria-label="Extra months kept"><span class="pf-picker-label">Extra months kept</span>
+      <button type="button" class="pf-btn" data-pf-months="6" aria-pressed="false">6 mo</button><button type="button" class="pf-btn" data-pf-months="12" aria-pressed="true">12 mo</button><button type="button" class="pf-btn" data-pf-months="24" aria-pressed="false">24 mo</button>
+    </div>
+    <div class="pf-result"><span id="pf-save-label">Most a save is worth</span><output aria-labelledby="pf-save-label" aria-live="polite">$600</output></div>
+    <p class="pf-small">Illustrative: monthly margin times the extra months a save keeps, before discounting. The full playbook adds churn rates, offer costs and backfire.</p>
+
+    <p class="pf-small">Shows: Churn models, lifetime value, uplift targeting, fairness checks.</p>
+    <p class="pf-links"><a href="/retention-playbook">Full playbook</a></p>
+  </article>
+
+
+  <article class="pf-card" id="pf-medicaid" data-pf-years>
+
+    <p class="pf-eyebrow">Program evaluation · “Did it work?”</p>
+    <h2>Medicaid expansion and uninsured rates</h2>
+    <p class="pf-question">Did states that expanded Medicaid see fewer uninsured residents?</p>
+    <svg class="pf-chart" viewBox="0 0 560 230" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
+      <line class="pf-grid-line" x1="40" x2="548" y1="33.4" y2="33.4"/><text x="34" y="37.4" text-anchor="end">0</text><line class="pf-grid-line" x1="40" x2="548" y1="89.6" y2="89.6"/><text x="34" y="93.6" text-anchor="end">−5</text><line class="pf-grid-line" x1="40" x2="548" y1="145.8" y2="145.8"/><text x="34" y="149.8" text-anchor="end">−10</text><line class="pf-grid-line" x1="40" x2="548" y1="202.0" y2="202.0"/><text x="34" y="206.0" text-anchor="end">−15</text>
+      <rect class="pf-sel" data-pf-sel="-5" x="40.0" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-4" x="86.19999999999999" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-3" x="132.4" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-2" x="178.5" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-1" x="224.70000000000002" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="0" x="270.9" y="10" width="46.2" height="192"/><rect class="pf-sel" data-pf-sel="1" x="317.09999999999997" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="2" x="363.29999999999995" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="3" x="409.4" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="4" x="455.59999999999997" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="5" x="501.79999999999995" y="10" width="46.2" height="192" visibility="hidden"/>
+      <line class="pf-zero" x1="40" x2="548" y1="33.4" y2="33.4"/>
+      <line class="pf-ci" x1="63.1" x2="63.1" y1="43.3" y2="10.0"/><circle class="pf-pt" cx="63.1" cy="26.6" r="4.5"/><text x="63.1" y="218" text-anchor="middle">−5</text><line class="pf-ci" x1="109.3" x2="109.3" y1="43.8" y2="18.9"/><circle class="pf-pt" cx="109.3" cy="31.4" r="4.5"/><text x="109.3" y="218" text-anchor="middle">−4</text><line class="pf-ci" x1="155.5" x2="155.5" y1="47.4" y2="24.8"/><circle class="pf-pt" cx="155.5" cy="36.1" r="4.5"/><text x="155.5" y="218" text-anchor="middle">−3</text><line class="pf-ci" x1="201.6" x2="201.6" y1="38.4" y2="20.6"/><circle class="pf-pt" cx="201.6" cy="29.6" r="4.5"/><text x="201.6" y="218" text-anchor="middle">−2</text><line class="pf-ci" x1="247.8" x2="247.8" y1="33.4" y2="33.4"/><circle class="pf-pt pf-pt--ref" cx="247.8" cy="33.4" r="4.5"/><text x="247.8" y="218" text-anchor="middle">−1</text><line class="pf-ci" x1="294.0" x2="294.0" y1="99.0" y2="59.7"/><circle class="pf-pt" cx="294.0" cy="79.4" r="4.5"/><text x="294.0" y="218" text-anchor="middle">0</text><line class="pf-ci" x1="340.2" x2="340.2" y1="143.8" y2="77.6"/><circle class="pf-pt" cx="340.2" cy="110.7" r="4.5"/><text x="340.2" y="218" text-anchor="middle">+1</text><line class="pf-ci" x1="386.4" x2="386.4" y1="153.2" y2="81.2"/><circle class="pf-pt" cx="386.4" cy="117.2" r="4.5"/><text x="386.4" y="218" text-anchor="middle">+2</text><line class="pf-ci" x1="432.5" x2="432.5" y1="163.3" y2="91.9"/><circle class="pf-pt" cx="432.5" cy="127.7" r="4.5"/><text x="432.5" y="218" text-anchor="middle">+3</text><line class="pf-ci" x1="478.7" x2="478.7" y1="163.3" y2="83.7"/><circle class="pf-pt" cx="478.7" cy="123.5" r="4.5"/><text x="478.7" y="218" text-anchor="middle">+4</text><line class="pf-ci" x1="524.9" x2="524.9" y1="169.5" y2="90.9"/><circle class="pf-pt" cx="524.9" cy="130.3" r="4.5"/><text x="524.9" y="218" text-anchor="middle">+5</text>
+    </svg>
+    <div class="pf-years" role="group" aria-label="Choose a year relative to expansion">
+      <button type="button" class="pf-btn" data-pf-year="-5" data-pf-readout="Year −5: 0.6 pp (95% interval −0.9 to 2.1)" aria-pressed="false">−5</button><button type="button" class="pf-btn" data-pf-year="-4" data-pf-readout="Year −4: 0.2 pp (95% interval −0.9 to 1.3)" aria-pressed="false">−4</button><button type="button" class="pf-btn" data-pf-year="-3" data-pf-readout="Year −3: −0.2 pp (95% interval −1.2 to 0.8)" aria-pressed="false">−3</button><button type="button" class="pf-btn" data-pf-year="-2" data-pf-readout="Year −2: 0.3 pp (95% interval −0.5 to 1.1)" aria-pressed="false">−2</button><button type="button" class="pf-btn" data-pf-year="-1" data-pf-readout="Year −1: reference year (0 by construction)" aria-pressed="false">−1</button><button type="button" class="pf-btn" data-pf-year="0" data-pf-readout="Year 0: −4.1 pp (95% interval −5.8 to −2.3)" aria-pressed="true">0</button><button type="button" class="pf-btn" data-pf-year="1" data-pf-readout="Year +1: −6.9 pp (95% interval −9.8 to −3.9)" aria-pressed="false">+1</button><button type="button" class="pf-btn" data-pf-year="2" data-pf-readout="Year +2: −7.5 pp (95% interval −10.7 to −4.2)" aria-pressed="false">+2</button><button type="button" class="pf-btn" data-pf-year="3" data-pf-readout="Year +3: −8.4 pp (95% interval −11.6 to −5.2)" aria-pressed="false">+3</button><button type="button" class="pf-btn" data-pf-year="4" data-pf-readout="Year +4: −8.0 pp (95% interval −11.6 to −4.5)" aria-pressed="false">+4</button><button type="button" class="pf-btn" data-pf-year="5" data-pf-readout="Year +5: −8.6 pp (95% interval −12.1 to −5.1)" aria-pressed="false">+5</button>
+    </div>
+    <p class="pf-readout" aria-live="polite">Year 0: −4.1 pp (95% interval −5.8 to −2.3)</p>
+    <p class="pf-small">Change in the uninsured rate among low-income adults, percentage points, by year relative to expansion, with 95% intervals. Select a year for its estimate.</p>
+    <p class="pf-text"><strong>Takeaway:</strong> Expansion lowered the uninsured rate among low-income adults by 7.2 percentage points (95% interval 4.6 to 9.7).</p>
+
+    <p class="pf-small">Shows: Difference-in-differences with staggered adoption.</p>
+    <p class="pf-links"><a href="https://thresholddatasciences.com/analysis/medicaid-expansion-uninsured/">Full analysis</a></p>
+  </article>
+
+
+  <article class="pf-card" id="pf-mlb" data-pf-toggle>
+
+    <p class="pf-eyebrow">Sports analytics · in progress</p>
+    <h2>What would a .500 rule change in MLB’s playoffs?</h2>
+    <p class="pf-question">Replaying 54 league-seasons under a .500 minimum and record-only seeding.</p>
+
+    <div class="pf-toggle" role="group" aria-label="Show as">
+      <button type="button" class="pf-btn" data-pf-view="count" aria-pressed="true">League-seasons</button><button type="button" class="pf-btn" data-pf-view="share" aria-pressed="false">Share</button>
+    </div>
+    <div class="pf-panel" role="img" aria-label="Of 54 league-seasons: playoff field changes in 5, byes move in 13, seeds change in 34">
+      <div class="pf-row"><span class="pf-row-label">Playoff field changes</span><div class="pf-track"><div class="pf-fill" style="width: 9.30%"></div></div><span class="pf-row-value"><span data-pf-show="count">5</span><span data-pf-show="share" hidden>9.3%</span></span></div><div class="pf-row"><span class="pf-row-label">Byes move</span><div class="pf-track"><div class="pf-fill" style="width: 24.10%"></div></div><span class="pf-row-value"><span data-pf-show="count">13</span><span data-pf-show="share" hidden>24.1%</span></span></div><div class="pf-row"><span class="pf-row-label">Seeds change</span><div class="pf-track"><div class="pf-fill" style="width: 63.00%"></div></div><span class="pf-row-value"><span data-pf-show="count">34</span><span data-pf-show="share" hidden>63.0%</span></span></div>
+    </div>
+    <p class="pf-small"><span data-pf-show="count">League-seasons out of 54 where the proposed rules change the outcome.</span><span data-pf-show="share" hidden>Share of the 54 league-seasons where the proposed rules change the outcome.</span></p>
+    <p class="pf-text"><strong>So far:</strong> The .500 rule rarely binds; dropping automatic division berths changes far more.</p>
+
+    <p class="pf-small">Shows: Policy simulation on historical data (Lahman database).</p>
+    
+  </article>
+
+
+  <article class="pf-card" id="pf-breach">
+
+    <p class="pf-eyebrow">Data engineering · dissertation</p>
+    <h2>Breach disclosure research pipeline</h2>
+    <p class="pf-question">Turning public breach records into events a study can trust.</p>
+    <div class="pf-flow">
+      <div class="pf-flow-box"><strong>1,054</strong><span>public records</span></div><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg><div class="pf-flow-box"><strong>489</strong><span>distinct events</span></div>
+    </div>
+
+    <p class="pf-small">Shows: Deduplication, entity linking, a Python and Snowflake pipeline. The data are licensed, so there is no public download.</p>
+    
+  </article>
+
+
+  <article class="pf-card pf-card--pending" id="pf-fiber">
+
+    <p class="pf-eyebrow">Working paper · 2027</p>
+    <h2>Competition Without Discipline?</h2>
+    <p class="pf-question">Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.</p>
+    <p class="pf-small">Results appear here once the paper is submitted.</p>
+  </article>
+  </div>
+  <p class="pf-foot">The views are the author&rsquo;s alone. Each project lists its sources and licences on its own page.</p>
+</main>
+
+<script>
+(function () {
+  function press(btns, on) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); }
+  document.querySelectorAll('[data-pf-toggle]').forEach(function (card) {
+    var btns = Array.prototype.slice.call(card.querySelectorAll('[data-pf-view]'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-pf-view');
+        press(btns, b);
+        card.querySelectorAll('[data-pf-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-pf-panel') !== v; });
+        card.querySelectorAll('[data-pf-show]').forEach(function (s) { s.hidden = s.getAttribute('data-pf-show') !== v; });
+      });
+    });
+  });
+  document.querySelectorAll('[data-pf-calc]').forEach(function (card) {
+    var grid = JSON.parse(card.getAttribute('data-pf-calc')), out = card.querySelector('output');
+    var ms = Array.prototype.slice.call(card.querySelectorAll('[data-pf-margin]'));
+    var ks = Array.prototype.slice.call(card.querySelectorAll('[data-pf-months]'));
+    function cur(list, attr) { return list.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute(attr); }
+    function update() { out.textContent = grid[cur(ms, 'data-pf-margin') + 'x' + cur(ks, 'data-pf-months')]; }
+    ms.forEach(function (b) { b.addEventListener('click', function () { press(ms, b); update(); }); });
+    ks.forEach(function (b) { b.addEventListener('click', function () { press(ks, b); update(); }); });
+  });
+  document.querySelectorAll('[data-pf-years]').forEach(function (card) {
+    var btns = Array.prototype.slice.call(card.querySelectorAll('[data-pf-year]')), out = card.querySelector('.pf-readout');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-pf-year');
+        press(btns, b);
+        out.textContent = b.getAttribute('data-pf-readout');
+        card.querySelectorAll('[data-pf-sel]').forEach(function (r) {
+          r.setAttribute('visibility', r.getAttribute('data-pf-sel') === t ? 'visible' : 'hidden');
+        });
+      });
+    });
+  });
+})();
+</script>
+
+<footer>
+  <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD Candidate, Business Analytics &nbsp;&middot;&nbsp; University of South Alabama · Mitchell College of Business</p>
+  <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved.</p>
+  <p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>
+</footer>
+</body>
+</html>

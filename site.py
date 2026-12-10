@@ -380,6 +380,7 @@ NAV = [
     {"label": "Research", "href": "#research"},
     {"label": "Teaching", "href": "#teaching"},
     {"label": "Applied research", "href": "#applied"},
+    {"label": "Portfolio", "href": "portfolio"},
     {"label": "CV", "href": "timothy-spivey-cv.pdf"},
     {"label": "Contact", "href": "#contact"},
 ]
@@ -1288,21 +1289,21 @@ NAV_PARTIAL = r"""<a class="skip-link" href="#main">Skip to content</a>
   <div class="nav-inner">
     <a href="{{ home }}" class="nav-logo">{{ site.display_name }}</a>
     <ul class="nav-links">
-      {% for item in nav %}<li><a href="{{ prefix ~ item.href }}">{{ item.label }}</a></li>{% endfor %}
+      {% for item in nav %}<li><a href="{{ prefix ~ item.href }}"{% if active and item.href == active %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a></li>{% endfor %}
     </ul>
     <details class="nav-menu">
       <summary>Menu</summary>
       <ul>
-        {% for item in nav %}<li><a href="{{ prefix ~ item.href }}">{{ item.label }}</a></li>{% endfor %}
+        {% for item in nav %}<li><a href="{{ prefix ~ item.href }}"{% if active and item.href == active %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a></li>{% endfor %}
       </ul>
     </details>
   </div>
 </nav>"""
 
 
-def nav_html(on_blog=False):
+def nav_html(on_blog=False, active=None):
     return render_template_string(
-        NAV_PARTIAL, site=SITE, nav=NAV,
+        NAV_PARTIAL, site=SITE, nav=NAV, active=active,
         prefix="/" if on_blog else "", home="/" if on_blog else "#hero")
 
 
@@ -1441,6 +1442,56 @@ def render_post(post):
     )
 
 
+PORTFOLIO_JSON = os.path.join(HERE, "static", "data", "portfolio.json")
+
+
+def _medicaid_chart(card, default=0):
+    """Positions for the event-study chart (SVG user units). Values come from the card; nothing is computed
+    here but layout."""
+    w, h, left, right, top, bottom = 560, 230, 40, 12, 10, 28
+    pts = card["points"]
+    ticks = [t["value"] for t in card["y_ticks"]]
+    y_max = max(1.0, max(p["hi"] for p in pts))
+    y_min = min(ticks)
+    step = (w - left - right) / len(pts)
+
+    def y(v):
+        return round(top + (y_max - v) / (y_max - y_min) * (h - top - bottom), 1)
+
+    points = [dict(p, x=round(left + step * (i + .5), 1), y=y(p["estimate"]), ylo=y(p["lo"]), yhi=y(p["hi"]))
+              for i, p in enumerate(pts)]
+    readout = next(p["readout"] for p in pts if p["t"] == default)
+    return {"w": w, "h": h, "left": left, "right": right, "top": top, "bottom": bottom,
+            "step": round(step, 1), "zero": y(0), "points": points, "default": default,
+            "default_readout": readout,
+            "ticks": [{"y": y(t["value"]), "display": t["display"]} for t in card["y_ticks"]]}
+
+
+def render_portfolio():
+    with open(PORTFOLIO_JSON, encoding="utf-8") as fh:
+        data = json.load(fh)
+    cards = {c["id"]: c for c in data["cards"]}
+    ret = cards["retention"]
+    calc = {k: v["display"] for k, v in ret["grid"].items()}
+    return render_template_string(
+        PORTFOLIO_TEMPLATE,
+        site=SITE,
+        nav_html=nav_html(on_blog=True, active="portfolio"),
+        nav_css=NAV_CSS,
+        page_css=PORTFOLIO_CSS,
+        blog=BLOG,
+        cards=cards,
+        calc_json=json.dumps(calc, ensure_ascii=False, separators=(",", ":")),
+        med=_medicaid_chart(cards["medicaid"]),
+        og_type="website",
+        page_title=f"Data portfolio | {SITE['name']}",
+        page_desc=("Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with "
+                   "a small interactive preview and links to the full analysis, code and data."),
+        page_url=f"{SITE['base_url']}/portfolio",
+        year=date.today().year,
+    )
+
+
 def blog_feed_xml():
     items = []
     for p in _published_posts():
@@ -1474,7 +1525,7 @@ def sitemap_xml():
     No lastmod on undated pages, so the build stays byte-for-byte stable."""
     base = SITE["base_url"]
     urls = [(f"{base}/", ""), (f"{base}/retention-playbook", ""),
-            (f"{base}/blog/", "")]
+            (f"{base}/portfolio", ""), (f"{base}/blog/", "")]
     for p in _published_posts():
         v = _post_view(p)
         if v["canonical"] == v["url"]:
@@ -1546,6 +1597,12 @@ def cv():
     return send_from_directory(HERE, "timothy-spivey-cv.pdf")
 
 
+@app.route("/portfolio")
+@app.route("/portfolio.html")
+def portfolio_page():
+    return render_portfolio()
+
+
 # Static on GitHub Pages too: Pages serves /retention-playbook from the .html file.
 @app.route("/retention-playbook")
 @app.route("/retention-playbook.html")
@@ -1597,6 +1654,13 @@ def build():
     with open(th_out, "w", encoding="utf-8") as fh:
         fh.write(th_html)
     print("Wrote", th_out)
+
+    pf_out = os.path.join(HERE, "portfolio.html")
+    with app.test_request_context():
+        pf_html = render_portfolio()
+    with open(pf_out, "w", encoding="utf-8") as fh:
+        fh.write(pf_html)
+    print("Wrote", pf_out)
 
     blog_dir = os.path.join(HERE, "blog")
     os.makedirs(blog_dir, exist_ok=True)
@@ -2516,7 +2580,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
   <meta name="description" content="{{ page_desc }}" />
   <meta property="og:title" content="{{ page_title }}" />
   <meta property="og:description" content="{{ page_desc }}" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="{{ og_type or 'article' }}" />
   <meta property="og:url" content="{{ page_url }}" />
   <link rel="canonical" href="{{ canonical or page_url }}" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
@@ -2736,7 +2800,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
-  </style>
+{% if page_css %}{{ page_css | safe }}{% endif %}  </style>
 </head>
 <body>
 
@@ -2815,6 +2879,291 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
     <a href="/#contact">Get in touch &rarr;</a>
   </div>
 </article>
+""" + _BLOG_FOOT
+
+
+# --- Portfolio page -------------------------------------------------------------------------------------------------
+# /portfolio is rendered from static/data/portfolio.json, which tools/build_portfolio_data.py writes from each
+# project's results files. Every number on the page comes from that file. Its styles are the .pf-* classes below,
+# added to the subpage stylesheet (_BLOG_HEAD) on this page only, so the blog's HTML does not change.
+
+PORTFOLIO_CSS = r"""
+    /* PORTFOLIO (.pf-*) */
+    .pf-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #16293d 60%, var(--blue) 100%);
+      padding: 9.5rem 2rem 4.5rem; position: relative; overflow: hidden;
+    }
+    .pf-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,.06)'/%3E%3C/svg%3E") repeat;
+    }
+    .pf-hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+    .pf-hero .blog-kicker { margin-bottom: 1rem; }
+    .pf-hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5.5vw, 3.25rem); font-weight: 700;
+      color: var(--white); line-height: 1.12; max-width: 820px; margin-bottom: 1rem;
+    }
+    .pf-intro { font-size: 1.06rem; line-height: 1.6; color: rgba(255,255,255,.78); max-width: 720px; }
+    .pf-skills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; list-style: none; }
+    .pf-skills li {
+      font-size: .8rem; padding: .35rem .8rem; border-radius: 999px;
+      border: 1px solid rgba(226,200,75,.5); color: #f8f2dc;
+    }
+    .pf-wrap { background: var(--sand); padding: 4rem 2rem 5rem; }
+    .pf-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start;
+    }
+    .pf-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0;
+    }
+    .pf-card--pending { border-style: dashed; border-color: #c9c2ad; }
+    .pf-eyebrow {
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .pf-card h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1.2; color: var(--navy); }
+    .pf-question { font-size: .95rem; line-height: 1.55; color: #3f4d59; }
+    .pf-text { font-size: .95rem; line-height: 1.55; }
+    .pf-small { font-size: .82rem; line-height: 1.55; color: var(--muted); }
+    .pf-toggle { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pf-btn {
+      font: inherit; font-size: .875rem; cursor: pointer; min-height: 44px; padding: .6rem 1rem;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--text);
+    }
+    .pf-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 600; }
+    .pf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pf-panel { display: flex; flex-direction: column; gap: .6rem; }
+    .pf-panel[hidden] { display: none; }
+    .pf-stack { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
+    .pf-seg-power { background: #a8870a; }
+    .pf-seg-transport { background: var(--blue); }
+    .pf-seg-damage { background: #2b2f36; }
+    .pf-seg-unattributed { background: #c9ccd1; }
+    .pf-legend { font-size: .875rem; line-height: 1.6; color: #3f4d59; }
+    .pf-legend .pf-key-power { color: var(--accent-text); }
+    .pf-legend .pf-key-transport { color: var(--blue); }
+    .pf-row { display: flex; align-items: center; gap: .75rem; font-size: .875rem; }
+    .pf-row-label { flex: 0 0 9.5rem; }
+    .pf-track { flex: 1; background: #efece4; height: 22px; border-radius: 4px; min-width: 0; }
+    .pf-fill { height: 22px; background: var(--blue); border-radius: 4px; }
+    .pf-row-value { flex: 0 0 3.6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; }
+    .pf-drow { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
+    .pf-drow-name { flex: 0 0 4.6rem; }
+    .pf-dtrack { flex: 1; position: relative; height: 14px; background: var(--sand); min-width: 0; }
+    .pf-dtrack::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #8a8a8a; }
+    .pf-dbar { position: absolute; top: 2px; height: 10px; border-radius: 2px; }
+    .pf-dbar--gain { background: var(--blue); left: 50%; }
+    .pf-dbar--loss { background: #a8870a; right: 50%; }
+    .pf-drow-value { flex: 0 0 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .pf-picker { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .pf-picker-label { flex: 0 0 9.5rem; font-size: .875rem; }
+    .pf-result {
+      background: var(--light); border-radius: 8px; padding: 1rem;
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem;
+    }
+    .pf-result span { font-size: .875rem; color: #3f4d59; }
+    .pf-result output { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--navy); }
+    .pf-chart { width: 100%; height: auto; display: block; }
+    .pf-chart text { font-family: 'Inter', sans-serif; font-size: 11px; fill: var(--muted); }
+    .pf-chart .pf-ci { stroke: var(--blue); stroke-width: 2; }
+    .pf-chart .pf-pt { fill: var(--blue); }
+    .pf-chart .pf-pt--ref { fill: var(--white); stroke: var(--blue); stroke-width: 2; }
+    .pf-chart .pf-zero { stroke: #8a8a8a; stroke-width: 1; }
+    .pf-chart .pf-grid-line { stroke: #efece4; stroke-width: 1; }
+    .pf-chart .pf-sel { fill: rgba(184,151,10,.16); }
+    .pf-years { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .pf-years .pf-btn { min-width: 44px; padding: .5rem .55rem; font-size: .8rem; }
+    .pf-readout { font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 1.5em; }
+    .pf-flow { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .pf-flow-box { background: var(--light); border-radius: 8px; padding: .85rem 1.1rem; text-align: center; }
+    .pf-flow-box strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--navy); line-height: 1.2; }
+    .pf-flow-box span { font-size: .82rem; color: #3f4d59; }
+    .pf-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; font-weight: 500; }
+    .pf-links a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid rgba(184,151,10,.45); }
+    .pf-links a:hover { border-bottom-color: var(--accent); }
+    .pf-foot {
+      max-width: 1100px; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--border);
+      font-size: .82rem; color: var(--muted); line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+      .pf-grid { grid-template-columns: minmax(0, 1fr); }
+      .pf-hero { padding: 8rem 1.5rem 3.5rem; }
+      .pf-wrap { padding: 3rem 1.25rem 4rem; }
+      .pf-card { padding: 1.4rem; }
+      .pf-row-label, .pf-picker-label { flex-basis: 100%; }
+    }
+"""
+
+PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
+<header class="pf-hero">
+  <div class="pf-hero-inner">
+    <div class="blog-kicker">Data portfolio</div>
+    <h1>Public data, honest tests, decisions people can use</h1>
+    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Try the small version here; the full page, code and data are one click away.</p>
+    <ul class="pf-skills" aria-label="Skills">
+      <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
+    </ul>
+  </div>
+</header>
+
+<main class="pf-wrap" id="main">
+  <div class="pf-grid">
+{%- macro head(c) %}
+    <p class="pf-eyebrow">{{ c.eyebrow }}</p>
+    <h2>{{ c.title }}</h2>
+    <p class="pf-question">{{ c.question }}</p>
+{%- endmacro %}
+{%- macro toggle(c, label) %}
+    <div class="pf-toggle" role="group" aria-label="{{ label }}">
+      {% for v in c.views %}<button type="button" class="pf-btn" data-pf-view="{{ v.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v.label }}</button>{% endfor %}
+    </div>
+{%- endmacro %}
+{%- macro foot(c) %}
+    {% if c.shows %}<p class="pf-small">Shows: {{ c.shows }}</p>{% endif %}
+    {% if c.links %}<p class="pf-links">{% for l in c.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}</p>{% elif c.links_note %}<p class="pf-small">{{ c.links_note }}</p>{% endif %}
+{%- endmacro %}
+
+{% set c = cards.wtngd %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
+{{ head(c) }}
+{{ toggle(c, "Choose a view") }}
+    <div class="pf-panel" data-pf-panel="causes">
+      <div class="pf-stack" role="img" aria-label="Cell sites out by cause: {% for s in c.causes %}{{ s.label|lower }} {{ s.display }}{{ ', ' if not loop.last }}{% endfor %}">
+        {% for s in c.causes %}<div class="pf-seg-{{ s.key }}" style="width: {{ '%.2f'|format(100 * s.value / c.causes_total) }}%"></div>{% endfor %}
+      </div>
+      <p class="pf-legend">{% for s in c.causes %}{% if s.key in ('power', 'transport') %}<strong class="pf-key-{{ s.key }}">{{ s.label }} {{ s.display }}</strong>{% elif s.key == 'damage' %}<strong>{{ s.label }} {{ s.display }}</strong>{% else %}{{ s.label }} {{ s.display }}{% endif %}{{ ' &middot; '|safe if not loop.last }}{% endfor %}</p>
+      <p class="pf-small">{{ c.causes_note }}</p>
+    </div>
+    <div class="pf-panel" data-pf-panel="zones" hidden>
+      {% set zmax = c.zones|map(attribute='value')|max %}
+      {% for z in c.zones %}<div class="pf-row"><span class="pf-row-label">{{ z.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format([92 * z.value / zmax, 1.5]|max) }}%"></div></div><span class="pf-row-value">{{ z.display }}</span></div>{% endfor %}
+      <p class="pf-small">{{ c.zones_note }}</p>
+    </div>
+    <p class="pf-text"><strong>Takeaway:</strong> {{ c.takeaway }}</p>
+{{ foot(c) }}
+  </article>
+
+{% set c = cards.btngd %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
+{{ head(c) }}
+{{ toggle(c, "Choose which winds") }}
+    {% for v in c.views %}
+    <div class="pf-panel" data-pf-panel="{{ v.id }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="pf-diverge" role="img" aria-label="{{ c.summary[v.id] }}">
+        {% for s in c.storms %}{% set g = s[v.id] %}
+        <div class="pf-drow"><span class="pf-drow-name">{{ s.name }}</span><div class="pf-dtrack">{% if g != 0 %}<div class="pf-dbar pf-dbar--{{ 'gain' if g > 0 else 'loss' }}" style="width: {{ '%.2f'|format(48 * (g|abs) / c.scale) }}%"></div>{% endif %}</div><span class="pf-drow-value">{{ s[v.id ~ '_display'] }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <p class="pf-small">{{ c.axis_note }}</p>
+    <p class="pf-text"><strong>Result: {{ c.verdict }}.</strong> {{ c.result }}</p>
+{{ foot(c) }}
+  </article>
+
+{% set c = cards.retention %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-calc='{{ calc_json }}'>
+{{ head(c) }}
+    <div class="pf-picker" role="group" aria-label="Monthly margin"><span class="pf-picker-label">Monthly margin</span>
+      {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
+    </div>
+    <div class="pf-picker" role="group" aria-label="Extra months kept"><span class="pf-picker-label">Extra months kept</span>
+      {% for k in c.months %}<button type="button" class="pf-btn" data-pf-months="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.months else 'false' }}">{{ k.display }}</button>{% endfor %}
+    </div>
+    <div class="pf-result"><span id="pf-save-label">Most a save is worth</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ 'x' ~ c.default.months].display }}</output></div>
+    <p class="pf-small">{{ c.note }}</p>
+{{ foot(c) }}
+  </article>
+
+{% set c = cards.medicaid %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-years>
+{{ head(c) }}
+    <svg class="pf-chart" viewBox="0 0 {{ med.w }} {{ med.h }}" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
+      {% for t in med.ticks %}<line class="pf-grid-line" x1="{{ med.left }}" x2="{{ med.w - med.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text x="{{ med.left - 6 }}" y="{{ t.y + 4 }}" text-anchor="end">{{ t.display }}</text>{% endfor %}
+      {% for p in med.points %}<rect class="pf-sel" data-pf-sel="{{ p.t }}" x="{{ p.x - med.step / 2 }}" y="{{ med.top }}" width="{{ med.step }}" height="{{ med.h - med.top - med.bottom }}"{% if p.t != med.default %} visibility="hidden"{% endif %}/>{% endfor %}
+      <line class="pf-zero" x1="{{ med.left }}" x2="{{ med.w - med.right }}" y1="{{ med.zero }}" y2="{{ med.zero }}"/>
+      {% for p in med.points %}<line class="pf-ci" x1="{{ p.x }}" x2="{{ p.x }}" y1="{{ p.ylo }}" y2="{{ p.yhi }}"/><circle class="pf-pt{{ ' pf-pt--ref' if p.t == -1 }}" cx="{{ p.x }}" cy="{{ p.y }}" r="4.5"/><text x="{{ p.x }}" y="{{ med.h - med.bottom + 16 }}" text-anchor="middle">{{ p.t_display }}</text>{% endfor %}
+    </svg>
+    <div class="pf-years" role="group" aria-label="Choose a year relative to expansion">
+      {% for p in c.points %}<button type="button" class="pf-btn" data-pf-year="{{ p.t }}" data-pf-readout="{{ p.readout }}" aria-pressed="{{ 'true' if p.t == med.default else 'false' }}">{{ p.t_display }}</button>{% endfor %}
+    </div>
+    <p class="pf-readout" aria-live="polite">{{ med.default_readout }}</p>
+    <p class="pf-small">{{ c.chart_note }}</p>
+    <p class="pf-text"><strong>Takeaway:</strong> {{ c.takeaway }}</p>
+{{ foot(c) }}
+  </article>
+
+{% set c = cards.mlb %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
+{{ head(c) }}
+{{ toggle(c, "Show as") }}
+    <div class="pf-panel" role="img" aria-label="{{ c.aria }}">
+      {% for o in c.outcomes %}<div class="pf-row"><span class="pf-row-label">{{ o.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format(o.share) }}%"></div></div><span class="pf-row-value"><span data-pf-show="count">{{ o.n }}</span><span data-pf-show="share" hidden>{{ o.share_display }}</span></span></div>{% endfor %}
+    </div>
+    <p class="pf-small"><span data-pf-show="count">{{ c.chart_note.count }}</span><span data-pf-show="share" hidden>{{ c.chart_note.share }}</span></p>
+    <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
+{{ foot(c) }}
+  </article>
+
+{% set c = cards.breach %}
+  <article class="pf-card" id="pf-{{ c.id }}">
+{{ head(c) }}
+    <div class="pf-flow">
+      {% for f in c.flow %}<div class="pf-flow-box"><strong>{{ f.display }}</strong><span>{{ f.label }}</span></div>{% if not loop.last %}<svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg>{% endif %}{% endfor %}
+    </div>
+{{ foot(c) }}
+  </article>
+
+{% set c = cards.fiber %}
+  <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
+{{ head(c) }}
+    <p class="pf-small">{{ c.note }}</p>
+  </article>
+  </div>
+  <p class="pf-foot">The views are the author&rsquo;s alone. Each project lists its sources and licences on its own page.</p>
+</main>
+
+<script>
+(function () {
+  function press(btns, on) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); }
+  document.querySelectorAll('[data-pf-toggle]').forEach(function (card) {
+    var btns = Array.prototype.slice.call(card.querySelectorAll('[data-pf-view]'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-pf-view');
+        press(btns, b);
+        card.querySelectorAll('[data-pf-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-pf-panel') !== v; });
+        card.querySelectorAll('[data-pf-show]').forEach(function (s) { s.hidden = s.getAttribute('data-pf-show') !== v; });
+      });
+    });
+  });
+  document.querySelectorAll('[data-pf-calc]').forEach(function (card) {
+    var grid = JSON.parse(card.getAttribute('data-pf-calc')), out = card.querySelector('output');
+    var ms = Array.prototype.slice.call(card.querySelectorAll('[data-pf-margin]'));
+    var ks = Array.prototype.slice.call(card.querySelectorAll('[data-pf-months]'));
+    function cur(list, attr) { return list.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute(attr); }
+    function update() { out.textContent = grid[cur(ms, 'data-pf-margin') + 'x' + cur(ks, 'data-pf-months')]; }
+    ms.forEach(function (b) { b.addEventListener('click', function () { press(ms, b); update(); }); });
+    ks.forEach(function (b) { b.addEventListener('click', function () { press(ks, b); update(); }); });
+  });
+  document.querySelectorAll('[data-pf-years]').forEach(function (card) {
+    var btns = Array.prototype.slice.call(card.querySelectorAll('[data-pf-year]')), out = card.querySelector('.pf-readout');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-pf-year');
+        press(btns, b);
+        out.textContent = b.getAttribute('data-pf-readout');
+        card.querySelectorAll('[data-pf-sel]').forEach(function (r) {
+          r.setAttribute('visibility', r.getAttribute('data-pf-sel') === t ? 'visible' : 'hidden');
+        });
+      });
+    });
+  });
+})();
+</script>
 """ + _BLOG_FOOT
 
 
