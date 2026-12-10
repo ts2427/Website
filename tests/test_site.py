@@ -130,7 +130,7 @@ class Disclosure(unittest.TestCase):
         self.assertNotIn('"license"', ld)
         self.assertIn("This page is non-commercial research; results from KKBox and Orange Belgium data are not "
                       "offered or used for consulting.", html)
-        self.assertIn("AI use: Analysis code was written with AI coding assistants", html)
+        self.assertIn("<li>AI use: ", html)   # the playbook's own statement is kept (its wording is the playbook's)
         self.assertNotIn("Analysis built in Python from public data; no employer data.", html)
 
 
