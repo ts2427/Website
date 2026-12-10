@@ -405,7 +405,7 @@
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
     <h1>Public data, honest tests, decisions people can use</h1>
-    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Try the small version here; the full page, code and data are one click away.</p>
+    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Each card links to the full analysis, and to code and data where they can be shared.</p>
     <ul class="pf-skills" aria-label="Skills">
       <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
     </ul>
@@ -418,7 +418,7 @@
 
   <article class="pf-card" id="pf-wtngd" data-pf-toggle>
 
-    <p class="pf-eyebrow">Open dataset · 22 hurricanes, 2017–2026</p>
+    <p class="pf-eyebrow">Open dataset · 22 hurricanes and tropical storms, 2017–2026</p>
     <h2>When the Network Goes Dark</h2>
     <p class="pf-question">Why do cell sites go quiet in hurricanes, and how fast do they come back?</p>
 
@@ -430,14 +430,14 @@
         <div class="pf-seg-power" style="width: 57.77%"></div><div class="pf-seg-transport" style="width: 29.98%"></div><div class="pf-seg-damage" style="width: 6.37%"></div><div class="pf-seg-unattributed" style="width: 5.88%"></div>
       </div>
       <p class="pf-legend"><strong class="pf-key-power">Power 58.0%</strong> &middot; <strong class="pf-key-transport">Transport 30.1%</strong> &middot; <strong>Damage 6.4%</strong> &middot; Unattributed 5.9%</p>
-      <p class="pf-small">Share of cell sites out, by the cause the FCC reports give, 17 storms pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).</p>
+      <p class="pf-small">Share of cell sites out, by the cause the FCC reports give: the 17 storms whose reports print cause columns (2019–2026), pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).</p>
     </div>
     <div class="pf-panel" data-pf-panel="zones" hidden>
       
       <div class="pf-row"><span class="pf-row-label">Inside 64-kt winds</span><div class="pf-track"><div class="pf-fill" style="width: 92.00%"></div></div><span class="pf-row-value">32.4%</span></div><div class="pf-row"><span class="pf-row-label">Outside 34-kt winds</span><div class="pf-track"><div class="pf-fill" style="width: 1.99%"></div></div><span class="pf-row-value">0.7%</span></div>
       <p class="pf-small">Peak share of cell sites out, by county wind zone.</p>
     </div>
-    <p class="pf-text"><strong>Takeaway:</strong> Towers mostly stand; they go quiet when they lose power or their network link. Half of the sites out were back in a median of 2 days after the peak.</p>
+    <p class="pf-text"><strong>Takeaway:</strong> Towers mostly stand; they go quiet when they lose power or their network link. Across 20 storms, the median time for half of a storm&#39;s peak outages to clear was 2 days.</p>
 
     <p class="pf-small">Shows: Building a checked, versioned dataset from 178 FCC reports; survival analysis.</p>
     <p class="pf-links"><a href="https://thresholddatasciences.com/analysis/when-the-network-goes-dark/">Full report</a><a href="https://github.com/ts2427/when-the-network-goes-dark-data">Code</a><a href="https://doi.org/10.5281/zenodo.24757924">Data (DOI)</a></p>
@@ -518,8 +518,8 @@
       </div>
     </div>
     
-    <p class="pf-small">Points gained over ranking counties by size: share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse.</p>
-    <p class="pf-text"><strong>Result: NO-GO.</strong> With actual winds the rule wins 12 of 13 storms; with the 48-hour forecast, 7. The forecast’s track error, not the rule, is the limit.</p>
+    <p class="pf-small">Percentage points gained over ranking counties by size: the share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse. Scored: the 13 storms with a National Hurricane Center advisory 48 hours before arrival, of 16 eligible (Barry, Nicole, Debby had none).</p>
+    <p class="pf-text"><strong>Result: NO-GO</strong> (the rule failed the pass/fail test set before scoring). With actual winds the rule wins 12 of 13 storms; with the 48-hour forecast, 7. The forecast’s track error, not the rule, is the limit.</p>
 
     <p class="pf-small">Shows: Pass/fail rule set in advance, leakage tests, reporting a negative result.</p>
     <p class="pf-small">Write-up and code coming.</p>
@@ -543,7 +543,7 @@
       <thead><tr><th scope="col">Margin</th><th scope="col">1.0% churn</th><th scope="col">1.25% churn</th><th scope="col">1.5% churn</th></tr></thead>
       <tbody><tr><th scope="row">$35</th><td>$1,930</td><td>$1,690</td><td>$1,500</td></tr><tr><th scope="row">$50</th><td>$2,750</td><td>$2,410</td><td>$2,140</td></tr><tr><th scope="row">$65</th><td>$3,580</td><td>$3,140</td><td>$2,790</td></tr></tbody>
     </table>
-    <p class="pf-small">Customer lifetime value at a 10% annual discount, using the playbook&#39;s model. Exploratory; the full analysis adds save rates, contact costs and backfire.</p>
+    <p class="pf-small">Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook&#39;s formula. The playbook&#39;s headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.</p>
 
     <p class="pf-small">Shows: Churn models, lifetime value, uplift targeting, fairness checks.</p>
     <p class="pf-links"><a href="/retention-playbook">Full playbook</a></p>
@@ -565,8 +565,8 @@
       <button type="button" class="pf-btn" data-pf-year="-5" data-pf-readout="Year −5: 0.6 pp (95% interval −0.9 to 2.1)" aria-pressed="false">−5</button><button type="button" class="pf-btn" data-pf-year="-4" data-pf-readout="Year −4: 0.2 pp (95% interval −0.9 to 1.3)" aria-pressed="false">−4</button><button type="button" class="pf-btn" data-pf-year="-3" data-pf-readout="Year −3: −0.2 pp (95% interval −1.2 to 0.8)" aria-pressed="false">−3</button><button type="button" class="pf-btn" data-pf-year="-2" data-pf-readout="Year −2: 0.3 pp (95% interval −0.5 to 1.1)" aria-pressed="false">−2</button><button type="button" class="pf-btn" data-pf-year="-1" data-pf-readout="Year −1: reference year (0 by construction)" aria-pressed="false">−1</button><button type="button" class="pf-btn" data-pf-year="0" data-pf-readout="Year 0: −4.1 pp (95% interval −5.8 to −2.3)" aria-pressed="true">0</button><button type="button" class="pf-btn" data-pf-year="1" data-pf-readout="Year +1: −6.9 pp (95% interval −9.8 to −3.9)" aria-pressed="false">+1</button><button type="button" class="pf-btn" data-pf-year="2" data-pf-readout="Year +2: −7.5 pp (95% interval −10.7 to −4.2)" aria-pressed="false">+2</button><button type="button" class="pf-btn" data-pf-year="3" data-pf-readout="Year +3: −8.4 pp (95% interval −11.6 to −5.2)" aria-pressed="false">+3</button><button type="button" class="pf-btn" data-pf-year="4" data-pf-readout="Year +4: −8.0 pp (95% interval −11.6 to −4.5)" aria-pressed="false">+4</button><button type="button" class="pf-btn" data-pf-year="5" data-pf-readout="Year +5: −8.6 pp (95% interval −12.1 to −5.1)" aria-pressed="false">+5</button>
     </div>
     <p class="pf-readout" aria-live="polite">Year 0: −4.1 pp (95% interval −5.8 to −2.3)</p>
-    <p class="pf-small">Change in the uninsured rate among low-income adults, percentage points, by year relative to expansion, with 95% intervals. Select a year for its estimate.</p>
-    <p class="pf-text"><strong>Takeaway:</strong> Expansion lowered the uninsured rate among low-income adults by 7.2 percentage points (95% interval 4.6 to 9.7).</p>
+    <p class="pf-small">Change in the uninsured rate among low-income adults, in percentage points (pp), by year relative to expansion, with 95% intervals. Select a year for its estimate.</p>
+    <p class="pf-text"><strong>Takeaway, average over the years after expansion:</strong> Expansion lowered the uninsured rate among low-income adults by 7.2 percentage points (95% interval 4.6 to 9.7).</p>
 
     <p class="pf-small">Shows: Difference-in-differences with staggered adoption.</p>
     <p class="pf-links"><a href="https://thresholddatasciences.com/analysis/medicaid-expansion-uninsured/">Full analysis</a></p>
@@ -599,17 +599,17 @@
     <h2>Breach disclosure research pipeline</h2>
     <p class="pf-question">Turning public breach records into events a study can trust.</p>
     <div class="pf-flow">
-      <div class="pf-flow-box"><strong>1,054</strong><span>public records</span></div><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg><div class="pf-flow-box"><strong>489</strong><span>distinct events</span></div>
+      <div class="pf-flow-box"><strong>1,054</strong><span>breach notices</span></div><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg><div class="pf-flow-box"><strong>489</strong><span>distinct events</span></div>
     </div>
 
-    <p class="pf-small">Shows: Deduplication, entity linking, a Python and Snowflake pipeline. The data are licensed, so there is no public download.</p>
+    <p class="pf-small">Shows: Deduplication, entity linking, a Python and Snowflake pipeline. The notices are compiled from public filings in a licensed database whose terms do not allow redistribution, so there is no public download.</p>
     
   </article>
 
 
   <article class="pf-card pf-card--pending" id="pf-fiber">
 
-    <p class="pf-eyebrow">Working paper · 2027</p>
+    <p class="pf-eyebrow">Working paper · 2026</p>
     <h2>Competition Without Discipline?</h2>
     <p class="pf-question">Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.</p>
     <p class="pf-small">Results appear here once the paper is submitted.</p>
@@ -666,7 +666,7 @@
 </script>
 
 <footer>
-  <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD Candidate, Business Analytics &nbsp;&middot;&nbsp; University of South Alabama · Mitchell College of Business</p>
+  <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD candidate in Business Administration (Business Analytics), University of South Alabama</p>
   <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved.</p>
   <p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>
 </footer>

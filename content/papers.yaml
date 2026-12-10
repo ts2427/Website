@@ -106,7 +106,7 @@
   featured: false
 
 # --- Practitioner publications ------------------------------------------------
-- title: "Navigating the Shadows — A Comprehensive Framework for Anticipating, Identifying, and Managing Shadow IT in Organizations"
+- title: "Navigating the Shadows: A Comprehensive Framework for Anticipating, Identifying, and Managing Shadow IT"
   authors: ["Spivey, T. D.", "McIlveene, T."]
   year: 2024
   stream: security_culture
@@ -114,7 +114,7 @@
   status: published
   venue: "ISACA Journal, 6"
   abstract: ""
-  url: ""
+  url: "https://www.isaca.org/resources/isaca-journal/issues/2024/volume-6/navigating-the-shadows"
   featured: false
 
 - title: "To Fear or Not to Fear: How to Create an Optimal Security Culture"
@@ -125,5 +125,5 @@
   status: published
   venue: "ISACA Journal, 6, 34–37"
   abstract: ""
-  url: ""
+  url: "https://www.isaca.org/resources/isaca-journal/issues/2023/volume-6/to-fear-or-not-to-fear-how-to-create-an-optimal-security-culture"
   featured: false

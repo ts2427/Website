@@ -95,7 +95,10 @@ class ExpectedValues(unittest.TestCase):
                          {"power": 58.0, "transport": 30.1, "damage": 6.4, "unattributed": 5.9})
         self.assertEqual([s["label"] for s in c["causes"]], ["Power", "Transport", "Damage", "Unattributed"])
         self.assertEqual({z["key"]: z["value"] for z in c["zones"]}, {"inside 64 kt": 32.4, "outside 34 kt": 0.7})
-        self.assertIn("median of 2 days", c["takeaway"])
+        self.assertIn("Across 20 storms, the median time for half of a storm's peak outages to clear was 2 days",
+                      c["takeaway"])
+        self.assertIn("22 hurricanes and tropical storms, 2017\u20132026", c["eyebrow"])
+        self.assertIn("the 17 storms whose reports print cause columns (2019\u20132026)", c["causes_note"])
         self.assertIn("Shares add to 100.4%", c["causes_note"])
 
     def test_btngd(self):
@@ -129,7 +132,22 @@ class ExpectedValues(unittest.TestCase):
         self.assertTrue(c["source"][0].get("constants"), "MLB numbers are flagged as constants until a file exists")
 
     def test_breach(self):
-        self.assertEqual([f["display"] for f in self.cards["breach"]["flow"]], ["1,054", "489"])
+        c = self.cards["breach"]
+        self.assertEqual([f["display"] for f in c["flow"]], ["1,054", "489"])
+        self.assertEqual(c["flow"][0]["label"], "breach notices")
+        self.assertIn("compiled from public filings in a licensed database", c["shows"])
+
+    def test_phase1_wording(self):
+        self.assertEqual(self.cards["fiber"]["eyebrow"], "Working paper \u00b7 2026")
+        b = self.cards["btngd"]
+        self.assertEqual(b["verdict_plain"], "the rule failed the pass/fail test set before scoring")
+        self.assertIn("Scored: the 13 storms with a National Hurricane Center advisory 48 hours before arrival, "
+                      "of 16 eligible (Barry, Nicole, Debby had none)", b["axis_note"])
+        self.assertEqual(self.cards["medicaid"]["takeaway_label"], "Takeaway, average over the years after expansion")
+        r = self.cards["retention"]
+        self.assertEqual(r["headline"]["value"], 1660)
+        self.assertTrue(r["note"].startswith("Steady-churn scenario"))
+        self.assertIn("$1,660", r["note"])
 
     def test_retention_values(self):
         """Nine values of a save from the playbook's formula (sim.js customerValue), nearest $10."""

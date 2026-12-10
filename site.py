@@ -207,9 +207,6 @@ RESEARCH_STREAMS = [
 ]
 RESEARCH_STREAMS = [s for s in RESEARCH_STREAMS if s["papers"]]
 
-N_SOLE_WP = sum(1 for p in PAPERS
-                if p["sole"] and p["status"] == "working_paper"
-                and p["kind"] != "practitioner")
 
 COURSES = load_yaml("courses")
 for _inst in COURSES:
@@ -254,11 +251,23 @@ for _e in load_yaml("education"):
     EDUCATION.append(_e)
 
 # Headline numbers in the About card. Methodological, not results.
+# Counted from papers.yaml. Essays are counted once: "further" working papers exclude them.
+N_FURTHER_WP = sum(1 for p in PAPERS_RAW
+                   if p.get("kind") == "research" and p.get("status") == "working_paper"
+                   and shown(p.get("title")))
+N_ISACA = sum(1 for p in PAPERS_RAW
+              if p.get("kind") == "practitioner" and p.get("status") == "published"
+              and "ISACA Journal" in (p.get("venue") or ""))
+
+
+def _plural(n, one, many):
+    return one if n == 1 else many
+
+
 STATS = [
-    {"value": str(N_ESSAYS), "label": "dissertation essays"},
-    {"value": str(N_SOLE_WP),
-     "label": "sole-authored paper" if N_SOLE_WP == 1
-              else "sole-authored papers"},
+    {"value": str(N_ESSAYS), "label": _plural(N_ESSAYS, "dissertation essay", "dissertation essays")},
+    {"value": str(N_FURTHER_WP), "label": _plural(N_FURTHER_WP, "further working paper", "further working papers")},
+    {"value": str(N_ISACA), "label": _plural(N_ISACA, "ISACA Journal article", "ISACA Journal articles")},
 ]
 STATS = [s for s in STATS if shown(s["value"]) and s["value"] != "0"]
 
@@ -273,17 +282,18 @@ _pos_dept = clean(POSITION["department"])
 DEGREE_WORDING = {
     "candidate": {
         "name_suffix": "",
-        "short_title": "PhD Candidate, Business Analytics",
+        "short_title": ("PhD candidate in Business Administration (Business Analytics), "
+                        "University of South Alabama"),
         "job_title": "PhD Candidate",
-        "hero_line": ("PhD Candidate, Business Administration (Business Analytics) · "
+        "hero_line": ("PhD candidate in Business Administration (Business Analytics), "
                       "University of South Alabama · Mitchell College of Business"),
         "defense_line": "PhD expected May 2027 (dissertation defense January 2027)",
-        "about_role": "PhD Candidate — Business Analytics",
-        "footer": "PhD Candidate, University of South Alabama · Mitchell College of Business",
+        "about_role": "PhD candidate in Business Administration (Business Analytics)",
+        "footer": ("PhD candidate in Business Administration (Business Analytics), "
+                   "University of South Alabama"),
         "bio_first": (
-            "Timothy D. Spivey is a doctoral candidate in Business Administration, "
-            "with a concentration in Business Analytics, at the University of South "
-            "Alabama, where his dissertation examines what mandatory breach disclosure "
+            "Timothy D. Spivey is a PhD candidate in Business Administration "
+            "(Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure "
             "timing actually does — to markets, to organizations, and to boards."),
     },
     "defended": {
@@ -404,8 +414,9 @@ ABOUT = {
         "and whether the public data used to answer that question can support "
         "the answer. The empirical design compares breaches at carriers subject "
         "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
-        "public firms, using 1,054 public breach records from 2006 to 2025 that "
-        "resolve to 489 distinct breach events.",
+        "public firms, using 1,054 breach notices from 2006 to 2025, compiled from "
+        "public filings in a licensed database, that resolve to 489 distinct "
+        "breach events.",
 
         "His broader work follows two lines. One examines security culture: whether "
         "fear-based policies, rigid IT controls and workplace surveillance create "
@@ -415,10 +426,10 @@ ABOUT = {
         "customers to retain.",
 
         "Outside the dissertation, he supervises management information systems at "
-        "Mediacom Communications and teaches Introduction to Entrepreneurship and "
-        "Entrepreneurship Marketing and Sales as an adjunct at Pensacola State "
-        "College. Nearly twenty years of "
-        "telecom operations lies beneath the research: he has built the reporting "
+        "Mediacom Communications and teaches Introduction to Entrepreneurship, and "
+        "from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at "
+        "Pensacola State College. More than 15 years in telecom operations lie "
+        "beneath the research: he has built the reporting "
         "pipelines, sat in the escalation calls, and watched compliance decisions get "
         "made under real pressure. That is why the empirical questions he chases are "
         "the ones practitioners recognize.",
@@ -541,7 +552,7 @@ The pun was sitting right there.</p>
 <p>Research notes as the dissertation moves toward defense — methods,
 measurement decisions, and the occasional dead end, because dead ends are data
 too. Commentary on disclosure regulation as it keeps evolving. Notes from
-teaching entrepreneurship and small business accounting, and from nearly twenty
+teaching entrepreneurship and small business accounting, and from more than 15
 years of telecom operations that keep the empirical questions honest.</p>
 
 <p>The cadence will be honest rather than ambitious: I will write when I have
@@ -559,13 +570,15 @@ something worth saying, and not otherwise. If that suits you, there is an
         "note": ("Update, November 2026: The 1,054 figure counts public breach "
                  "records, which resolve to 489 distinct breach events. The "
                  "analysis has since been revised, and final results will be "
-                 "reported with the dissertation."),
+                 "reported with the dissertation. Updated 10 December 2026: the "
+                 "post now gives the corrected counts and the revised findings, "
+                 "and the count of ISACA Journal articles is corrected to two."),
         "title": "The Faster-Is-Better Assumption",
         "date": "2026-07-20",
         "tags": ["Mandatory Disclosure", "Cybersecurity", "Research"],
         "summary": ("The assumption behind mandatory breach disclosure timing "
-                    "is that faster equals better. Across 1,054 breach events "
-                    "and three empirical channels, that assumption doesn't "
+                    "is that faster equals better. Across 1,054 breach records "
+                    "(489 distinct events) and three empirical channels, that assumption doesn't "
                     "hold up well."),
         "body": """
 <p>The assumption behind mandatory breach disclosure timing is that faster =
@@ -575,19 +588,22 @@ drops.</p>
 <p>I've been testing that assumption for a while now. It doesn't hold up
 well.</p>
 
-<p>Using event study methodology across 1,054 breach events, with the FCC's
+<p>Using event study methodology across 1,054 breach records (489 distinct
+events), with the FCC's
 2007 disclosure rule as a natural experiment, my research traces what
 regulatory timing actually does to pricing efficiency, post-disclosure
-uncertainty, and governance structures. The consistent finding: real costs,
-across all three channels, without the regulatory payoff. Faster disclosure
-moves the information asymmetry problem — it doesn't solve it.</p>
+uncertainty, and governance structures. The revised analysis finds no reliable
+difference in any of the three channels: breaches at regulated carriers look
+like breaches at other firms in the market reaction, the change in return
+volatility and executive departures, and disclosure timing is not associated
+with the market reaction.</p>
 
 <p>That thread connects back to earlier work during my MBA on the cable and
 telecom industry, where the same gap kept showing up between policy intent and
 market reality.</p>
 
-<p>Three ISACA Journal publications, a co-authored empirical paper in
-progress, and nearly 20 years in telecom operations underneath all of it.</p>
+<p>Two ISACA Journal articles and more than 15 years in telecom operations
+underneath all of it.</p>
 
 <p>Still a lot of work left on this. If any of it connects with work you're
 doing, I'd love to hear about it.</p>
@@ -725,7 +741,7 @@ July 27, 2026.</em></p>
                     "is replaying the same dynamic — in months instead of "
                     "years."),
         "body": """
-<p>In 2025 I published a piece in the ISACA Journal on shadow IT governance —
+<p>In 2024 I published a piece in the ISACA Journal on shadow IT governance —
 specifically how and why employees adopt unauthorized technology outside of
 sanctioned IT channels, and what that means for organizational security
 culture.</p>
@@ -833,7 +849,7 @@ August 3, 2026.</em></p>
         "body": """
 <p>On Monday I made an argument: rules change what organizations are required
 to do, but rarely change what they are. The research I cited backs it. So does
-most of what I've seen in 20 years of operations.</p>
+most of what I've seen in more than 15 years of operations.</p>
 
 <p>But the honest version of that argument has to survive its best
 counterexample — and I'd rather go looking for it than wait for it to find
@@ -861,17 +877,16 @@ August 5, 2026.</em></p>
         "title": "What the Broadband Labels Revealed",
         "date": "2026-08-10",
         "tags": ["Telecom", "FCC", "Mandatory Disclosure"],
-        "summary": ("The FCC's broadband nutrition labels were identical for "
-                    "all 35 ISPs a 2025 study scored. What the mandate "
-                    "produced depended entirely on what each organization "
-                    "already was."),
+        "summary": ("The FCC's broadband label mandate was identical for all "
+                    "35 ISPs a 2025 study scored. What it produced depended "
+                    "on what each organization already was."),
         "body": """
 <p>In 2021, Congress mandated "broadband nutrition labels" — standardized
 disclosures of pricing, fees, and speeds, modeled on FDA food labels. The FCC
 adopted the rules in November 2022. Unanimously. Full compliance was required
 by October 2024.</p>
 
-<p>I've spent nearly 20 years in this industry. Here's how it played out.</p>
+<p>I've spent more than 15 years in this industry. Here's how it played out.</p>
 
 <p>A 2025 study by Obar and Chen (York University, presented at TPRC) assessed
 35 ISPs against ten FCC-mandated criteria — label placement, formatting,
@@ -1104,7 +1119,7 @@ August 19, 2026.</em></p>
 putting fiber in the ground in the counties around us. Florida was allocated
 $1.16 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
-counties between Pensacola and Montgomery. I've spent nearly 20 years in this
+counties between Pensacola and Montgomery. I've spent more than 15 years in this
 industry, in this region. So I've been watching this one closely.</p>
 
 <p>Here's the timeline that should get more attention than it does.</p>
@@ -1868,7 +1883,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .about-school { font-size: .82rem; color: var(--muted); }
     .about-second-role { font-size: .78rem; color: var(--muted); font-style: italic; margin: .3rem 0 .75rem; padding-top: .3rem; border-top: 1px solid var(--border); }
     .about-stat-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .9rem;
       margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
     }
     .about-stat strong { display: block; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
@@ -2806,7 +2821,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
 
 _BLOG_FOOT = r"""
 <footer>
-  <p><strong>{{ site.name }}</strong> &nbsp;&middot;&nbsp; {{ site.title }} &nbsp;&middot;&nbsp; {{ site.institution }}</p>
+  <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
   <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.</p>
   {% if site.ga_measurement_id %}<p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>{% endif %}
 </footer>
@@ -3011,7 +3026,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
     <h1>Public data, honest tests, decisions people can use</h1>
-    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Try the small version here; the full page, code and data are one click away.</p>
+    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Each card links to the full analysis, and to code and data where they can be shared.</p>
     <ul class="pf-skills" aria-label="Skills">
       <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
     </ul>
@@ -3051,7 +3066,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
       {% for z in c.zones %}<div class="pf-row"><span class="pf-row-label">{{ z.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format([92 * z.value / zmax, 1.5]|max) }}%"></div></div><span class="pf-row-value">{{ z.display }}</span></div>{% endfor %}
       <p class="pf-small">{{ c.zones_note }}</p>
     </div>
-    <p class="pf-text"><strong>Takeaway:</strong> {{ c.takeaway }}</p>
+    <p class="pf-text"><strong>{{ c.takeaway_label or "Takeaway" }}:</strong> {{ c.takeaway }}</p>
 {{ foot(c) }}
   </article>
 
@@ -3069,7 +3084,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     </div>
     {% endfor %}
     <p class="pf-small">{{ c.axis_note }}</p>
-    <p class="pf-text"><strong>Result: {{ c.verdict }}.</strong> {{ c.result }}</p>
+    <p class="pf-text"><strong>Result: {{ c.verdict }}</strong> ({{ c.verdict_plain }}). {{ c.result }}</p>
 {{ foot(c) }}
   </article>
 
@@ -3106,7 +3121,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     </div>
     <p class="pf-readout" aria-live="polite">{{ med.default_readout }}</p>
     <p class="pf-small">{{ c.chart_note }}</p>
-    <p class="pf-text"><strong>Takeaway:</strong> {{ c.takeaway }}</p>
+    <p class="pf-text"><strong>{{ c.takeaway_label or "Takeaway" }}:</strong> {{ c.takeaway }}</p>
 {{ foot(c) }}
   </article>
 

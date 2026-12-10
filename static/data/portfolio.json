@@ -4,7 +4,7 @@
  "cards": [
   {
    "id": "wtngd",
-   "eyebrow": "Open dataset · 22 hurricanes, 2017–2026",
+   "eyebrow": "Open dataset · 22 hurricanes and tropical storms, 2017–2026",
    "title": "When the Network Goes Dark",
    "question": "Why do cell sites go quiet in hurricanes, and how fast do they come back?",
    "views": [
@@ -44,7 +44,7 @@
     }
    ],
    "causes_total": 100.4,
-   "causes_note": "Share of cell sites out, by the cause the FCC reports give, 17 storms pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).",
+   "causes_note": "Share of cell sites out, by the cause the FCC reports give: the 17 storms whose reports print cause columns (2019–2026), pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).",
    "zones": [
     {
      "key": "inside 64 kt",
@@ -60,7 +60,7 @@
     }
    ],
    "zones_note": "Peak share of cell sites out, by county wind zone.",
-   "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Half of the sites out were back in a median of 2 days after the peak.",
+   "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Across 20 storms, the median time for half of a storm's peak outages to clear was 2 days.",
    "shows": "Building a checked, versioned dataset from 178 FCC reports; survival analysis.",
    "links": [
     {
@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:37:30Z"
+   "built_at": "2026-12-10T19:04:01Z"
   },
   {
    "id": "btngd",
@@ -208,9 +208,10 @@
     "forecast": "Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses",
     "observed": "Gain by storm with actual winds: 12 wins, 1 tie"
    },
-   "axis_note": "Points gained over ranking counties by size: share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse.",
+   "axis_note": "Percentage points gained over ranking counties by size: the share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse. Scored: the 13 storms with a National Hurricane Center advisory 48 hours before arrival, of 16 eligible (Barry, Nicole, Debby had none).",
    "result": "With actual winds the rule wins 12 of 13 storms; with the 48-hour forecast, 7. The forecast’s track error, not the rule, is the limit.",
    "verdict": "NO-GO",
+   "verdict_plain": "the rule failed the pass/fail test set before scoring",
    "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
    "links": [],
    "links_note": "Write-up and code coming.",
@@ -230,7 +231,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:37:30Z"
+   "built_at": "2026-12-10T19:04:01Z"
   },
   {
    "id": "retention",
@@ -326,7 +327,11 @@
      "display": "$2,790"
     }
    },
-   "note": "Customer lifetime value at a 10% annual discount, using the playbook's model. Exploratory; the full analysis adds save rates, contact costs and backfire.",
+   "headline": {
+    "value": 1660,
+    "display": "$1,660"
+   },
+   "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
    "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
    "links": [
     {
@@ -345,9 +350,17 @@
      "path": "docs/simulator/sim.js",
      "sha256": "ffd626b01bf5987a2d5c9573e3d3f1b978168a9bf172b8c92bf29891b0383157",
      "committed": true
+    },
+    {
+     "repository": "retention-playbook",
+     "ref": "e523a74",
+     "path": "results/results.json",
+     "sha256": "b7ee41725181aedf1dc3d950190209ea26ff5a2fbcb7fe26eed7822959ea1dd6",
+     "committed": true,
+     "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-10T18:37:29Z"
+   "built_at": "2026-12-10T19:04:01Z"
   },
   {
    "id": "medicaid",
@@ -462,7 +475,8 @@
      "display": "−15"
     }
    ],
-   "chart_note": "Change in the uninsured rate among low-income adults, percentage points, by year relative to expansion, with 95% intervals. Select a year for its estimate.",
+   "chart_note": "Change in the uninsured rate among low-income adults, in percentage points (pp), by year relative to expansion, with 95% intervals. Select a year for its estimate.",
+   "takeaway_label": "Takeaway, average over the years after expansion",
    "takeaway": "Expansion lowered the uninsured rate among low-income adults by 7.2 percentage points (95% interval 4.6 to 9.7).",
    "shows": "Difference-in-differences with staggered adoption.",
    "links": [
@@ -487,7 +501,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:37:30Z"
+   "built_at": "2026-12-10T19:04:02Z"
   },
   {
    "id": "mlb",
@@ -543,7 +557,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-10T18:37:31Z"
+   "built_at": "2026-12-10T19:04:04Z"
   },
   {
    "id": "breach",
@@ -553,29 +567,29 @@
    "flow": [
     {
      "display": "1,054",
-     "label": "public records"
+     "label": "breach notices"
     },
     {
      "display": "489",
      "label": "distinct events"
     }
    ],
-   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The data are licensed, so there is no public download.",
+   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The notices are compiled from public filings in a licensed database whose terms do not allow redistribution, so there is no public download.",
    "links": [],
    "source": [
     {
      "repository": "Website",
-     "ref": "a7e084b",
-     "path": "content/applied.yaml",
-     "sha256": "fff3a20e5e21b36e31cabda4091e2f21b8c328b1d364f88e86631cfb84f2b7c1",
-     "committed": true
+     "ref": "e037332",
+     "path": "content/papers.yaml",
+     "sha256": "dcb53da6640b093721d764b6e879f85b2db13fb4a521f12c14caee629a597fc1",
+     "committed": false
     }
    ],
-   "built_at": "2026-12-10T18:37:31Z"
+   "built_at": "2026-12-10T19:04:04Z"
   },
   {
    "id": "fiber",
-   "eyebrow": "Working paper · 2027",
+   "eyebrow": "Working paper · 2026",
    "title": "Competition Without Discipline?",
    "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
    "note": "Results appear here once the paper is submitted.",
@@ -585,7 +599,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-10T18:37:31Z"
+   "built_at": "2026-12-10T19:04:04Z"
   }
  ]
 }

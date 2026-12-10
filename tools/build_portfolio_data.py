@@ -49,6 +49,7 @@ EXPECTED = {
     "btngd_observed": (12, 1, 0),
     "mlb": {"field": 5, "byes": 13, "seeds": 34, "of": 54},
     "retention_default": 2410,     # value of a save at $50 margin, 1.25% monthly churn, nearest $10
+    "retention_headline": 1660,    # playbook headline: sBG cohort model's customer value at a $50 margin, nearest $10
 }
 
 MLB_SOURCE_NOTE = "MLB postseason analysis, Dec 2026 (file not yet in a repo)"
@@ -138,6 +139,9 @@ def card_wtngd() -> dict:
         zones.append({"key": key, "label": label, "value": v, "display": f"{num(v)}%"})
 
     days = res["chapter_4"]["headlines"]["median_time_to_50pct_restored"]["value"]
+    n_days_storms = res["chapter_4"]["headlines"]["median_time_to_50pct_restored"]["n"]
+    cause_years = sorted(int(s["storm_key"].rsplit("_", 1)[1][:4]) for s in res["chapter_5"]["storms"])
+    check("WTNGD storms with cause data", len(cause_years), pooled["power"]["n"])
     check("WTNGD median days to 50% restored", days, EXPECTED["wtngd_median_days_to_50pct"])
     n_reports = res["chapter_1"]["headlines"]["n_reports_in_scope"]["value"]
 
@@ -148,19 +152,22 @@ def card_wtngd() -> dict:
 
     return {
         "id": "wtngd",
-        "eyebrow": f"Open dataset \u00b7 {len(storms)} hurricanes, {years[0]}\u2013{years[-1]}",
+        "eyebrow": (f"Open dataset \u00b7 {len(storms)} hurricanes and tropical storms, "
+                    f"{years[0]}\u2013{years[-1]}"),
         "title": "When the Network Goes Dark",
         "question": "Why do cell sites go quiet in hurricanes, and how fast do they come back?",
         "views": [{"id": "causes", "label": "Causes"}, {"id": "zones", "label": "By wind zone"}],
         "causes": causes,
         "causes_total": total,
-        "causes_note": (f"Share of cell sites out, by the cause the FCC reports give, {n_cause_storms} storms pooled. "
+        "causes_note": (f"Share of cell sites out, by the cause the FCC reports give: the {n_cause_storms} storms "
+                        f"whose reports print cause columns ({cause_years[0]}\u2013{cause_years[-1]}), pooled. "
                         f"Shares add to {num(total)}%: some sites are reported under more than one cause "
                         f"({num(over)}%)."),
         "zones": zones,
         "zones_note": "Peak share of cell sites out, by county wind zone.",
         "takeaway": ("Towers mostly stand; they go quiet when they lose power or their network link. "
-                     f"Half of the sites out were back in a median of {int(days)} days after the peak."),
+                     f"Across {n_days_storms} storms, the median time "
+                     f"for half of a storm's peak outages to clear was {int(days)} days."),
         "shows": f"Building a checked, versioned dataset from {n_reports} FCC reports; survival analysis.",
         "links": [
             {"label": "Full report", "href": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/"},
@@ -182,7 +189,10 @@ def tally(values):
 def card_btngd() -> dict:
     rel = "results/scores_by_storm.csv"
     with open(BTNGD / rel, encoding="utf-8", newline="") as fh:
-        rows = [r for r in csv.DictReader(fh) if r["lead_h"] == "48" and r["status"] == "scored"]
+        rows_48 = [r for r in csv.DictReader(fh) if r["lead_h"] == "48"]
+    rows = [r for r in rows_48 if r["status"] == "scored"]
+    unscored = [r["storm"] for r in rows_48 if r["status"] == "no forecast available"]
+    check("Before: every 48-h storm is scored or has no forecast", len(rows) + len(unscored), len(rows_48))
     check("Before: scored storms at 48 h", len(rows), EXPECTED["btngd_storms"])
     storms, fc, ob = [], [], []
     for r in rows:
@@ -220,11 +230,14 @@ def card_btngd() -> dict:
             "observed": (f"Gain by storm with actual winds: {w_ob} wins, {t_ob} tie"
                          + (f", {l_ob} losses" if l_ob else "")),
         },
-        "axis_note": (f"Points gained over ranking counties by size: share of all outages in the top "
-                      f"{top.group(1)}% of counties. Blue: the rule did better; gold: worse."),
+        "axis_note": (f"Percentage points gained over ranking counties by size: the share of all outages in the top "
+                      f"{top.group(1)}% of counties. Blue: the rule did better; gold: worse. Scored: the {n} storms "
+                      f"with a National Hurricane Center advisory 48 hours before arrival, of {len(rows_48)} "
+                      f"eligible ({', '.join(unscored)} had none)."),
         "result": (f"With actual winds the rule wins {w_ob} of {n} storms; with the 48-hour forecast, {w_fc}. "
                    "The forecast\u2019s track error, not the rule, is the limit."),
         "verdict": "NO-GO",
+        "verdict_plain": "the rule failed the pass/fail test set before scoring",
         "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
         "links": [],
         "links_note": "Write-up and code coming.",
@@ -253,6 +266,16 @@ def pct_label(rate: float) -> str:
     return (t[:-1] if t.endswith("0") else t) + "%"
 
 
+def committed_json(repo_name: str, repo: Path, rel: str) -> tuple[dict, dict]:
+    """Read a JSON file as committed at HEAD (never the working tree), with its source record."""
+    r = subprocess.run(["git", "-C", str(repo), "show", f"HEAD:{rel}"], capture_output=True)
+    if r.returncode != 0:
+        raise SystemExit(f"build_portfolio_data: cannot read {rel} at HEAD in {repo_name}")
+    src = {"repository": repo_name, "ref": git_ref(repo), "path": rel,
+           "sha256": hashlib.sha256(r.stdout).hexdigest(), "committed": True, "read_from": "HEAD"}
+    return json.loads(r.stdout.decode("utf-8")), src
+
+
 def card_retention() -> dict:
     sim_rel = "docs/simulator/sim.js"
     sim_src = source("retention-playbook", RETENTION, sim_rel)
@@ -267,6 +290,9 @@ def card_retention() -> dict:
             v = round10(customer_value(m, c, annual))
             grid[f"{m}|{c}"] = {"margin": m, "churn": c, "value": v, "display": f"${v:,}"}
     check("Retention value of a save at $50 and 1.25%", grid["50|0.0125"]["value"], EXPECTED["retention_default"])
+    results, results_src = committed_json("retention-playbook", RETENTION, "results/results.json")
+    headline = round10(results["synthesis"]["clv"]["clv_sbg"]["value"])
+    check("Retention playbook headline value of a save", headline, EXPECTED["retention_headline"])
     return {
         "id": "retention",
         "eyebrow": "Customer retention \u00b7 industry playbook",
@@ -277,12 +303,15 @@ def card_retention() -> dict:
         "annual_discount": annual,
         "default": default,
         "grid": grid,
-        "note": ("Customer lifetime value at a 10% annual discount, using the playbook's model. Exploratory; "
-                 "the full analysis adds save rates, contact costs and backfire."),
+        "headline": {"value": headline, "display": f"${headline:,}"},
+        "note": ("Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a "
+                 "10% annual discount, using the playbook's formula. The playbook's headline value of a save, from "
+                 f"its cohort model at a $50 margin, is ${headline:,}. Exploratory; the full analysis adds save "
+                 "rates, contact costs and backfire."),
         "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
         "links": [{"label": "Full playbook", "href": "/retention-playbook"}],
         "script": {"path": SIM_JS.relative_to(HERE).as_posix(), "copied_from": sim_rel},
-        "source": [sim_src],
+        "source": [sim_src, results_src],
         "built_at": now(),
     }, RETENTION / sim_rel
 
@@ -317,8 +346,9 @@ def card_medicaid() -> dict:
         "question": "Did states that expanded Medicaid see fewer uninsured residents?",
         "points": points,
         "y_ticks": [{"value": v, "display": num(v, 0)} for v in ticks],
-        "chart_note": ("Change in the uninsured rate among low-income adults, percentage points, by year relative "
-                       "to expansion, with 95% intervals. Select a year for its estimate."),
+        "chart_note": ("Change in the uninsured rate among low-income adults, in percentage points (pp), by year "
+                       "relative to expansion, with 95% intervals. Select a year for its estimate."),
+        "takeaway_label": "Takeaway, average over the years after expansion",
         "takeaway": takeaway,
         "shows": "Difference-in-differences with staggered adoption.",
         "links": [{"label": "Full analysis",
@@ -375,20 +405,21 @@ def card_mlb() -> dict:
 # --- Text-only cards ------------------------------------------------------------------------------------------------
 
 def card_breach() -> dict:
-    rel = "content/applied.yaml"
+    rel = "content/papers.yaml"
     text = (HERE / rel).read_text(encoding="utf-8")
-    m = re.search(r"([\d,]+) public breach records.*?resolved to\s+([\d,]+)", text, re.S)
+    m = re.search(r"collapsing\s+([\d,]+)\s+notification\s+records\s+into\s+([\d,]+)\s+breaches", text)
     if not m:
-        raise SystemExit("build_portfolio_data: breach record counts not found in content/applied.yaml")
+        raise SystemExit("build_portfolio_data: breach counts not found in the job market paper's abstract")
     return {
         "id": "breach",
         "eyebrow": "Data engineering \u00b7 dissertation",
         "title": "Breach disclosure research pipeline",
         "question": "Turning public breach records into events a study can trust.",
-        "flow": [{"display": m.group(1), "label": "public records"},
+        "flow": [{"display": m.group(1), "label": "breach notices"},
                  {"display": m.group(2), "label": "distinct events"}],
-        "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. The data are licensed, so there "
-                  "is no public download."),
+        "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. The notices are compiled from "
+                  "public filings in a licensed database whose terms do not allow redistribution, so there is no "
+                  "public download."),
         "links": [],
         "source": [source("Website", HERE, rel)],
         "built_at": now(),
@@ -398,7 +429,7 @@ def card_breach() -> dict:
 def card_fiber() -> dict:
     return {
         "id": "fiber",
-        "eyebrow": "Working paper \u00b7 2027",
+        "eyebrow": "Working paper \u00b7 2026",
         "title": "Competition Without Discipline?",
         "question": ("Does fiber entry push cable incumbents to improve service? Pre-registered staggered "
                      "difference-in-differences on FCC complaint and broadband data."),
