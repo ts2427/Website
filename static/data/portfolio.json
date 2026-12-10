@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:21:11Z"
+   "built_at": "2026-12-10T20:30:41Z"
   },
   {
    "id": "btngd",
@@ -231,7 +231,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:21:11Z"
+   "built_at": "2026-12-10T20:30:41Z"
   },
   {
    "id": "retention",
@@ -346,21 +346,21 @@
    "source": [
     {
      "repository": "retention-playbook",
-     "ref": "9f27499",
+     "ref": "e5d52bc",
      "path": "docs/simulator/sim.js",
      "sha256": "31aaa1012211c16db33d89b1966485371efacebca751545446fad5e9ecd4b1a0",
      "committed": true
     },
     {
      "repository": "retention-playbook",
-     "ref": "9f27499",
+     "ref": "e5d52bc",
      "path": "results/results.json",
-     "sha256": "6a64d1a4911ef9ed92353c0b4a18e90f85b8b5e367702d986421efb6308981d5",
+     "sha256": "ba6793d860a6a61603cb94bbbd7aec6eaad227b9685d741a5344179e96d9b6fd",
      "committed": true,
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-10T20:21:10Z"
+   "built_at": "2026-12-10T20:30:40Z"
   },
   {
    "id": "medicaid",
@@ -501,7 +501,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:21:11Z"
+   "built_at": "2026-12-10T20:30:41Z"
   },
   {
    "id": "mlb",
@@ -557,7 +557,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-10T20:21:13Z"
+   "built_at": "2026-12-10T20:30:44Z"
   },
   {
    "id": "breach",
@@ -579,13 +579,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "840cc25",
+     "ref": "c232ca5",
      "path": "content/papers.yaml",
      "sha256": "63d30ad62e343ae14ad389b1cd971f284f6b20b2a533075879330b114ab64521",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:21:13Z"
+   "built_at": "2026-12-10T20:30:44Z"
   },
   {
    "id": "fiber",
@@ -600,7 +600,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-10T20:21:13Z"
+   "built_at": "2026-12-10T20:30:44Z"
   }
  ]
 }
