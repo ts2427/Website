@@ -69,7 +69,10 @@ RESEARCH_STATEMENT_PDF = "research-statement.pdf"
 # Profile URLs for the JSON-LD sameAs list; skipped while empty.
 ORCID_URL = "https://orcid.org/0009-0009-8990-4308"
 ORCID_LABEL = "ORCID 0009-0009-8990-4308"
-# SSRN author page: JSON-LD sameAs only; no visible link until a paper is posted.
+# GitHub profile: JSON-LD sameAs only.
+GITHUB_URL = "https://github.com/ts2427"
+# SSRN author page: not used while it returns "Page Cannot be Found" (no paper posted yet). Add it to
+# sameAs in person_json_ld() once the first paper is up and the page loads.
 SSRN_URL = "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=13977868"
 
 # Research address. While empty, the Contact section and form behave as
@@ -87,6 +90,9 @@ PROFESSIONAL_EMAIL = "timothy@thresholddatasciences.com"
 # silently. Any change triggers FormSubmit's one-time activation email to the
 # new address (click it, or nothing is delivered).
 FORM_EMAIL = RESEARCH_EMAIL
+
+# The Person's JSON-LD @id; other pages (portfolio, playbook) point their author at it.
+PERSON_ID = "https://timothydspivey.com/#person"
 
 FIRM_NAME = "Threshold Data Sciences"
 FIRM_URL = "https://thresholddatasciences.com"
@@ -143,7 +149,7 @@ STREAM_RELATED = {
         {"text": ("Related: a pre-registered retention playbook for broadband operators, "
                   "built on real public churn data."),
          "label": "Open the playbook",
-         "href": "retention-playbook.html"},
+         "href": "retention-playbook"},
         {"text": ("Related: an open, versioned dataset of cell-site outages in Gulf Coast "
                   "hurricanes and tropical storms, 2017\u20132026."),
          "label": "See it in the portfolio",
@@ -375,9 +381,9 @@ SITE = {
     "ai_note": ("Some analysis code on this site was written with AI coding assistants "
                 "under my direction."),
     "meta_description": (
-        "Timothy D. Spivey: business analytics researcher studying mandatory "
-        "breach disclosure, competition in broadband markets, and security "
-        "culture and IT governance."
+        "Timothy D. Spivey, PhD candidate in Business Administration (Business "
+        "Analytics) at the University of South Alabama, studies mandatory breach "
+        "disclosure, competition in broadband markets, and IT governance."
     ),
     "email": "tspivey@pensacolastate.edu",
     "location_lines": ["Pensacola State College", "Pensacola, Florida"],
@@ -1217,6 +1223,7 @@ def person_json_ld():
         alumni.append(org("University of South Alabama"))
     person = {
         "@type": "Person",
+        "@id": PERSON_ID,
         "name": "Timothy D. Spivey",
         "alternateName": ["Timothy Spivey", "T. D. Spivey"],
         "url": SITE["base_url"],
@@ -1229,7 +1236,7 @@ def person_json_ld():
                        "Mandatory breach disclosure", "Broadband markets",
                        "Customer retention analytics"],
         "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
-                               ORCID_URL, SSRN_URL) if u],
+                               ORCID_URL, GITHUB_URL) if u],
     }
     if not person["jobTitle"]:
         del person["jobTitle"]
@@ -1526,6 +1533,8 @@ def render_portfolio():
         cards=cards,
         med=_medicaid_chart(cards["medicaid"]),
         og_type="website",
+        og_image="static/portfolio-card.png",
+        og_image_alt=f"Data portfolio: public data, honest tests. {SITE['name']}",
         page_title=f"Data portfolio | {SITE['name']}",
         page_desc=("Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with "
                    "a small interactive preview and links to the full analysis, code and data."),
@@ -1561,17 +1570,38 @@ def blog_feed_xml():
     )
 
 
+# Sitemap lastmod for the home page. Set by hand when its content changes (keeps the build byte-stable).
+HOME_UPDATED = "2026-12-10"
+
+
+def _playbook_modified():
+    """dateModified from the playbook page's own JSON-LD (written by scripts/build_playbook_page.py)."""
+    with open(os.path.join(HERE, "retention-playbook.html"), encoding="utf-8") as fh:
+        m = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', fh.read())
+    return m.group(1) if m else ""
+
+
+def _portfolio_built():
+    """Newest built_at date in static/data/portfolio.json (written by tools/build_portfolio_data.py)."""
+    with open(PORTFOLIO_JSON, encoding="utf-8") as fh:
+        return max(c["built_at"][:10] for c in json.load(fh)["cards"])
+
+
 def sitemap_xml():
     """Pages whose canonical URL is on this site. Leaves out /threshold/ (a
     redirect stub) and the series posts whose canonical is the firm site.
     No lastmod on undated pages, so the build stays byte-for-byte stable."""
     base = SITE["base_url"]
-    urls = [(f"{base}/", ""), (f"{base}/retention-playbook", ""),
-            (f"{base}/portfolio", ""), (f"{base}/privacy", ""), (f"{base}/blog/", "")]
+    posts = _published_posts()
+    urls = [(f"{base}/", HOME_UPDATED),
+            (f"{base}/retention-playbook", _playbook_modified()),
+            (f"{base}/portfolio", _portfolio_built()),
+            (f"{base}/privacy", PRIVACY_UPDATED_ISO),
+            (f"{base}/blog/", max(p.get("updated") or p["date"] for p in posts))]
     for p in _published_posts():
         v = _post_view(p)
         if v["canonical"] == v["url"]:
-            urls.append((v["url"], p["date"]))
+            urls.append((v["url"], p.get("updated") or p["date"]))
     rows = "".join(
         f"  <url><loc>{xml_escape(u)}</loc>"
         + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n"
@@ -1758,7 +1788,11 @@ TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:description" content="{{ site.meta_description }}" />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="{{ site.base_url }}/" />
-  <meta property="og:image" content="{{ headshot_abs }}" />
+  <meta property="og:image" content="{{ site.base_url }}/static/home-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ site.name }}, {{ site.title }}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
 {{ json_ld | safe }}
   </script>
@@ -2598,7 +2632,12 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
   <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:type" content="{{ og_type or 'article' }}" />
   <meta property="og:url" content="{{ page_url }}" />
-  <link rel="canonical" href="{{ canonical or page_url }}" />
+{% if og_image %}  <meta property="og:image" content="{{ site.base_url }}/{{ og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ og_image_alt }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+{% endif %}  <link rel="canonical" href="{{ canonical or page_url }}" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="{{ site.theme_color }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ blog.name }}" href="/blog/feed.xml" />
@@ -2901,6 +2940,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 # --- Privacy page ---------------------------------------------------------------------------------------------------
 # What the site collects and who handles it. Facts about this site only; update it when a service changes.
 PRIVACY_UPDATED = "10 December 2026"
+PRIVACY_UPDATED_ISO = "2026-12-10"
 
 PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
 <header class="blog-hero">

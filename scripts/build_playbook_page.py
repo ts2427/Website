@@ -95,12 +95,20 @@ def once(text: str, old: str, new: str) -> str:
     return text.replace(old, new)
 
 
+PERSON_ID = "https://timothydspivey.com/#person"   # same as site.py PERSON_ID
+
+
 def head_extras(site: dict, page: str) -> str:
     base = site["base_url"]
     url = f"{base}/retention-playbook"
     title = re.search(r'<meta property="og:title" content="([^"]*)"', page).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
-    author = {"@type": "Person", "name": "Timothy D. Spivey", "url": base}
+    author = {"@type": "Person", "@id": PERSON_ID, "name": "Timothy D. Spivey", "url": base}   # = home Person
+    pdf = re.search(r'href="([^"/:]+\.pdf)"', page)
+    citation = (f'<meta name="citation_title" content="{title}">\n'
+                '<meta name="citation_author" content="Spivey, Timothy D.">\n'
+                f'<meta name="citation_publication_date" content="{PUBLISHED.replace("-", "/")}">\n'
+                + (f'<meta name="citation_pdf_url" content="{base}{CHART_URL}{pdf.group(1)}">\n' if pdf else ""))
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ScholarlyArticle", "@id": f"{url}#article", "headline": html.unescape(title),
          "description": html.unescape(desc), "image": f"{base}/static/retention-card.png",
@@ -124,6 +132,7 @@ def head_extras(site: dict, page: str) -> str:
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="Who leaves, who to save, and what it costs, by Timothy D. Spivey">\n'
             '<meta name="twitter:card" content="summary_large_image">\n'
+            + citation +
             f'<script type="application/ld+json">\n{json.dumps(ld, indent=2, ensure_ascii=False)}\n</script>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n'
             + ga_html)

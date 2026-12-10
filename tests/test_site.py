@@ -128,5 +128,45 @@ class Disclosure(unittest.TestCase):
         self.assertNotIn("Analysis built in Python from public data; no employer data.", html)
 
 
+
+class SearchAndSharing(unittest.TestCase):
+    def test_sitemap_has_lastmod_everywhere(self):
+        sm = read("sitemap.xml")
+        urls = re.findall(r"<url>(.*?)</url>", sm)
+        self.assertGreaterEqual(len(urls), 6)
+        for u in urls:
+            self.assertRegex(u, r"<lastmod>\d{4}-\d\d-\d\d</lastmod>", u)
+        for path in ("/", "/retention-playbook", "/portfolio", "/privacy", "/blog/"):
+            self.assertIn(f"<loc>https://timothydspivey.com{path}</loc>", sm)
+
+    def test_share_cards(self):
+        home, pf = read("index.html"), read("portfolio.html")
+        self.assertIn('<meta property="og:image" content="https://timothydspivey.com/static/home-card.png" />', home)
+        self.assertIn('<meta property="og:image" content="https://timothydspivey.com/static/portfolio-card.png" />', pf)
+        for html in (home, pf):
+            self.assertIn('<meta name="twitter:card" content="summary_large_image" />', html)
+            self.assertIn('<meta property="og:image:width" content="1200" />', html)
+        for card in ("home-card.png", "portfolio-card.png", "retention-card.png"):
+            data = (ROOT / "static" / card).read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), (1200, 630), card)
+
+    def test_home_links_and_identity(self):
+        home = read("index.html")
+        self.assertNotIn('href="retention-playbook.html"', home)
+        self.assertIn("University of South Alabama", re.search(r"<title>(.*?)</title>", home).group(1))
+        self.assertIn("University of South Alabama", re.search(r'<meta name="description" content="([^"]*)"', home).group(1))
+        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
+        self.assertIn('"@id": "https://timothydspivey.com/#person"', ld)
+        self.assertIn("https://github.com/ts2427", ld)
+        self.assertNotIn("ssrn.com", ld)
+
+    def test_playbook_scholar_meta(self):
+        pb = read("retention-playbook.html")
+        for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):
+            self.assertIn(f'<meta name="{name}"', pb)
+        self.assertEqual(pb.count('"@id": "https://timothydspivey.com/#person"'), 2, "article author and dataset creator")
+
+
 if __name__ == "__main__":
     unittest.main()
