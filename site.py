@@ -443,8 +443,8 @@ ABOUT = {
         "customers to retain.",
 
         "Outside the dissertation, he supervises management information systems at "
-        "a US cable operator and teaches Introduction to Entrepreneurship, and "
-        "from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at "
+        "a US cable operator and teaches Introduction to Entrepreneurship and "
+        "Entrepreneurship Marketing and Sales as an adjunct at "
         "Pensacola State College. More than 15 years in telecom operations lie "
         "beneath the research: he has built reporting pipelines, executive "
         "scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get "
@@ -556,7 +556,7 @@ It is at the thresholds.</p>
 
 <p>The name is also, admittedly, an echo of
 <a href="https://thresholddatasciences.com" target="_blank">Threshold Data
-Sciences</a>, the consulting practice where the research meets paying problems.
+Sciences</a>, my separate consulting practice.
 The pun was sitting right there.</p>
 
 <h2>What to expect</h2>
@@ -564,7 +564,7 @@ The pun was sitting right there.</p>
 <p>Research notes as the dissertation moves toward defense — methods,
 measurement decisions, and the occasional dead end, because dead ends are data
 too. Commentary on disclosure regulation as it keeps evolving. Notes from
-teaching entrepreneurship and small business accounting, and from more than 15
+teaching entrepreneurship, and from more than 15
 years of telecom operations that keep the empirical questions honest.</p>
 
 <p>The cadence will be honest rather than ambitious: I will write when I have
@@ -2920,8 +2920,8 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
     the page that sent you here, your browser, device and screen size, and an approximate location derived from your
     IP address, and processes that data on its own servers. I see only totals: how many visits, to which pages, from
     where in broad terms.</p>
-    <p>Google keeps this data for the retention period set in this site's Analytics account (Google's default is two
-    months; the most a standard account allows is fourteen). How Google uses it is explained in
+    <p>The data are kept for two months (Google Analytics' data retention setting for this site). How Google uses
+    them is explained in
     <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps
     that use its services</a>.</p>
     <p>To opt out, block cookies for this site in your browser, or install Google's
