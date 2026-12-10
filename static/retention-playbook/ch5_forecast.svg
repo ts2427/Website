@@ -398,8 +398,8 @@ L 91.054176 233.122763
    </g>
   </g>
   <g id="text_20">
-   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 17.630438)">Holdout forecast error: 4% for the sBG model, 38% for a constant churn</text>
-   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 33.232977)">rate</text>
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 17.630438)">Out-of-sample forecast error: 4% for the sBG model, 38% for a constant</text>
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 33.233993)">churn rate</text>
   </g>
   <g id="text_21">
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #666666" x="5.80608" y="58.470281" transform="rotate(-0 5.80608 58.470281)">Confirmatory · pooled 2015 cohorts; calibration then holdout</text>

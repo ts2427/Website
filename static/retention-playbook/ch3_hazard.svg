@@ -549,8 +549,8 @@ L 426.951598 122.349141
    </g>
   </g>
   <g id="text_19">
-   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 17.630438)">New members' monthly churn falls from 18% in month 1 to 2% by months</text>
-   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 33.232977)">10–12</text>
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 17.630438)">New members' monthly churn falls from 17.7% in month 1 to 2% by</text>
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.80608 33.233993)">months 10–12</text>
   </g>
   <g id="text_20">
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #666666" x="5.80608" y="58.470281" transform="rotate(-0 5.80608 58.470281)">Confirmatory · discrete-time hazard with member-level cluster-bootstrap 95% band</text>
@@ -559,7 +559,7 @@ L 426.951598 122.349141
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 278.745436)">Data: KKBox WSDM Cup 2018 (Kaggle; academic research and education only), new monthly</text>
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 291.948444)">members</text>
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 305.151452)">Month 12: mostly cancellations among members on auto-renew from signup (exploratory</text>
-   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 318.35446)">diagnostic, ). Not supported as a roll-off estimate: the spike is concentrated where month 12</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 318.35446)">diagnostic). Not supported as a roll-off estimate: the spike is concentrated where month 12</text>
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 331.557468)">falls in Nov–Feb, so a calendar component is likely.</text>
   </g>
  </g>

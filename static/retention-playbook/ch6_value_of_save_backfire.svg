@@ -37,10 +37,10 @@ z
 " style="fill: #ffffff"/>
    </g>
    <g id="patch_3">
-    <path d="M 342.928799 290.4192 
-L 562.065001 290.4192 
-L 562.065001 107.28 
-L 342.928799 107.28 
+    <path d="M 338.218033 290.4192 
+L 463.776323 290.4192 
+L 463.776323 107.28 
+L 338.218033 107.28 
 z
 " clip-path="url(#p855c96e13b)" style="fill: #efefef; stroke: #efefef; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
@@ -679,9 +679,6 @@ L 562.065001 290.4192
    <g id="text_17">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: end; fill: #191919" x="317.530396" y="266.946933" transform="rotate(-0 317.530396 266.946933)">$1,560</text>
    </g>
-   <g id="text_18">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: end; fill: #666666" x="562.065001" y="263.741994" transform="rotate(-0 562.065001 263.741994)">no break-even below $3,000</text>
-   </g>
    <g id="legend_1">
     <g id="patch_6">
      <path d="M 87.555033 125.538281 
@@ -691,7 +688,7 @@ L 87.555033 117.838281
 z
 " style="fill: #efefef; stroke: #efefef; stroke-width: 1.3; stroke-linejoin: miter"/>
     </g>
-    <g id="text_19">
+    <g id="text_18">
      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #191919" x="118.355033" y="125.538281" transform="rotate(-0 118.355033 125.538281)">US customer value range</text>
     </g>
     <g id="line2d_33">
@@ -700,7 +697,7 @@ L 98.555033 138.189141
 L 109.555033 138.189141 
 " style="fill: none; stroke-dasharray: 6.734,2.912; stroke-dashoffset: 0; stroke: #666666; stroke-width: 1.82"/>
     </g>
-    <g id="text_20">
+    <g id="text_19">
      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #191919" x="118.355033" y="142.039141" transform="rotate(-0 118.355033 142.039141)">No backfire (registered)</text>
     </g>
     <g id="line2d_34">
@@ -709,7 +706,7 @@ L 98.555033 154.69
 L 109.555033 154.69 
 " style="fill: none; stroke: #2b72c8; stroke-width: 2.34; stroke-linecap: square"/>
     </g>
-    <g id="text_21">
+    <g id="text_20">
      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #191919" x="118.355033" y="158.54" transform="rotate(-0 118.355033 158.54)">0.5 pt a month backfire</text>
     </g>
     <g id="line2d_35">
@@ -718,20 +715,20 @@ L 98.555033 171.190859
 L 109.555033 171.190859 
 " style="fill: none; stroke: #104387; stroke-width: 2.34; stroke-linecap: square"/>
     </g>
-    <g id="text_22">
-     <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #191919" x="118.355033" y="175.040859" transform="rotate(-0 118.355033 175.040859)">1 pt a month backfire</text>
+    <g id="text_21">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #191919" x="118.355033" y="175.040859" transform="rotate(-0 118.355033 175.040859)">1 pt a month backfire (no break-even below $3,000)</text>
     </g>
    </g>
   </g>
-  <g id="text_23">
+  <g id="text_22">
    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.96736 17.630438)">With no backfire, save contacts pay above about $920 a save; at half a</text>
    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #191919" transform="translate(5.96736 33.233993)">point a month, above $1,560</text>
   </g>
-  <g id="text_24">
+  <g id="text_23">
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.96736 59.571355)">Exploratory (§10 D10) · gradient boosting, 1.25% monthly churn; backfire = extra monthly churn</text>
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.96736 72.774363)">among contacted customers who would have stayed</text>
   </g>
-  <g id="text_25">
+  <g id="text_24">
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; text-anchor: start; fill: #666666" x="5.96736" y="348.625262" transform="rotate(-0 5.96736 348.625262)">Data: Cell2Cell (Teradata Center for CRM at Duke; Kaggle file); Ascarza, Iyengar &amp; Schleicher (2016)</text>
   </g>
  </g>

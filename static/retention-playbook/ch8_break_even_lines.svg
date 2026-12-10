@@ -520,9 +520,9 @@ L 291.402434 386.949043
   <g id="text_31">
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 406.479196)">Data: none (closed-form formula; analysis plan §6 Ch8)</text>
    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 419.682204)">Exact finite-lock, discounted solution (10% a year); equals g × (1 + d/c). Plotted at a 12-month</text>
-   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 432.885212)">lock; values at 12–60 months differ by at most 3e-06. Dashed 1.25% line: the page's headline</text>
-   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 446.08822)">example, from the closed form g × (1 + d/c), which matches the registered grid within 0.01% (not</text>
-   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 459.291228)">a grid row).</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 432.885212)">lock; the values at 12–60 months are the same to rounding. Dashed 1.25% line: the page's</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 446.08822)">headline example, from the closed form g × (1 + d/c), which matches the registered grid within</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Segoe UI', Arial, Helvetica, sans-serif; fill: #666666" transform="translate(5.80608 459.291228)">0.01% (not a grid row).</text>
   </g>
  </g>
  <defs>
