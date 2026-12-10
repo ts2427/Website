@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import unittest
@@ -130,11 +131,27 @@ class ExpectedValues(unittest.TestCase):
     def test_breach(self):
         self.assertEqual([f["display"] for f in self.cards["breach"]["flow"]], ["1,054", "489"])
 
-    def test_retention_grid(self):
+    def test_retention_values(self):
+        """Nine values of a save from the playbook's formula (sim.js customerValue), nearest $10."""
         c = self.cards["retention"]
+        self.assertEqual([m["value"] for m in c["margins"]], [35, 50, 65])
+        self.assertEqual([k["display"] for k in c["churns"]], ["1.0%", "1.25%", "1.5%"])
+        self.assertEqual(c["default"], {"margin": 50, "churn": 0.0125})
+        i = (1 + c["annual_discount"]) ** (1 / 12) - 1
         for m in c["margins"]:
-            for k in c["months"]:
-                self.assertEqual(c["grid"][f"{m['value']}x{k['value']}"]["value"], m["value"] * k["value"])
+            for k in c["churns"]:
+                r = 1 - k["value"]
+                want = round(m["value"] * r / (1 + i - r) / 10) * 10
+                cell = c["grid"][f"{m['value']}|{k['value']}"]
+                self.assertEqual(cell["value"], want)
+                self.assertEqual(cell["display"], f"${want:,}")
+        self.assertEqual(c["grid"]["50|0.0125"]["value"], 2410)
+        src = c["source"][0]
+        self.assertEqual(src["path"], "docs/simulator/sim.js")
+        self.assertTrue(src["committed"])
+        copy = ROOT / c["script"]["path"]
+        self.assertEqual(hashlib.sha256(copy.read_bytes()).hexdigest(), src["sha256"],
+                         "static/js/retention-sim.js is a byte-for-byte copy of the playbook's sim.js")
 
 
 class PageAndFile(unittest.TestCase):
@@ -148,7 +165,7 @@ class PageAndFile(unittest.TestCase):
 
     def test_page_shows_the_headline_numbers(self):
         text = page_text()
-        for s in ("58.0%", "30.1%", "6.4%", "5.9%", "32.4%", "0.7%", "1,054", "489", "$600"):
+        for s in ("58.0%", "30.1%", "6.4%", "5.9%", "32.4%", "0.7%", "1,054", "489", "$2,410"):
             self.assertIn(s, text)
 
     def test_cards_and_sources(self):

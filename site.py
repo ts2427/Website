@@ -1471,8 +1471,6 @@ def render_portfolio():
     with open(PORTFOLIO_JSON, encoding="utf-8") as fh:
         data = json.load(fh)
     cards = {c["id"]: c for c in data["cards"]}
-    ret = cards["retention"]
-    calc = {k: v["display"] for k, v in ret["grid"].items()}
     return render_template_string(
         PORTFOLIO_TEMPLATE,
         site=SITE,
@@ -1481,7 +1479,6 @@ def render_portfolio():
         page_css=PORTFOLIO_CSS,
         blog=BLOG,
         cards=cards,
-        calc_json=json.dumps(calc, ensure_ascii=False, separators=(",", ":")),
         med=_medicaid_chart(cards["medicaid"]),
         og_type="website",
         page_title=f"Data portfolio | {SITE['name']}",
@@ -2974,8 +2971,14 @@ PORTFOLIO_CSS = r"""
     .pf-chart .pf-zero { stroke: #8a8a8a; stroke-width: 1; }
     .pf-chart .pf-grid-line { stroke: #efece4; stroke-width: 1; }
     .pf-chart .pf-sel { fill: rgba(184,151,10,.16); }
-    .pf-years { display: flex; flex-wrap: wrap; gap: .3rem; }
-    .pf-years .pf-btn { min-width: 44px; padding: .5rem .55rem; font-size: .8rem; }
+    .pf-years { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: .25rem; }
+    .pf-years .pf-btn { min-width: 0; min-height: 44px; padding: .25rem 0; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .pf-table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+    .pf-table caption { text-align: left; font-size: .82rem; color: var(--muted); padding-bottom: .4rem; }
+    .pf-table th, .pf-table td { padding: .45rem .5rem; border-bottom: 1px solid var(--border); text-align: right; }
+    .pf-table th:first-child { text-align: left; }
+    .pf-table thead th { font-weight: 600; color: var(--navy); }
+    .pf-table[hidden], .pf-picker[hidden], .pf-result[hidden] { display: none; }
     .pf-readout { font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 1.5em; }
     .pf-flow { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
     .pf-flow-box { background: var(--light); border-radius: 8px; padding: .85rem 1.1rem; text-align: center; }
@@ -2993,7 +2996,13 @@ PORTFOLIO_CSS = r"""
       .pf-hero { padding: 8rem 1.5rem 3.5rem; }
       .pf-wrap { padding: 3rem 1.25rem 4rem; }
       .pf-card { padding: 1.4rem; }
-      .pf-row-label, .pf-picker-label { flex-basis: 100%; }
+      .pf-picker-label { flex-basis: 100%; }
+    }
+    @media (max-width: 480px) {
+      .pf-row { flex-wrap: wrap; row-gap: .3rem; }
+      .pf-row-label { flex: 0 0 100%; }
+      .pf-years { display: flex; flex-wrap: wrap; }
+      .pf-years .pf-btn { flex: 1 0 44px; }
     }
 """
 
@@ -3065,15 +3074,20 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   </article>
 
 {% set c = cards.retention %}
-  <article class="pf-card" id="pf-{{ c.id }}" data-pf-calc='{{ calc_json }}'>
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
 {{ head(c) }}
-    <div class="pf-picker" role="group" aria-label="Monthly margin"><span class="pf-picker-label">Monthly margin</span>
+    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
       {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
     </div>
-    <div class="pf-picker" role="group" aria-label="Extra months kept"><span class="pf-picker-label">Extra months kept</span>
-      {% for k in c.months %}<button type="button" class="pf-btn" data-pf-months="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.months else 'false' }}">{{ k.display }}</button>{% endfor %}
+    <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
+      {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
     </div>
-    <div class="pf-result"><span id="pf-save-label">Most a save is worth</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ 'x' ~ c.default.months].display }}</output></div>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">Value of a save</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
+    <table class="pf-table" data-pf-nojs>
+      <caption>Value of a save, by monthly margin and monthly churn</caption>
+      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
+      <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
     <p class="pf-small">{{ c.note }}</p>
 {{ foot(c) }}
   </article>
@@ -3126,6 +3140,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <p class="pf-foot">The views are the author&rsquo;s alone. Each project lists its sources and licences on its own page.</p>
 </main>
 
+<script src="static/js/retention-sim.js"></script>
 <script>
 (function () {
   function press(btns, on) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); }
@@ -3140,14 +3155,21 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
       });
     });
   });
-  document.querySelectorAll('[data-pf-calc]').forEach(function (card) {
-    var grid = JSON.parse(card.getAttribute('data-pf-calc')), out = card.querySelector('output');
+  document.querySelectorAll('[data-pf-sim]').forEach(function (card) {
+    if (typeof SIM === 'undefined') { return; }              // no script: the table stays
+    var annual = parseFloat(card.getAttribute('data-pf-annual')), out = card.querySelector('output');
     var ms = Array.prototype.slice.call(card.querySelectorAll('[data-pf-margin]'));
-    var ks = Array.prototype.slice.call(card.querySelectorAll('[data-pf-months]'));
-    function cur(list, attr) { return list.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute(attr); }
-    function update() { out.textContent = grid[cur(ms, 'data-pf-margin') + 'x' + cur(ks, 'data-pf-months')]; }
+    var cs = Array.prototype.slice.call(card.querySelectorAll('[data-pf-churn]'));
+    function cur(list, attr) { return parseFloat(list.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute(attr)); }
+    function update() {
+      var v = Math.round(SIM.customerValue(cur(ms, 'data-pf-margin'), cur(cs, 'data-pf-churn'), annual) / 10) * 10;
+      out.textContent = '$' + v.toLocaleString('en-US');
+    }
     ms.forEach(function (b) { b.addEventListener('click', function () { press(ms, b); update(); }); });
-    ks.forEach(function (b) { b.addEventListener('click', function () { press(ks, b); update(); }); });
+    cs.forEach(function (b) { b.addEventListener('click', function () { press(cs, b); update(); }); });
+    card.querySelectorAll('[data-pf-js]').forEach(function (el) { el.hidden = false; });
+    card.querySelectorAll('[data-pf-nojs]').forEach(function (el) { el.hidden = true; });
+    update();
   });
   document.querySelectorAll('[data-pf-years]').forEach(function (card) {
     var btns = Array.prototype.slice.call(card.querySelectorAll('[data-pf-year]')), out = card.querySelector('.pf-readout');

@@ -348,8 +348,14 @@
     .pf-chart .pf-zero { stroke: #8a8a8a; stroke-width: 1; }
     .pf-chart .pf-grid-line { stroke: #efece4; stroke-width: 1; }
     .pf-chart .pf-sel { fill: rgba(184,151,10,.16); }
-    .pf-years { display: flex; flex-wrap: wrap; gap: .3rem; }
-    .pf-years .pf-btn { min-width: 44px; padding: .5rem .55rem; font-size: .8rem; }
+    .pf-years { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: .25rem; }
+    .pf-years .pf-btn { min-width: 0; min-height: 44px; padding: .25rem 0; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .pf-table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+    .pf-table caption { text-align: left; font-size: .82rem; color: var(--muted); padding-bottom: .4rem; }
+    .pf-table th, .pf-table td { padding: .45rem .5rem; border-bottom: 1px solid var(--border); text-align: right; }
+    .pf-table th:first-child { text-align: left; }
+    .pf-table thead th { font-weight: 600; color: var(--navy); }
+    .pf-table[hidden], .pf-picker[hidden], .pf-result[hidden] { display: none; }
     .pf-readout { font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 1.5em; }
     .pf-flow { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
     .pf-flow-box { background: var(--light); border-radius: 8px; padding: .85rem 1.1rem; text-align: center; }
@@ -367,7 +373,13 @@
       .pf-hero { padding: 8rem 1.5rem 3.5rem; }
       .pf-wrap { padding: 3rem 1.25rem 4rem; }
       .pf-card { padding: 1.4rem; }
-      .pf-row-label, .pf-picker-label { flex-basis: 100%; }
+      .pf-picker-label { flex-basis: 100%; }
+    }
+    @media (max-width: 480px) {
+      .pf-row { flex-wrap: wrap; row-gap: .3rem; }
+      .pf-row-label { flex: 0 0 100%; }
+      .pf-years { display: flex; flex-wrap: wrap; }
+      .pf-years .pf-btn { flex: 1 0 44px; }
     }
   </style>
 </head>
@@ -514,19 +526,24 @@
   </article>
 
 
-  <article class="pf-card" id="pf-retention" data-pf-calc='{&#34;35x6&#34;:&#34;$210&#34;,&#34;35x12&#34;:&#34;$420&#34;,&#34;35x24&#34;:&#34;$840&#34;,&#34;50x6&#34;:&#34;$300&#34;,&#34;50x12&#34;:&#34;$600&#34;,&#34;50x24&#34;:&#34;$1,200&#34;,&#34;65x6&#34;:&#34;$390&#34;,&#34;65x12&#34;:&#34;$780&#34;,&#34;65x24&#34;:&#34;$1,560&#34;}'>
+  <article class="pf-card" id="pf-retention" data-pf-sim data-pf-annual="0.1">
 
     <p class="pf-eyebrow">Customer retention · industry playbook</p>
     <h2>The Retention Playbook</h2>
     <p class="pf-question">When is a save offer worth what it costs?</p>
-    <div class="pf-picker" role="group" aria-label="Monthly margin"><span class="pf-picker-label">Monthly margin</span>
+    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
       <button type="button" class="pf-btn" data-pf-margin="35" aria-pressed="false">$35</button><button type="button" class="pf-btn" data-pf-margin="50" aria-pressed="true">$50</button><button type="button" class="pf-btn" data-pf-margin="65" aria-pressed="false">$65</button>
     </div>
-    <div class="pf-picker" role="group" aria-label="Extra months kept"><span class="pf-picker-label">Extra months kept</span>
-      <button type="button" class="pf-btn" data-pf-months="6" aria-pressed="false">6 mo</button><button type="button" class="pf-btn" data-pf-months="12" aria-pressed="true">12 mo</button><button type="button" class="pf-btn" data-pf-months="24" aria-pressed="false">24 mo</button>
+    <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
+      <button type="button" class="pf-btn" data-pf-churn="0.01" aria-pressed="false">1.0%</button><button type="button" class="pf-btn" data-pf-churn="0.0125" aria-pressed="true">1.25%</button><button type="button" class="pf-btn" data-pf-churn="0.015" aria-pressed="false">1.5%</button>
     </div>
-    <div class="pf-result"><span id="pf-save-label">Most a save is worth</span><output aria-labelledby="pf-save-label" aria-live="polite">$600</output></div>
-    <p class="pf-small">Illustrative: monthly margin times the extra months a save keeps, before discounting. The full playbook adds churn rates, offer costs and backfire.</p>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">Value of a save</span><output aria-labelledby="pf-save-label" aria-live="polite">$2,410</output></div>
+    <table class="pf-table" data-pf-nojs>
+      <caption>Value of a save, by monthly margin and monthly churn</caption>
+      <thead><tr><th scope="col">Margin</th><th scope="col">1.0% churn</th><th scope="col">1.25% churn</th><th scope="col">1.5% churn</th></tr></thead>
+      <tbody><tr><th scope="row">$35</th><td>$1,930</td><td>$1,690</td><td>$1,500</td></tr><tr><th scope="row">$50</th><td>$2,750</td><td>$2,410</td><td>$2,140</td></tr><tr><th scope="row">$65</th><td>$3,580</td><td>$3,140</td><td>$2,790</td></tr></tbody>
+    </table>
+    <p class="pf-small">Customer lifetime value at a 10% annual discount, using the playbook&#39;s model. Exploratory; the full analysis adds save rates, contact costs and backfire.</p>
 
     <p class="pf-small">Shows: Churn models, lifetime value, uplift targeting, fairness checks.</p>
     <p class="pf-links"><a href="/retention-playbook">Full playbook</a></p>
@@ -601,6 +618,7 @@
   <p class="pf-foot">The views are the author&rsquo;s alone. Each project lists its sources and licences on its own page.</p>
 </main>
 
+<script src="static/js/retention-sim.js"></script>
 <script>
 (function () {
   function press(btns, on) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); }
@@ -615,14 +633,21 @@
       });
     });
   });
-  document.querySelectorAll('[data-pf-calc]').forEach(function (card) {
-    var grid = JSON.parse(card.getAttribute('data-pf-calc')), out = card.querySelector('output');
+  document.querySelectorAll('[data-pf-sim]').forEach(function (card) {
+    if (typeof SIM === 'undefined') { return; }              // no script: the table stays
+    var annual = parseFloat(card.getAttribute('data-pf-annual')), out = card.querySelector('output');
     var ms = Array.prototype.slice.call(card.querySelectorAll('[data-pf-margin]'));
-    var ks = Array.prototype.slice.call(card.querySelectorAll('[data-pf-months]'));
-    function cur(list, attr) { return list.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute(attr); }
-    function update() { out.textContent = grid[cur(ms, 'data-pf-margin') + 'x' + cur(ks, 'data-pf-months')]; }
+    var cs = Array.prototype.slice.call(card.querySelectorAll('[data-pf-churn]'));
+    function cur(list, attr) { return parseFloat(list.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute(attr)); }
+    function update() {
+      var v = Math.round(SIM.customerValue(cur(ms, 'data-pf-margin'), cur(cs, 'data-pf-churn'), annual) / 10) * 10;
+      out.textContent = '$' + v.toLocaleString('en-US');
+    }
     ms.forEach(function (b) { b.addEventListener('click', function () { press(ms, b); update(); }); });
-    ks.forEach(function (b) { b.addEventListener('click', function () { press(ks, b); update(); }); });
+    cs.forEach(function (b) { b.addEventListener('click', function () { press(cs, b); update(); }); });
+    card.querySelectorAll('[data-pf-js]').forEach(function (el) { el.hidden = false; });
+    card.querySelectorAll('[data-pf-nojs]').forEach(function (el) { el.hidden = true; });
+    update();
   });
   document.querySelectorAll('[data-pf-years]').forEach(function (card) {
     var btns = Array.prototype.slice.call(card.querySelectorAll('[data-pf-year]')), out = card.querySelector('.pf-readout');
