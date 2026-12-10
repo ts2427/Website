@@ -4,7 +4,13 @@
 """
 from __future__ import annotations
 
+import html as html_lib
+import importlib.util
 import re
+import subprocess
+import sys
+import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -166,6 +172,78 @@ class SearchAndSharing(unittest.TestCase):
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):
             self.assertIn(f'<meta name="{name}"', pb)
         self.assertEqual(pb.count('"@id": "https://timothydspivey.com/#person"'), 2, "article author and dataset creator")
+
+
+
+def load_site(stage: str | None = None):
+    """site.py as a module; with `stage`, as if DEGREE_STAGE were set to it."""
+    src = (ROOT / "site.py").read_text(encoding="utf-8")
+    if stage:
+        old = 'DEGREE_STAGE = "candidate"'
+        assert src.count(old) == 1
+        src = src.replace(old, f'DEGREE_STAGE = "{stage}"')
+    mod = types.ModuleType(f"spivey_site_{stage or 'live'}")
+    mod.__file__ = str(ROOT / "site.py")
+    exec(compile(src, str(ROOT / "site.py"), "exec"), mod.__dict__)
+    return mod
+
+
+class Engineering(unittest.TestCase):
+    def test_defended_stage_claims_no_phd(self):
+        mod = load_site("defended")
+        with mod.app.test_request_context():
+            pages = {"home": mod.render(building=True), "blog": mod.render_blog(),
+                     "portfolio": mod.render_portfolio()}
+        for name, html in pages.items():
+            text = re.sub(r"<script.*?</script>", " ", html, flags=re.S)
+            visible = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+            # allowed: the Education entry (dated "Expected May 2027") and "the PhD ..., expected May 2027"
+            visible = visible.replace("PhD, Business Administration (Business Analytics) University of South "
+                                      "Alabama, Mitchell College of Business · Expected May 2027", "")
+            visible = re.sub(r"the PhD in Business Administration \(Business Analytics\), expected May 2027", "",
+                             visible)
+            claims = re.findall(r"\bPhD\b(?! candidate| expected)", visible)
+            self.assertEqual(claims, [], f"{name}: says PhD before conferral")
+            self.assertIn("PhD candidate in Business Administration (Business Analytics)", html, name)
+            self.assertIn("conferral expected May 2027", html, name)
+        self.assertIn("Dissertation defended January 2027", pages["home"])
+
+    def test_generated_thanks_and_404(self):
+        for rel, h1 in (("thanks.html", "Message sent"), ("404.html", "Page not found")):
+            html = read(rel)
+            self.assertIn('<meta name="robots" content="noindex" />', html, rel)
+            self.assertIn(f"<h1>{h1}</h1>", html, rel)
+            self.assertEqual([l for l in nav_labels(html)], [NAV, NAV], rel)
+            self.assertIn(DISCLAIMER, html[html.rindex("<footer"):], rel)
+            self.assertNotIn("<loc>https://timothydspivey.com/" + rel, read("sitemap.xml"))
+
+    def test_no_stale_post_html(self):
+        mod = load_site()
+        published = {p["slug"] + ".html" for p in mod._published_posts()} | {"index.html"}
+        on_disk = {p.name for p in (ROOT / "blog").glob("*.html")}
+        self.assertEqual(on_disk, published)
+
+    def test_every_referenced_image_exists(self):
+        self.assertEqual(load_site().missing_images(), [])
+
+    def test_link_checker_passes_on_the_site_and_catches_breaks(self):
+        ok = subprocess.run([sys.executable, str(ROOT / "tools" / "check_links.py"), str(ROOT)],
+                            capture_output=True, text=True)
+        self.assertEqual(ok.returncode, 0, ok.stdout)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "index.html").write_text('<a href="#here">x</a><a href="gone.html">y</a><img src="no.png">'
+                                               '<a href="other.html#nope">z</a>', encoding="utf-8")
+            Path(tmp, "other.html").write_text('<p id="yes">o</p>', encoding="utf-8")
+            bad = subprocess.run([sys.executable, str(ROOT / "tools" / "check_links.py"), tmp],
+                                 capture_output=True, text=True)
+        self.assertEqual(bad.returncode, 1)
+        for needle in ("missing #here", "missing gone.html", "missing no.png", "missing anchor other.html#nope"):
+            self.assertIn(needle, bad.stdout)
+
+    def test_playbook_chrome_matches_site(self):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "check_playbook_chrome.py")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 if __name__ == "__main__":

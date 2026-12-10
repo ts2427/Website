@@ -3,7 +3,9 @@ name: Check generated pages are up to date
 # GitHub Pages serves the committed HTML in this branch, so the files must match
 # what site.py generates. This rebuilds them and fails if anything differs,
 # ignoring only the footer's "Last updated <Month Year>" line (it follows the
-# calendar, not the content).
+# calendar, not the content). It then checks links and anchors, that the
+# playbook page's nav, footer and head match site.py, and that no page carries
+# placeholder text.
 
 on:
   push:
@@ -23,13 +25,23 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      # The build also fails if a page references an image that is not in the repository.
       - run: python site.py --build
-      - name: Generated files match the commit
+      - name: Generated files match the commit (new files included)
         run: |
+          # intent-to-add makes files the build created but nobody committed show up in the diff
+          git add --intent-to-add -A .
           if ! git diff --exit-code -I 'Last updated' -- . ; then
             echo "::error::Committed HTML is out of date. Run 'python site.py --build' and commit the result."
             exit 1
           fi
+      - name: Links, images and anchors
+        run: python tools/check_links.py .
+      - name: Playbook page nav, footer and head match site.py
+        run: python tools/check_playbook_chrome.py
       - name: No leftover export tags or placeholder text in published pages
         run: |
-          ! grep -n -i -E 'claude:viewport|>TODO|TODO:' index.html retention-playbook.html portfolio.html privacy.html threshold/index.html blog/*.html
+          if grep -n -i -E 'claude:viewport|>TODO|TODO:' *.html blog/*.html threshold/index.html; then
+            echo "::error::A published page contains an export tag or TODO text."
+            exit 1
+          fi

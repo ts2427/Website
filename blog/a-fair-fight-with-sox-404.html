@@ -10,9 +10,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://timothydspivey.com/blog/a-fair-fight-with-sox-404.html" />
   <link rel="canonical" href="https://thresholddatasciences.com/threshold-effects/no-010/" />
+  <link rel="alternate" type="application/rss+xml" title="Threshold Effects" href="/blog/feed.xml" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0d1b2a" />
-  <link rel="alternate" type="application/rss+xml" title="Threshold Effects" href="/blog/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
@@ -56,7 +56,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* NAV (same as main page) */
+    /* NAV */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       backdrop-filter: blur(14px) saturate(160%);
@@ -81,6 +81,15 @@
       color: var(--muted); transition: color .2s;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.5);
+      text-align: center; padding: 2rem; font-size: .82rem;
+    }
+    footer strong { color: rgba(255,255,255,.8); }
+    .footer-links { margin-top: .5rem; }
+    .footer-links a, .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
 
     .skip-link {
       position: absolute; left: 1rem; top: -3rem; z-index: 200;
@@ -243,15 +252,6 @@
     .post-end a { font-size: .88rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
     .post-end a:hover { text-decoration: underline; }
     .employer-note { margin-top: 2.5rem; font-size: .88rem; color: var(--muted); font-style: italic; }
-
-    /* FOOTER (same as main page) */
-    footer {
-      background: var(--navy); color: rgba(255,255,255,.5);
-      text-align: center; padding: 2rem; font-size: .82rem;
-    }
-    footer strong { color: rgba(255,255,255,.8); }
-    .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
-    .footer-privacy a:hover { text-decoration: underline; }
 
     @media (max-width: 768px) {
       .blog-hero { padding: 8rem 1.5rem 3.5rem; }

@@ -6,8 +6,6 @@
   <title>Timothy D. Spivey | PhD candidate in Business Administration (Business Analytics), University of South Alabama</title>
   <meta name="description" content="Timothy D. Spivey, PhD candidate in Business Administration (Business Analytics) at the University of South Alabama, studies mandatory breach disclosure, competition in broadband markets, and IT governance." />
   <link rel="canonical" href="https://timothydspivey.com/" />
-  <link rel="icon" href="static/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#0d1b2a" />
   <meta property="og:title" content="Timothy D. Spivey — PhD candidate in Business Administration (Business Analytics), University of South Alabama" />
   <meta property="og:description" content="Timothy D. Spivey, PhD candidate in Business Administration (Business Analytics) at the University of South Alabama, studies mandatory breach disclosure, competition in broadband markets, and IT governance." />
   <meta property="og:type" content="profile" />
@@ -66,6 +64,8 @@
   }
 }
   </script>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1b2a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
@@ -84,11 +84,11 @@
 
     :root {
       --navy:   #0d1b2a;
-      --blue:   #223b52;          /* deep navy secondary */
-      --accent: #b8970a;          /* gold */
-      --accent-lit: #e2c84b;      /* lit gold */
-      --accent-text: #7a6304;     /* gold for text on light backgrounds: 5.8:1 on white (#b8970a is 2.8:1) */
-      --light:  #f8f2dc;          /* pale gold tint */
+      --blue:   #223b52;
+      --accent: #b8970a;
+      --accent-lit: #e2c84b;
+      --accent-text: #7a6304;
+      --light:  #f8f2dc;
       --sand:   #f4f2ed;
       --text:   #16222d;
       --muted:  #5a6a78;
@@ -133,7 +133,16 @@
       text-decoration: none; font-size: .875rem; font-weight: 500;
       color: var(--muted); transition: color .2s;
     }
-    .nav-links a:hover { color: var(--accent-text); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.5);
+      text-align: center; padding: 2rem; font-size: .82rem;
+    }
+    footer strong { color: rgba(255,255,255,.8); }
+    .footer-links { margin-top: .5rem; }
+    .footer-links a, .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
 
     .skip-link {
       position: absolute; left: 1rem; top: -3rem; z-index: 200;
@@ -476,15 +485,6 @@
     }
     .btn-submit:hover { background: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,27,42,.35); }
 
-    /* FOOTER */
-    footer {
-      background: var(--navy); color: rgba(255,255,255,.5);
-      text-align: center; padding: 2rem; font-size: .82rem;
-    }
-    footer strong { color: rgba(255,255,255,.8); }
-    .footer-links { margin-top: .5rem; }
-    .footer-links a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
-    .footer-links a:hover { text-decoration: underline; }
     .form-note { margin-top: .85rem; font-size: .78rem; color: var(--muted); line-height: 1.55; }
     .form-note a { color: var(--accent-text); }
 
@@ -1072,10 +1072,10 @@
 
 <footer>
   <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD candidate in Business Administration (Business Analytics), University of South Alabama</p>
-  <p class="footer-links">Writing: <a href="blog/">Threshold Effects</a></p>
+  <p class="footer-links">Writing: <a href="/blog/">Threshold Effects</a></p>
   <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved. &nbsp;&middot;&nbsp; Last updated December 2026</p>
   <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public data only; no employer data or input. Some analysis code on this site was written with AI coding assistants under my direction.</p>
-  <p class="footer-links" style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply. <a href="privacy">Privacy</a></p>
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply. <a href="/privacy">Privacy</a></p>
 </footer>
 
 <script>
@@ -1084,9 +1084,8 @@
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        navLinks.forEach(a => a.style.color = '');
         const active = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
-        if (active) active.style.color = 'var(--accent-text)';
+        navLinks.forEach(a => a.classList.toggle('active', a === active));
       }
     });
   }, { threshold: 0.4 });

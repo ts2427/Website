@@ -124,7 +124,7 @@ def once(text: str, old: str, new: str) -> str:
 PERSON_ID = "https://timothydspivey.com/#person"   # same as site.py PERSON_ID
 
 
-def head_extras(site: dict, page: str) -> str:
+def head_extras(site: dict, page: str, common: str) -> str:
     base = site["base_url"]
     url = f"{base}/retention-playbook"
     title = re.search(r'<meta property="og:title" content="([^"]*)"', page).group(1)
@@ -146,13 +146,7 @@ def head_extras(site: dict, page: str) -> str:
                         "derived outputs are CC BY-NC-ND 4.0, the rest CC BY 4.0. No customer-level data.",
          "creator": author, "url": url,
          "isAccessibleForFree": True}]}
-    ga = site.get("ga_measurement_id")
-    ga_html = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
-               "<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}\n"
-               f"gtag('js', new Date()); gtag('config', '{ga}');</script>\n") if ga else ""
     return (f'<link rel="canonical" href="{url}">\n'
-            '<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">\n'
-            '<meta name="theme-color" content="#0d1b2a">\n'
             '<meta name="author" content="Timothy D. Spivey">\n'
             f'<meta property="og:image" content="{base}/static/retention-card.png">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
@@ -160,8 +154,20 @@ def head_extras(site: dict, page: str) -> str:
             '<meta name="twitter:card" content="summary_large_image">\n'
             + citation +
             f'<script type="application/ld+json">\n{json.dumps(ld, indent=2, ensure_ascii=False)}\n</script>\n'
-            '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n'
-            + ga_html)
+            + common)          # favicon, theme colour, fonts and analytics: site.py HEAD_COMMON
+
+
+def site_chrome(mod) -> tuple[str, str, str]:
+    """The site's nav, footer and common head, rendered from site.py exactly as this page uses them.
+    tools/check_playbook_chrome.py compares the built page against this, so the page cannot drift from site.py."""
+    site = mod.SITE
+    with mod.app.test_request_context():
+        nav = mod.nav_html(on_blog=True)
+        foot = mod.render_template_string(mod._BLOG_FOOT, site=site, year=date.today().year)
+        common = mod.render_template_string(mod.HEAD_COMMON, site=site)
+    nav = once(nav, '<nav aria-label="Main">', '<nav aria-label="Main" class="site-nav">')
+    foot = re.search(r"<footer>.*?</footer>", foot, re.S).group(0).replace("<footer>", '<footer class="site-footer">', 1)
+    return nav, foot, common.strip() + "\n"
 
 
 def build(source: Path, charts: Path) -> dict:
@@ -174,14 +180,10 @@ def build(source: Path, charts: Path) -> dict:
     if f'<meta property="og:url" content="{site["base_url"]}/retention-playbook">' not in page:
         raise SystemExit("build_playbook_page: og:url must be the main page URL")
 
-    with mod.app.test_request_context():
-        nav = mod.nav_html(on_blog=True)
-        foot = mod.render_template_string(mod._BLOG_FOOT, site=site, year=date.today().year)
-    nav = once(nav, '<nav aria-label="Main">', '<nav aria-label="Main" class="site-nav">')
-    foot = re.search(r"<footer>.*?</footer>", foot, re.S).group(0).replace("<footer>", '<footer class="site-footer">', 1)
+    nav, foot, common = site_chrome(mod)
 
     page = once(page, '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
-                '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head_extras(site, page))
+                '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head_extras(site, page, common))
     page = once(page, "</head>", CHROME_CSS + "</head>")
     # Site rules applied to the playbook's own text (site review, Dec 2026), so a rebuild never brings the old
     # wording back: one disclaimer sentence site-wide; the employment disclosure, the playbook's AI-use statement

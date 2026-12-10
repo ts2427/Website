@@ -10,11 +10,14 @@ committed files in `main` (custom domain in `CNAME`).
 ```
 pip install -r requirements.txt
 python site.py            # local preview at http://127.0.0.1:5000
-python site.py --build    # writes index.html, blog/, threshold/ and sitemap.xml
+python site.py --build    # writes index.html, portfolio.html, privacy.html, thanks.html, 404.html,
+                          # blog/, threshold/, static/favicon.svg and sitemap.xml
 ```
 
-Content lives in `content/*.yaml` (papers, courses, applied work, service, talks, awards…) and in the
-settings block at the top of `site.py`. Values starting with `TODO` render nothing.
+Content lives in `content/*.yaml` (papers, courses, service, talks, awards…) and in the settings block at
+the top of `site.py`. Values starting with `TODO` render nothing. Every page's head, base styles and footer come
+from one place in `site.py` (`HEAD_COMMON`, `BASE_CSS`, `FOOTER`); the playbook page takes them from there too.
+The portfolio's numbers come from `static/data/portfolio.json`, written by `tools/build_portfolio_data.py`.
 
 `retention-playbook.html` is a standalone page: `site.py` serves it but does not generate it. Its
 analysis code and results live in a separate repository (`retention-playbook`), which prerenders the page;
@@ -22,7 +25,8 @@ analysis code and results live in a separate repository (`retention-playbook`), 
 share card, Article JSON-LD) and copies its charts to `static/retention-playbook/`:
 
 ```
-python scripts/build_playbook_page.py --source ../retention-playbook/docs/review_draft/index.html \n    --charts ../retention-playbook/results/figures/svg
+python scripts/build_playbook_page.py --source ../retention-playbook/docs/review_draft/index.html \
+    --charts ../retention-playbook/results/figures/svg
 ```
 
 Version 1 (IBM sample data) is archived at `retention-playbook-v1.html`: the last live v1 (as on `main` before
@@ -42,8 +46,15 @@ python scripts/make_card.py --font path/to/serif.ttf   # on other systems
 
 Commit the regenerated HTML with the change that caused it. The **Check generated pages** workflow
 (`.github/workflows/check-build.yml`) rebuilds the site on every push and pull request and fails if the
-committed HTML differs from what `site.py` produces (the footer's "Last updated" line excepted), or if a
-published page contains an export tag or `TODO` text.
+committed HTML differs from what `site.py` produces (the footer's "Last updated" line excepted; new,
+uncommitted pages count as differences), if a page references a missing image, link or `#anchor`
+(`tools/check_links.py`), if `retention-playbook.html`'s nav, footer or head no longer match `site.py`
+(`tools/check_playbook_chrome.py`: rebuild it with `scripts/build_playbook_page.py`), or if a published page
+contains an export tag or `TODO` text. Locally, also run the tests:
+
+```
+python -m unittest discover -s tests    # the browser checks need Chrome or Edge, and are skipped without one
+```
 
 ## Contact form
 

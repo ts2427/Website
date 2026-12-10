@@ -310,49 +310,56 @@ DEGREE_WORDING = {
             "timing actually does — to markets, to organizations, and to boards."),
     },
     "defended": {
+        # Between the defense (January 2027) and conferral (May 2027): still a candidate. Nothing here
+        # may say "PhD" as a held degree (tests render the site in this stage).
         "name_suffix": "",
-        "short_title": "PhD, Business Analytics",
+        "short_title": ("PhD candidate in Business Administration (Business Analytics), "
+                        "University of South Alabama"),
         "job_title": "PhD Candidate",
-        "hero_line": ("PhD, Business Administration (Business Analytics) · Dissertation "
-                      "defended January 2027; conferral expected May 2027"),
+        "hero_line": ("PhD candidate in Business Administration (Business Analytics), "
+                      "University of South Alabama · Dissertation defended January 2027; "
+                      "conferral expected May 2027"),
         "defense_line": "",
-        "about_role": "PhD (defended January 2027) — Business Analytics",
-        "footer": ("PhD, University of South Alabama · Mitchell College of Business "
-                   "(conferral expected May 2027)"),
+        "about_role": ("PhD candidate in Business Administration (Business Analytics); "
+                       "dissertation defended January 2027"),
+        "footer": ("PhD candidate in Business Administration (Business Analytics), "
+                   "University of South Alabama (conferral expected May 2027)"),
         "bio_first": (
-            "Timothy D. Spivey is a doctoral candidate in Business Administration, "
-            "with a concentration in Business Analytics, at the University of South "
-            "Alabama, where his dissertation examines what mandatory breach disclosure "
+            "Timothy D. Spivey is a PhD candidate in Business Administration "
+            "(Business Analytics) at the University of South Alabama, where he defended "
+            "his dissertation in January 2027. It examines what mandatory breach disclosure "
             "timing actually does — to markets, to organizations, and to boards."),
     },
     "conferred": {
         "name_suffix": ", PhD",
-        "short_title": "PhD, Business Analytics",
+        "short_title": ("PhD in Business Administration (Business Analytics), "
+                        "University of South Alabama"),
         "job_title": "Adjunct Instructor",
-        "hero_line": ("PhD, Business Administration (Business Analytics) · "
+        "hero_line": ("PhD in Business Administration (Business Analytics), "
                       "University of South Alabama (2027)"),
         "defense_line": "",
-        "about_role": "PhD — Business Analytics",
-        "footer": "PhD, University of South Alabama · Mitchell College of Business",
+        "about_role": "PhD in Business Administration (Business Analytics)",
+        "footer": ("PhD in Business Administration (Business Analytics), "
+                   "University of South Alabama"),
         "bio_first": (
-            "Timothy D. Spivey holds a PhD in Business Administration, with a "
-            "concentration in Business Analytics, from the University of South "
-            "Alabama. His dissertation examines what mandatory breach disclosure "
-            "timing actually does — to markets, to organizations, and to boards."),
+            "Timothy D. Spivey holds a PhD in Business Administration (Business "
+            "Analytics) from the University of South Alabama. His dissertation examines "
+            "what mandatory breach disclosure timing actually does — to markets, to "
+            "organizations, and to boards."),
     },
     "faculty": {
         "name_suffix": ", PhD",
-        "short_title": _pos_title or "PhD, Business Analytics",
+        "short_title": _pos_title or "PhD in Business Administration (Business Analytics)",
         "job_title": _pos_title,
         "hero_line": " · ".join(x for x in (_pos_title, _pos_dept, _pos_school) if x),
         "defense_line": "",
         "about_role": _pos_title,
         "footer": ", ".join(x for x in (_pos_title, _pos_school) if x),
         "bio_first": (
-            "Timothy D. Spivey holds a PhD in Business Administration, with a "
-            "concentration in Business Analytics, from the University of South "
-            "Alabama. His dissertation examines what mandatory breach disclosure "
-            "timing actually does — to markets, to organizations, and to boards."),
+            "Timothy D. Spivey holds a PhD in Business Administration (Business "
+            "Analytics) from the University of South Alabama. His dissertation examines "
+            "what mandatory breach disclosure timing actually does — to markets, to "
+            "organizations, and to boards."),
     },
 }
 DEGREE = DEGREE_WORDING[DEGREE_STAGE]
@@ -494,7 +501,8 @@ TEACHING = {
         "Florida, the business courses I am credentialed to teach, and the "
         "information systems and analytics courses my research prepares me for."
     ),
-    "photo": "clocktower.jpg",
+    # rendered only if the file exists (the build also fails on any missing image)
+    "photo": "clocktower.jpg" if os.path.exists(os.path.join(HERE, "clocktower.jpg")) else "",
     "photo_alt": "M. J. Menge clock tower, Pensacola State College",
     "institutions": COURSES,
     # Rendered in this order, each only when it has items.
@@ -1284,6 +1292,102 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 
 # Shared by the main page and the blog. Below 768px the link list is replaced
 # by a <details> menu, which opens and closes without JavaScript.
+# --- Shared page pieces ---------------------------------------------------------------------------------------------
+# One source for the head, base styles and footer of every page: the home page (TEMPLATE), the subpages (_BLOG_HEAD /
+# _BLOG_FOOT) and the playbook page (scripts/build_playbook_page.py renders HEAD_COMMON and _BLOG_FOOT from here).
+GA_HEAD = r"""{% if site.ga_measurement_id %}
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.ga_measurement_id }}');
+  </script>
+{% endif %}"""
+
+HEAD_COMMON = r"""  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="{{ site.theme_color }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+""" + GA_HEAD
+
+BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --blue:   #223b52;
+      --accent: #b8970a;
+      --accent-lit: #e2c84b;
+      --accent-text: #7a6304;
+      --light:  #f8f2dc;
+      --sand:   #f4f2ed;
+      --text:   #16222d;
+      --muted:  #5a6a78;
+      --border: #ddd9cd;
+      --white:  #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(13,27,42,.08);
+      --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      backdrop-filter: blur(14px) saturate(160%);
+      background: rgba(255,255,255,.88);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex; align-items: center;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--navy); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .875rem; font-weight: 500;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.5);
+      text-align: center; padding: 2rem; font-size: .82rem;
+    }
+    footer strong { color: rgba(255,255,255,.8); }
+    .footer-links { margin-top: .5rem; }
+    .footer-links a, .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
+"""
+
+# footer_home: the home page, which has the contact form (form notice), the Writing link and the AI-use line.
+FOOTER = r"""<footer>
+  <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
+{% if footer_home %}  <p class="footer-links">Writing: <a href="/blog/">Threshold Effects</a></p>
+{% endif %}  <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
+  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}{% if footer_home %} {{ site.ai_note }}{% endif %}</p>
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a></p>
+</footer>"""
+
+
 NAV_CSS = r"""
     .skip-link {
       position: absolute; left: 1rem; top: -3rem; z-index: 200;
@@ -1356,6 +1460,7 @@ def render(building=False):
         site=SITE,
         nav_html=nav_html(),
         nav_css=NAV_CSS,
+        footer_home=True,
         about_card=ABOUT_CARD,
         about=ABOUT,
         research=RESEARCH,
@@ -1685,6 +1790,16 @@ def cv():
     return send_from_directory(HERE, "timothy-spivey-cv.pdf")
 
 
+@app.route("/thanks.html")
+def thanks_page():
+    return render_thanks()
+
+
+@app.errorhandler(404)
+def not_found(_err):
+    return render_not_found(), 404
+
+
 @app.route("/privacy")
 @app.route("/privacy.html")
 def privacy_page():
@@ -1756,6 +1871,14 @@ def build():
         fh.write(pv_html)
     print("Wrote", pv_out)
 
+    for name, render_page in (("thanks.html", render_thanks), ("404.html", render_not_found)):
+        out_path = os.path.join(HERE, name)
+        with app.test_request_context():
+            page_html = render_page()
+        with open(out_path, "w", encoding="utf-8") as fh:
+            fh.write(page_html)
+        print("Wrote", out_path)
+
     pf_out = os.path.join(HERE, "portfolio.html")
     with app.test_request_context():
         pf_html = render_portfolio()
@@ -1775,6 +1898,12 @@ def build():
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(content)
         print("Wrote", path)
+    # A post removed from POSTS or marked draft must not stay live as a stale copy.
+    keep = {name for name, _ in pages}
+    for name in sorted(os.listdir(blog_dir)):
+        if name.endswith(".html") and name not in keep:
+            os.remove(os.path.join(blog_dir, name))
+            print("Removed", os.path.join(blog_dir, name), "(not a published post)")
 
     sm = os.path.join(HERE, "sitemap.xml")
     with open(sm, "w", encoding="utf-8") as fh:
@@ -1784,6 +1913,44 @@ def build():
     if not SITE["contact_endpoint"]:
         print("Note: set SITE['contact_endpoint'] to a Formspree URL - the "
               "contact form has nowhere to post in a static build.")
+
+    missing = missing_images()
+    if missing:
+        raise SystemExit("Build failed: images referenced but not in the repository:\n  " + "\n  ".join(missing))
+
+
+IMG_REFS = re.compile(r'<(?:img|source)\b[^>]*?\b(?:src|srcset)="([^"]+)"'
+                      r'|<meta property="og:image" content="([^"]+)"')
+
+
+def missing_images():
+    """Every image a built page references (img/src, source/srcset, og:image on this domain) must exist in the
+    repository. Returns "page: reference" for each one that doesn't."""
+    pages = ["index.html", "portfolio.html", "privacy.html", "thanks.html", "404.html",
+             "retention-playbook.html", "threshold/index.html"]
+    pages += ["blog/" + n for n in sorted(os.listdir(os.path.join(HERE, "blog"))) if n.endswith(".html")]
+    base = SITE["base_url"]
+    missing = []
+    for page in pages:
+        path = os.path.join(HERE, page)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        for m in IMG_REFS.finditer(text):
+            for ref in (m.group(1) or m.group(2) or "").split(","):
+                url = ref.strip().split(" ")[0]
+                if not url or url.startswith("data:"):
+                    continue
+                if url.startswith(base):
+                    url = url[len(base):]
+                elif url.startswith(("http://", "https://", "//")):
+                    continue
+                local = (url.lstrip("/") if url.startswith("/")
+                         else os.path.normpath(os.path.join(os.path.dirname(page), url)))
+                if not os.path.isfile(os.path.join(HERE, local.split("?")[0].split("#")[0])):
+                    missing.append(f"{page}: {ref.strip()}")
+    return missing
 
 
 # =============================================================================
@@ -1798,8 +1965,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   <title>{{ site.name }} | {{ site.title }}</title>
   <meta name="description" content="{{ site.meta_description }}" />
   <link rel="canonical" href="{{ site.base_url }}/" />
-  <link rel="icon" href="static/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="{{ site.theme_color }}" />
   <meta property="og:title" content="{{ site.name }} — {{ site.title }}" />
   <meta property="og:description" content="{{ site.meta_description }}" />
   <meta property="og:type" content="profile" />
@@ -1812,75 +1977,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   <script type="application/ld+json">
 {{ json_ld | safe }}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
-{% if site.ga_measurement_id %}
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '{{ site.ga_measurement_id }}');
-  </script>
-{% endif %}
+""" + HEAD_COMMON + r"""
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:   #0d1b2a;
-      --blue:   #223b52;          /* deep navy secondary */
-      --accent: #b8970a;          /* gold */
-      --accent-lit: #e2c84b;      /* lit gold */
-      --accent-text: #7a6304;     /* gold for text on light backgrounds: 5.8:1 on white (#b8970a is 2.8:1) */
-      --light:  #f8f2dc;          /* pale gold tint */
-      --sand:   #f4f2ed;
-      --text:   #16222d;
-      --muted:  #5a6a78;
-      --border: #ddd9cd;
-      --white:  #ffffff;
-      --radius: 12px;
-      --shadow: 0 4px 24px rgba(13,27,42,.08);
-      --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      backdrop-filter: blur(14px) saturate(160%);
-      background: rgba(255,255,255,.88);
-      border-bottom: 1px solid var(--border);
-      height: 64px;
-      display: flex; align-items: center;
-    }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 0 2rem;
-      width: 100%;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem; font-weight: 700;
-      color: var(--navy); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      text-decoration: none; font-size: .875rem; font-weight: 500;
-      color: var(--muted); transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--accent-text); }
-{{ nav_css | safe }}
+""" + BASE_CSS + r"""{{ nav_css | safe }}
     /* HERO */
     #hero {
       min-height: 60vh;
@@ -2188,15 +2287,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     .btn-submit:hover { background: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,27,42,.35); }
 
-    /* FOOTER */
-    footer {
-      background: var(--navy); color: rgba(255,255,255,.5);
-      text-align: center; padding: 2rem; font-size: .82rem;
-    }
-    footer strong { color: rgba(255,255,255,.8); }
-    .footer-links { margin-top: .5rem; }
-    .footer-links a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
-    .footer-links a:hover { text-decoration: underline; }
     .form-note { margin-top: .85rem; font-size: .78rem; color: var(--muted); line-height: 1.55; }
     .form-note a { color: var(--accent-text); }
 
@@ -2615,13 +2705,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 </section>
 </main>
 
-<footer>
-  <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
-  <p class="footer-links">Writing: <a href="blog/">Threshold Effects</a></p>
-  <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
-  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }} {{ site.ai_note }}</p>
-  <p class="footer-links" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{{ site.form_note }} <a href="privacy">Privacy</a></p>
-</footer>
+""" + FOOTER + r"""
 
 <script>
   const sections = document.querySelectorAll('section[id]');
@@ -2629,9 +2713,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        navLinks.forEach(a => a.style.color = '');
         const active = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
-        if (active) active.style.color = 'var(--accent-text)';
+        navLinks.forEach(a => a.classList.toggle('active', a === active));
       }
     });
   }, { threshold: 0.4 });
@@ -2664,78 +2747,11 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
   <meta property="og:image:alt" content="{{ og_image_alt }}" />
   <meta name="twitter:card" content="summary_large_image" />
 {% endif %}  <link rel="canonical" href="{{ canonical or page_url }}" />
-  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="{{ site.theme_color }}" />
-  <link rel="alternate" type="application/rss+xml" title="{{ blog.name }}" href="/blog/feed.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
-{% if site.ga_measurement_id %}
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '{{ site.ga_measurement_id }}');
-  </script>
-{% endif %}
+{% if noindex %}  <meta name="robots" content="noindex" />
+{% endif %}  <link rel="alternate" type="application/rss+xml" title="{{ blog.name }}" href="/blog/feed.xml" />
+""" + HEAD_COMMON + r"""
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:   #0d1b2a;
-      --blue:   #223b52;
-      --accent: #b8970a;
-      --accent-lit: #e2c84b;
-      --accent-text: #7a6304;
-      --light:  #f8f2dc;
-      --sand:   #f4f2ed;
-      --text:   #16222d;
-      --muted:  #5a6a78;
-      --border: #ddd9cd;
-      --white:  #ffffff;
-      --radius: 12px;
-      --shadow: 0 4px 24px rgba(13,27,42,.08);
-      --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* NAV (same as main page) */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      backdrop-filter: blur(14px) saturate(160%);
-      background: rgba(255,255,255,.88);
-      border-bottom: 1px solid var(--border);
-      height: 64px;
-      display: flex; align-items: center;
-    }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 0 2rem;
-      width: 100%;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem; font-weight: 700;
-      color: var(--navy); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      text-decoration: none; font-size: .875rem; font-weight: 500;
-      color: var(--muted); transition: color .2s;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
-{{ nav_css | safe }}
+""" + BASE_CSS + r"""{{ nav_css | safe }}
     /* BLOG HEADER BAND */
     .blog-hero {
       background: linear-gradient(135deg, var(--navy) 0%, #16293d 60%, var(--blue) 100%);
@@ -2864,15 +2880,6 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
     .post-end a:hover { text-decoration: underline; }
     .employer-note { margin-top: 2.5rem; font-size: .88rem; color: var(--muted); font-style: italic; }
 
-    /* FOOTER (same as main page) */
-    footer {
-      background: var(--navy); color: rgba(255,255,255,.5);
-      text-align: center; padding: 2rem; font-size: .82rem;
-    }
-    footer strong { color: rgba(255,255,255,.8); }
-    .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
-    .footer-privacy a:hover { text-decoration: underline; }
-
     @media (max-width: 768px) {
       .blog-hero { padding: 8rem 1.5rem 3.5rem; }
       .wrap, article { padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -2887,13 +2894,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
 {{ nav_html | safe }}
 """
 
-_BLOG_FOOT = r"""
-<footer>
-  <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
-  <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.</p>
-  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
-  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}<a href="/privacy">Privacy</a></p>
-</footer>
+_BLOG_FOOT = "\n" + FOOTER + r"""
 </body>
 </html>
 """
@@ -3022,6 +3023,64 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
 </article>
 </main>
 """ + _BLOG_FOOT
+
+
+# --- Thanks and 404 pages -------------------------------------------------------------------------------------------
+# Both from the subpage template (root-absolute links, so 404.html works at any URL depth on GitHub Pages); noindex.
+THANKS_TEMPLATE = _BLOG_HEAD + r"""
+<main id="main">
+<header class="blog-hero">
+  <div class="blog-hero-inner">
+    <div class="blog-kicker">Contact</div>
+    <h1>Message sent</h1>
+    <p class="blog-tagline">Thank you for reaching out. Your message is on its way, and I'll get back to you as soon as I can.</p>
+  </div>
+</header>
+<article>
+  <div class="post-end" style="margin-top:0; border-top:none">
+    <a href="/">&larr; Back to the home page</a>
+    <a href="/portfolio">Data portfolio &rarr;</a>
+  </div>
+</article>
+</main>
+""" + _BLOG_FOOT
+
+NOT_FOUND_TEMPLATE = _BLOG_HEAD + r"""
+<main id="main">
+<header class="blog-hero">
+  <div class="blog-hero-inner">
+    <div class="blog-kicker">404</div>
+    <h1>Page not found</h1>
+    <p class="blog-tagline">The page you asked for isn't here. It may have moved, or the link may be mistyped.</p>
+  </div>
+</header>
+<article>
+  <div class="post-body">
+    <ul>
+      <li><a href="/">Home</a>: research, teaching and contact</li>
+      <li><a href="/portfolio">Data portfolio</a></li>
+      <li><a href="/blog/">Writing</a>: Threshold Effects</li>
+      <li><a href="/timothy-spivey-cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </div>
+</article>
+</main>
+""" + _BLOG_FOOT
+
+
+def _render_simple(template, title, desc, path):
+    return render_template_string(
+        template, site=SITE, nav_html=nav_html(on_blog=True), nav_css=NAV_CSS, blog=BLOG,
+        og_type="website", noindex=True, page_title=f"{title} | {SITE['name']}", page_desc=desc,
+        page_url=f"{SITE['base_url']}{path}", year=date.today().year)
+
+
+def render_thanks():
+    return _render_simple(THANKS_TEMPLATE, "Message sent", "Your message is on its way.", "/thanks.html")
+
+
+def render_not_found():
+    return _render_simple(NOT_FOUND_TEMPLATE, "Page not found", "The page you asked for isn't here.", "/404.html")
 
 
 # --- Portfolio page -------------------------------------------------------------------------------------------------
