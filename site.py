@@ -389,9 +389,6 @@ SITE = {
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
                       "employer information was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
-    # One line on AI use, matching the playbook's statement (home page footer).
-    "ai_note": ("Some analysis code on this site was written with AI coding assistants "
-                "under my direction."),
     "meta_description": (
         "Timothy D. Spivey, PhD candidate in Business Administration (Business "
         "Analytics) at the University of South Alabama, studies mandatory breach "
@@ -1383,12 +1380,12 @@ BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; p
     .footer-links a, .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
 """
 
-# footer_home: the home page, which has the contact form (form notice), the Writing link and the AI-use line.
+# footer_home: the home page, which has the contact form (form notice) and the Writing link.
 FOOTER = r"""<footer>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
 {% if footer_home %}  <p class="footer-links">Writing: <a href="/blog/">Threshold Effects</a></p>
 {% endif %}  <p style="margin-top:.4rem">&copy; {{ site.copyright_year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
-  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}{% if footer_home %} {{ site.ai_note }}{% endif %}</p>
+  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
   <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a></p>
 </footer>"""
 

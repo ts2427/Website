@@ -120,9 +120,11 @@ class Disclosure(unittest.TestCase):
         self.assertIn("<option>Industry research</option>", html)
         self.assertNotIn("<option>Industry or consulting</option>", html)
 
-    def test_ai_line_on_home(self):
-        self.assertIn("Some analysis code on this site was written with AI coding assistants under my direction.",
-                      read("index.html"))
+    def test_no_ai_line_on_site_pages(self):
+        # removed at the author's request, 10 Dec 2026 (the playbook page carries its own statement)
+        for rel in PAGES:
+            if rel != "retention-playbook.html":
+                self.assertNotRegex(read(rel), r"AI (coding )?assist", rel)
 
     def test_playbook_terms(self):
         html = read("retention-playbook.html")
