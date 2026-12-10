@@ -172,7 +172,8 @@ class ExpectedValues(unittest.TestCase):
         self.assertEqual(src["path"], "docs/simulator/sim.js")
         self.assertTrue(src["committed"])
         copy = ROOT / c["script"]["path"]
-        self.assertEqual(hashlib.sha256(copy.read_bytes()).hexdigest(), src["sha256"],
+        # hashes are of LF text (tools/build_portfolio_data.py), whatever this checkout's line endings are
+        self.assertEqual(hashlib.sha256(copy.read_bytes().replace(b"\r\n", b"\n")).hexdigest(), src["sha256"],
                          "static/js/retention-sim.js is a byte-for-byte copy of the playbook's sim.js")
 
 

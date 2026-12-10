@@ -68,11 +68,9 @@ def check(label, got, want):
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """SHA-256 of a text source with LF line endings, as git stores it, so the hash is the same on every machine
+    (a Windows checkout with core.autocrlf has CRLF in the working tree; CI's Linux checkout has LF)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def git(repo: Path, *args) -> str:
@@ -453,7 +451,7 @@ def build() -> dict:
                          f"(limit {MAX_BYTES}). Nothing written.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     SIM_JS.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(sim_js, SIM_JS)
+    SIM_JS.write_bytes(sim_js.read_bytes().replace(b"\r\n", b"\n"))      # as git stores it
     if sha256(SIM_JS) != retention["source"][0]["sha256"]:
         raise SystemExit("build_portfolio_data: the copied retention-sim.js does not match its source")
     OUT.write_text(body, encoding="utf-8")

@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:28:19Z"
+   "built_at": "2026-12-10T20:21:11Z"
   },
   {
    "id": "btngd",
@@ -220,7 +220,7 @@
      "repository": "before-the-network-goes-dark",
      "ref": "87d73ac",
      "path": "results/scores_by_storm.csv",
-     "sha256": "c505487fadb9ce54c5d2f739b1d252da3bffdcee4b3fff47cfe3474ef5038387",
+     "sha256": "ed71dd374672d3ee688a4f1d7d83f793e5992726ada75abc93f7f610a2709075",
      "committed": true
     },
     {
@@ -231,7 +231,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:28:21Z"
+   "built_at": "2026-12-10T20:21:11Z"
   },
   {
    "id": "retention",
@@ -346,21 +346,21 @@
    "source": [
     {
      "repository": "retention-playbook",
-     "ref": "e523a74",
+     "ref": "9f27499",
      "path": "docs/simulator/sim.js",
-     "sha256": "ffd626b01bf5987a2d5c9573e3d3f1b978168a9bf172b8c92bf29891b0383157",
+     "sha256": "31aaa1012211c16db33d89b1966485371efacebca751545446fad5e9ecd4b1a0",
      "committed": true
     },
     {
      "repository": "retention-playbook",
-     "ref": "e523a74",
+     "ref": "9f27499",
      "path": "results/results.json",
-     "sha256": "b7ee41725181aedf1dc3d950190209ea26ff5a2fbcb7fe26eed7822959ea1dd6",
+     "sha256": "6a64d1a4911ef9ed92353c0b4a18e90f85b8b5e367702d986421efb6308981d5",
      "committed": true,
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-10T19:28:18Z"
+   "built_at": "2026-12-10T20:21:10Z"
   },
   {
    "id": "medicaid",
@@ -490,18 +490,18 @@
      "repository": "ThresholdDataSciences",
      "ref": "e25db8a",
      "path": "content/data/medicaid-event-study.csv",
-     "sha256": "8981c88a0634e7317f206ee3f35eea877ede50b81e9337f21ef9ffc5252fe6d9",
+     "sha256": "14bb5f97507175fcbca9aeb650f9f4903a3208a22f7cf67b04a1c9119099dd65",
      "committed": true
     },
     {
      "repository": "ThresholdDataSciences",
      "ref": "e25db8a",
      "path": "content/analysis/medicaid-expansion-uninsured.md",
-     "sha256": "b55bcfafdeab791595b4fa8759d468c56d034eecb15cfd8262db7fd950e339ae",
+     "sha256": "d5946bea1fd522962b6ce71df4c81d9380d49267b266baa23d4b2f4a50fee948",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:28:21Z"
+   "built_at": "2026-12-10T20:21:11Z"
   },
   {
    "id": "mlb",
@@ -557,7 +557,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-10T19:28:22Z"
+   "built_at": "2026-12-10T20:21:13Z"
   },
   {
    "id": "breach",
@@ -579,13 +579,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "2a22684",
+     "ref": "840cc25",
      "path": "content/papers.yaml",
-     "sha256": "dcb53da6640b093721d764b6e879f85b2db13fb4a521f12c14caee629a597fc1",
+     "sha256": "63d30ad62e343ae14ad389b1cd971f284f6b20b2a533075879330b114ab64521",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:28:22Z"
+   "built_at": "2026-12-10T20:21:13Z"
   },
   {
    "id": "fiber",
@@ -600,7 +600,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-10T19:28:22Z"
+   "built_at": "2026-12-10T20:21:13Z"
   }
  ]
 }
