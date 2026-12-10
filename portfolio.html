@@ -255,7 +255,7 @@
       text-align: center; padding: 2rem; font-size: .82rem;
     }
     footer strong { color: rgba(255,255,255,.8); }
-    .footer-privacy a { color: var(--accent-lit); text-decoration: none; }
+    .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .footer-privacy a:hover { text-decoration: underline; }
 
     @media (max-width: 768px) {
@@ -311,7 +311,7 @@
       border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--text);
     }
     .pf-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 600; }
-    .pf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pf-btn:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }   /* 5.8:1 on white */
     .pf-panel { display: flex; flex-direction: column; gap: .6rem; }
     .pf-panel[hidden] { display: none; }
     .pf-stack { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
@@ -337,7 +337,7 @@
     .pf-dbar--loss { background: #a8870a; right: 50%; }
     .pf-drow-value { flex: 0 0 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
     .pf-picker { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-    .pf-picker-label { flex: 0 0 9.5rem; font-size: .875rem; }
+    .pf-picker-label { flex: 0 0 100%; font-size: .875rem; }
     .pf-result {
       background: var(--light); border-radius: 8px; padding: 1rem;
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem;
@@ -345,7 +345,15 @@
     .pf-result span { font-size: .875rem; color: #3f4d59; }
     .pf-result output { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--navy); }
     .pf-chart { width: 100%; height: auto; display: block; }
-    .pf-chart text { font-family: 'Inter', sans-serif; font-size: 11px; fill: var(--muted); }
+    .pf-chart text { font-family: 'Inter', sans-serif; fill: var(--muted); }
+    .pf-chart--wide text { font-size: 13px; }       /* user units: >= 11 px on screen with >= 440 px of card */
+    .pf-chart--narrow text { font-size: 12px; }     /* about 13 px at a 390 px phone */
+    .pf-chart--narrow { display: none; }
+    .pf-chartbox { container-type: inline-size; width: 100%; }   /* not on .pf-card: a contained grid item collapses */
+    @container (max-width: 440px) {
+      .pf-chart--wide { display: none; }
+      .pf-chart--narrow { display: block; }
+    }
     .pf-chart .pf-ci { stroke: var(--blue); stroke-width: 2; }
     .pf-chart .pf-pt { fill: var(--blue); }
     .pf-chart .pf-pt--ref { fill: var(--white); stroke: var(--blue); stroke-width: 2; }
@@ -372,12 +380,17 @@
       max-width: 1100px; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--border);
       font-size: .82rem; color: var(--muted); line-height: 1.6;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 1000px) {
       .pf-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (forced-colors: active) {
+      .pf-btn[aria-pressed="true"] { border: 3px solid Highlight; text-decoration: underline; }
+      .pf-card [role="img"], .pf-stack, .pf-track, .pf-dtrack { forced-color-adjust: none; }
+    }
+    @media (max-width: 760px) {
       .pf-hero { padding: 8rem 1.5rem 3.5rem; }
       .pf-wrap { padding: 3rem 1.25rem 4rem; }
       .pf-card { padding: 1.4rem; }
-      .pf-picker-label { flex-basis: 100%; }
     }
     @media (max-width: 480px) {
       .pf-row { flex-wrap: wrap; row-gap: .3rem; }
@@ -405,6 +418,7 @@
   </div>
 </nav>
 
+<main id="main">
 <header class="pf-hero">
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
@@ -416,7 +430,7 @@
   </div>
 </header>
 
-<main class="pf-wrap" id="main">
+<div class="pf-wrap">
   <div class="pf-grid">
 
 
@@ -559,12 +573,23 @@
     <p class="pf-eyebrow">Program evaluation · “Did it work?”</p>
     <h2>Medicaid expansion and uninsured rates</h2>
     <p class="pf-question">Did states that expanded Medicaid see fewer uninsured residents?</p>
-    <svg class="pf-chart" viewBox="0 0 560 230" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
+    <div class="pf-chartbox">
+    
+    <svg class="pf-chart pf-chart--wide" viewBox="0 0 560 230" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
       <line class="pf-grid-line" x1="40" x2="548" y1="33.4" y2="33.4"/><text x="34" y="37.4" text-anchor="end">0</text><line class="pf-grid-line" x1="40" x2="548" y1="89.6" y2="89.6"/><text x="34" y="93.6" text-anchor="end">−5</text><line class="pf-grid-line" x1="40" x2="548" y1="145.8" y2="145.8"/><text x="34" y="149.8" text-anchor="end">−10</text><line class="pf-grid-line" x1="40" x2="548" y1="202.0" y2="202.0"/><text x="34" y="206.0" text-anchor="end">−15</text>
       <rect class="pf-sel" data-pf-sel="-5" x="40.0" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-4" x="86.19999999999999" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-3" x="132.4" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-2" x="178.5" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-1" x="224.70000000000002" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="0" x="270.9" y="10" width="46.2" height="192"/><rect class="pf-sel" data-pf-sel="1" x="317.09999999999997" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="2" x="363.29999999999995" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="3" x="409.4" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="4" x="455.59999999999997" y="10" width="46.2" height="192" visibility="hidden"/><rect class="pf-sel" data-pf-sel="5" x="501.79999999999995" y="10" width="46.2" height="192" visibility="hidden"/>
       <line class="pf-zero" x1="40" x2="548" y1="33.4" y2="33.4"/>
       <line class="pf-ci" x1="63.1" x2="63.1" y1="43.3" y2="10.0"/><circle class="pf-pt" cx="63.1" cy="26.6" r="4.5"/><text x="63.1" y="218" text-anchor="middle">−5</text><line class="pf-ci" x1="109.3" x2="109.3" y1="43.8" y2="18.9"/><circle class="pf-pt" cx="109.3" cy="31.4" r="4.5"/><text x="109.3" y="218" text-anchor="middle">−4</text><line class="pf-ci" x1="155.5" x2="155.5" y1="47.4" y2="24.8"/><circle class="pf-pt" cx="155.5" cy="36.1" r="4.5"/><text x="155.5" y="218" text-anchor="middle">−3</text><line class="pf-ci" x1="201.6" x2="201.6" y1="38.4" y2="20.6"/><circle class="pf-pt" cx="201.6" cy="29.6" r="4.5"/><text x="201.6" y="218" text-anchor="middle">−2</text><line class="pf-ci" x1="247.8" x2="247.8" y1="33.4" y2="33.4"/><circle class="pf-pt pf-pt--ref" cx="247.8" cy="33.4" r="4.5"/><text x="247.8" y="218" text-anchor="middle">−1</text><line class="pf-ci" x1="294.0" x2="294.0" y1="99.0" y2="59.7"/><circle class="pf-pt" cx="294.0" cy="79.4" r="4.5"/><text x="294.0" y="218" text-anchor="middle">0</text><line class="pf-ci" x1="340.2" x2="340.2" y1="143.8" y2="77.6"/><circle class="pf-pt" cx="340.2" cy="110.7" r="4.5"/><text x="340.2" y="218" text-anchor="middle">+1</text><line class="pf-ci" x1="386.4" x2="386.4" y1="153.2" y2="81.2"/><circle class="pf-pt" cx="386.4" cy="117.2" r="4.5"/><text x="386.4" y="218" text-anchor="middle">+2</text><line class="pf-ci" x1="432.5" x2="432.5" y1="163.3" y2="91.9"/><circle class="pf-pt" cx="432.5" cy="127.7" r="4.5"/><text x="432.5" y="218" text-anchor="middle">+3</text><line class="pf-ci" x1="478.7" x2="478.7" y1="163.3" y2="83.7"/><circle class="pf-pt" cx="478.7" cy="123.5" r="4.5"/><text x="478.7" y="218" text-anchor="middle">+4</text><line class="pf-ci" x1="524.9" x2="524.9" y1="169.5" y2="90.9"/><circle class="pf-pt" cx="524.9" cy="130.3" r="4.5"/><text x="524.9" y="218" text-anchor="middle">+5</text>
     </svg>
+    
+    <svg class="pf-chart pf-chart--narrow" viewBox="0 0 280 210" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
+      <line class="pf-grid-line" x1="32" x2="274" y1="31.2" y2="31.2"/><text x="26" y="35.2" text-anchor="end">0</text><line class="pf-grid-line" x1="32" x2="274" y1="82.1" y2="82.1"/><text x="26" y="86.1" text-anchor="end">−5</text><line class="pf-grid-line" x1="32" x2="274" y1="133.1" y2="133.1"/><text x="26" y="137.1" text-anchor="end">−10</text><line class="pf-grid-line" x1="32" x2="274" y1="184.0" y2="184.0"/><text x="26" y="188.0" text-anchor="end">−15</text>
+      <rect class="pf-sel" data-pf-sel="-5" x="32.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-4" x="54.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-3" x="76.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-2" x="98.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="-1" x="120.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="0" x="142.0" y="10" width="22.0" height="174"/><rect class="pf-sel" data-pf-sel="1" x="164.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="2" x="186.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="3" x="208.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="4" x="230.0" y="10" width="22.0" height="174" visibility="hidden"/><rect class="pf-sel" data-pf-sel="5" x="252.0" y="10" width="22.0" height="174" visibility="hidden"/>
+      <line class="pf-zero" x1="32" x2="274" y1="31.2" y2="31.2"/>
+      <line class="pf-ci" x1="43.0" x2="43.0" y1="40.2" y2="10.0"/><circle class="pf-pt" cx="43.0" cy="25.1" r="3.5"/><line class="pf-ci" x1="65.0" x2="65.0" y1="40.7" y2="18.0"/><circle class="pf-pt" cx="65.0" cy="29.4" r="3.5"/><text x="65.0" y="200" text-anchor="middle">−4</text><line class="pf-ci" x1="87.0" x2="87.0" y1="43.9" y2="23.4"/><circle class="pf-pt" cx="87.0" cy="33.6" r="3.5"/><line class="pf-ci" x1="109.0" x2="109.0" y1="35.8" y2="19.6"/><circle class="pf-pt" cx="109.0" cy="27.7" r="3.5"/><text x="109.0" y="200" text-anchor="middle">−2</text><line class="pf-ci" x1="131.0" x2="131.0" y1="31.2" y2="31.2"/><circle class="pf-pt pf-pt--ref" cx="131.0" cy="31.2" r="3.5"/><line class="pf-ci" x1="153.0" x2="153.0" y1="90.7" y2="55.0"/><circle class="pf-pt" cx="153.0" cy="72.9" r="3.5"/><text x="153.0" y="200" text-anchor="middle">0</text><line class="pf-ci" x1="175.0" x2="175.0" y1="131.2" y2="71.2"/><circle class="pf-pt" cx="175.0" cy="101.3" r="3.5"/><line class="pf-ci" x1="197.0" x2="197.0" y1="139.8" y2="74.5"/><circle class="pf-pt" cx="197.0" cy="107.2" r="3.5"/><text x="197.0" y="200" text-anchor="middle">+2</text><line class="pf-ci" x1="219.0" x2="219.0" y1="149.0" y2="84.3"/><circle class="pf-pt" cx="219.0" cy="116.7" r="3.5"/><line class="pf-ci" x1="241.0" x2="241.0" y1="149.0" y2="76.8"/><circle class="pf-pt" cx="241.0" cy="112.9" r="3.5"/><text x="241.0" y="200" text-anchor="middle">+4</text><line class="pf-ci" x1="263.0" x2="263.0" y1="154.6" y2="83.3"/><circle class="pf-pt" cx="263.0" cy="119.0" r="3.5"/>
+    </svg>
+    
+    </div>
     <div class="pf-years" role="group" aria-label="Choose a year relative to expansion">
       <button type="button" class="pf-btn" data-pf-year="-5" data-pf-readout="Year −5: 0.6 pp (95% interval −0.9 to 2.1)" aria-pressed="false">−5</button><button type="button" class="pf-btn" data-pf-year="-4" data-pf-readout="Year −4: 0.2 pp (95% interval −0.9 to 1.3)" aria-pressed="false">−4</button><button type="button" class="pf-btn" data-pf-year="-3" data-pf-readout="Year −3: −0.2 pp (95% interval −1.2 to 0.8)" aria-pressed="false">−3</button><button type="button" class="pf-btn" data-pf-year="-2" data-pf-readout="Year −2: 0.3 pp (95% interval −0.5 to 1.1)" aria-pressed="false">−2</button><button type="button" class="pf-btn" data-pf-year="-1" data-pf-readout="Year −1: reference year (0 by construction)" aria-pressed="false">−1</button><button type="button" class="pf-btn" data-pf-year="0" data-pf-readout="Year 0: −4.1 pp (95% interval −5.8 to −2.3)" aria-pressed="true">0</button><button type="button" class="pf-btn" data-pf-year="1" data-pf-readout="Year +1: −6.9 pp (95% interval −9.8 to −3.9)" aria-pressed="false">+1</button><button type="button" class="pf-btn" data-pf-year="2" data-pf-readout="Year +2: −7.5 pp (95% interval −10.7 to −4.2)" aria-pressed="false">+2</button><button type="button" class="pf-btn" data-pf-year="3" data-pf-readout="Year +3: −8.4 pp (95% interval −11.6 to −5.2)" aria-pressed="false">+3</button><button type="button" class="pf-btn" data-pf-year="4" data-pf-readout="Year +4: −8.0 pp (95% interval −11.6 to −4.5)" aria-pressed="false">+4</button><button type="button" class="pf-btn" data-pf-year="5" data-pf-readout="Year +5: −8.6 pp (95% interval −12.1 to −5.1)" aria-pressed="false">+5</button>
     </div>
@@ -621,6 +646,7 @@
   </article>
   </div>
   <p class="pf-foot">Each project lists its sources and licences on its own page.</p>
+</div>
 </main>
 
 <script src="static/js/retention-sim.js"></script>

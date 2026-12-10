@@ -57,6 +57,11 @@ function measure(frame) {
   r.yearRows = years.map(function (b) { return Math.round(b.getBoundingClientRect().top); })
                     .filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
   r.yearMinHeight = Math.min.apply(null, years.map(function (b) { return b.getBoundingClientRect().height; }));
+  r.yearMinWidth = Math.min.apply(null, years.map(function (b) { return b.getBoundingClientRect().width; }));
+  r.cardWidths = Array.prototype.slice.call(d.querySelectorAll('.pf-card')).map(function (c) { return Math.round(c.getBoundingClientRect().width); });
+  var svg = Array.prototype.slice.call(d.querySelectorAll('#pf-medicaid svg')).filter(function (x) { return x.getBoundingClientRect().width > 0; })[0];
+  r.chartShown = svg ? svg.getAttribute('class') : null;
+  r.axisTextPx = svg ? parseFloat(w.getComputedStyle(svg.querySelector('text')).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 0;
   r.simLoaded = typeof w.SIM !== 'undefined';
   if (r.simLoaded) {
     r.simValues = {};
@@ -135,6 +140,19 @@ class PortfolioInBrowser(unittest.TestCase):
 
     def test_medicaid_year_buttons_tall_enough_on_phones(self):
         self.assertGreaterEqual(self.results["narrow"]["yearMinHeight"], 44)
+
+    def test_cards_fill_their_columns(self):
+        for view, least in (("narrow", 300), ("wide", 450)):
+            widths = self.results[view]["cardWidths"]
+            self.assertEqual(len(widths), 7)
+            self.assertGreaterEqual(min(widths), least, f"{view}: {widths}")
+
+    def test_medicaid_chart_readable_and_buttons_wide_enough(self):
+        for view, layout in (("narrow", "pf-chart pf-chart--narrow"), ("wide", "pf-chart pf-chart--wide")):
+            r = self.results[view]
+            self.assertEqual(r["chartShown"], layout)
+            self.assertGreaterEqual(r["axisTextPx"], 11, view)
+            self.assertGreaterEqual(r["yearMinWidth"], 24, view)
 
     def test_retention_uses_the_playbook_formula(self):
         for view in ("narrow", "wide"):

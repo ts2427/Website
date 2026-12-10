@@ -442,6 +442,7 @@
     .contact-icon svg { width: 18px; color: var(--accent-text); }
     .contact-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .2rem; }
     .contact-value { font-size: .95rem; color: var(--navy); font-weight: 500; }
+    .contact-value, .contact-value a, .about-link { overflow-wrap: anywhere; }
     .contact-value a { color: var(--accent-text); text-decoration: none; }
     .contact-form {
       background: var(--white); border: 1px solid var(--border);
@@ -456,11 +457,16 @@
     .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
     .form-group input, .form-group textarea, .form-group select {
       width: 100%; padding: .65rem .9rem;
-      border: 1.5px solid var(--border); border-radius: 8px;
+      border: 1.5px solid #7d848b; border-radius: 8px;      /* 3.8:1 on white (WCAG 1.4.11) */
       font-family: 'Inter', sans-serif; font-size: .9rem; color: var(--text);
-      background: var(--white); transition: border-color .2s; outline: none;
+      background: var(--white); transition: border-color .2s;
     }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--navy); }
+    .form-group input:focus-visible, .form-group textarea:focus-visible, .form-group select:focus-visible {
+      outline: 2px solid var(--navy); outline-offset: 2px;
+    }
+    .req { color: var(--accent-text); font-weight: 700; }
+    .form-required { margin: -.25rem 0 1rem; }
     .form-group textarea { resize: vertical; min-height: 110px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .btn-submit {
@@ -477,15 +483,15 @@
     }
     footer strong { color: rgba(255,255,255,.8); }
     .footer-links { margin-top: .5rem; }
-    .footer-links a { color: var(--accent-lit); text-decoration: none; }
+    .footer-links a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .footer-links a:hover { text-decoration: underline; }
     .form-note { margin-top: .85rem; font-size: .78rem; color: var(--muted); line-height: 1.55; }
     .form-note a { color: var(--accent-text); }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .contact-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
       .form-row { grid-template-columns: 1fr; }
       .stream, .essay { padding: 1.35rem 1.25rem; }
     }
@@ -539,7 +545,10 @@
     <div class="about-grid">
       <div>
         <div class="about-card">
-          <img src="headshot.jpg" alt="Timothy D. Spivey" class="about-photo" />
+          <picture>
+            <source type="image/webp" srcset="static/img/headshot-330.webp 1x, static/img/headshot-660.webp 2x" />
+            <img src="static/img/headshot-330.jpg" srcset="static/img/headshot-660.jpg 2x" width="330" height="330" alt="Timothy D. Spivey" class="about-photo" decoding="async" />
+          </picture>
           <div class="about-name">Timothy D. Spivey</div>
           <div class="about-role">PhD candidate in Business Administration (Business Analytics)</div>
           <div class="about-school">University of South Alabama</div>
@@ -1016,6 +1025,7 @@
 
       <div class="contact-form">
         <h3>Send a Message</h3>
+        <p class="form-note form-required">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
         
           
         
@@ -1028,17 +1038,17 @@
           
           <div class="form-row">
             <div class="form-group">
-              <label for="f-first">First Name</label>
-              <input id="f-first" type="text" name="first_name" placeholder="Jane" required />
+              <label for="f-first">First Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-first" type="text" name="first_name" placeholder="Jane" autocomplete="given-name" required />
             </div>
             <div class="form-group">
-              <label for="f-last">Last Name</label>
-              <input id="f-last" type="text" name="last_name" placeholder="Smith" required />
+              <label for="f-last">Last Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-last" type="text" name="last_name" placeholder="Smith" autocomplete="family-name" required />
             </div>
           </div>
           <div class="form-group">
-            <label for="f-email">Email</label>
-            <input id="f-email" type="email" name="email" placeholder="jane@example.com" required />
+            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" type="email" name="email" placeholder="jane@example.com" autocomplete="email" required />
           </div>
           <div class="form-group">
             <label for="f-topic">Subject</label>
@@ -1048,7 +1058,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="f-message">Message</label>
+            <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
             <textarea id="f-message" name="message" placeholder="Your message&hellip;" required></textarea>
           </div>
           <button class="btn-submit" type="submit">Send Message</button>
@@ -1076,7 +1086,7 @@
       if (e.isIntersecting) {
         navLinks.forEach(a => a.style.color = '');
         const active = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
-        if (active) active.style.color = 'var(--accent)';
+        if (active) active.style.color = 'var(--accent-text)';
       }
     });
   }, { threshold: 0.4 });

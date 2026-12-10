@@ -1383,6 +1383,8 @@ def render(building=False):
         teaching=TEACHING,
         contact=CONTACT,
         portrait_url=portrait_url(building),
+        portrait_sized=all(os.path.exists(os.path.join(HERE, "static", "img", f"headshot-{n}.{ext}"))
+                           for n in (330, 660) for ext in ("jpg", "webp")),
         form_action=action,
         year=date.today().year,
     )
@@ -1480,10 +1482,19 @@ def render_post(post):
 PORTFOLIO_JSON = os.path.join(HERE, "static", "data", "portfolio.json")
 
 
-def _medicaid_chart(card, default=0):
+# Two layouts of the event-study chart. The page shows the narrow one when the card is narrow (container query), so
+# axis text stays at least 11 px on screen: wide 13 units at >= 440 px of card; narrow 12 units at about 300 px.
+MEDICAID_LAYOUTS = {
+    "wide": {"w": 560, "h": 230, "left": 40, "right": 12, "top": 10, "bottom": 28, "every": 1},
+    "narrow": {"w": 280, "h": 210, "left": 32, "right": 6, "top": 10, "bottom": 26, "every": 2},
+}
+
+
+def _medicaid_chart(card, layout, default=0):
     """Positions for the event-study chart (SVG user units). Values come from the card; nothing is computed
-    here but layout."""
-    w, h, left, right, top, bottom = 560, 230, 40, 12, 10, 28
+    here but layout. `every` = label every nth year on the x axis (the narrow layout labels even years)."""
+    g = MEDICAID_LAYOUTS[layout]
+    w, h, left, right, top, bottom = g["w"], g["h"], g["left"], g["right"], g["top"], g["bottom"]
     pts = card["points"]
     ticks = [t["value"] for t in card["y_ticks"]]
     y_max = max(1.0, max(p["hi"] for p in pts))
@@ -1493,13 +1504,18 @@ def _medicaid_chart(card, default=0):
     def y(v):
         return round(top + (y_max - v) / (y_max - y_min) * (h - top - bottom), 1)
 
-    points = [dict(p, x=round(left + step * (i + .5), 1), y=y(p["estimate"]), ylo=y(p["lo"]), yhi=y(p["hi"]))
+    points = [dict(p, x=round(left + step * (i + .5), 1), y=y(p["estimate"]), ylo=y(p["lo"]), yhi=y(p["hi"]),
+                   label=(p["t"] % g["every"] == 0))
               for i, p in enumerate(pts)]
-    readout = next(p["readout"] for p in pts if p["t"] == default)
-    return {"w": w, "h": h, "left": left, "right": right, "top": top, "bottom": bottom,
-            "step": round(step, 1), "zero": y(0), "points": points, "default": default,
-            "default_readout": readout,
+    return {"layout": layout, "w": w, "h": h, "left": left, "right": right, "top": top, "bottom": bottom,
+            "step": round(step, 1), "zero": y(0), "points": points,
             "ticks": [{"y": y(t["value"]), "display": t["display"]} for t in card["y_ticks"]]}
+
+
+def _medicaid_charts(card, default=0):
+    return {"default": default,
+            "default_readout": next(p["readout"] for p in card["points"] if p["t"] == default),
+            "layouts": [_medicaid_chart(card, k, default) for k in ("wide", "narrow")]}
 
 
 def render_privacy():
@@ -1531,7 +1547,7 @@ def render_portfolio():
         page_css=PORTFOLIO_CSS,
         blog=BLOG,
         cards=cards,
-        med=_medicaid_chart(cards["medicaid"]),
+        med=_medicaid_charts(cards["medicaid"]),
         og_type="website",
         og_image="static/portfolio-card.png",
         og_image_alt=f"Data portfolio: public data, honest tests. {SITE['name']}",
@@ -2138,6 +2154,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .contact-icon svg { width: 18px; color: var(--accent-text); }
     .contact-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .2rem; }
     .contact-value { font-size: .95rem; color: var(--navy); font-weight: 500; }
+    .contact-value, .contact-value a, .about-link { overflow-wrap: anywhere; }
     .contact-value a { color: var(--accent-text); text-decoration: none; }
     .contact-form {
       background: var(--white); border: 1px solid var(--border);
@@ -2152,11 +2169,16 @@ TEMPLATE = r"""<!DOCTYPE html>
     .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
     .form-group input, .form-group textarea, .form-group select {
       width: 100%; padding: .65rem .9rem;
-      border: 1.5px solid var(--border); border-radius: 8px;
+      border: 1.5px solid #7d848b; border-radius: 8px;      /* 3.8:1 on white (WCAG 1.4.11) */
       font-family: 'Inter', sans-serif; font-size: .9rem; color: var(--text);
-      background: var(--white); transition: border-color .2s; outline: none;
+      background: var(--white); transition: border-color .2s;
     }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--navy); }
+    .form-group input:focus-visible, .form-group textarea:focus-visible, .form-group select:focus-visible {
+      outline: 2px solid var(--navy); outline-offset: 2px;
+    }
+    .req { color: var(--accent-text); font-weight: 700; }
+    .form-required { margin: -.25rem 0 1rem; }
     .form-group textarea { resize: vertical; min-height: 110px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .btn-submit {
@@ -2173,15 +2195,15 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     footer strong { color: rgba(255,255,255,.8); }
     .footer-links { margin-top: .5rem; }
-    .footer-links a { color: var(--accent-lit); text-decoration: none; }
+    .footer-links a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .footer-links a:hover { text-decoration: underline; }
     .form-note { margin-top: .85rem; font-size: .78rem; color: var(--muted); line-height: 1.55; }
     .form-note a { color: var(--accent-text); }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .contact-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
       .form-row { grid-template-columns: 1fr; }
       .stream, .essay { padding: 1.35rem 1.25rem; }
     }
@@ -2221,7 +2243,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="about-grid">
       <div>
         <div class="about-card">
-          <img src="{{ portrait_url }}" alt="{{ about.portrait_alt }}" class="about-photo" />
+          {% if portrait_sized %}<picture>
+            <source type="image/webp" srcset="static/img/headshot-330.webp 1x, static/img/headshot-660.webp 2x" />
+            <img src="static/img/headshot-330.jpg" srcset="static/img/headshot-660.jpg 2x" width="330" height="330" alt="{{ about.portrait_alt }}" class="about-photo" decoding="async" />
+          </picture>{% else %}<img src="{{ portrait_url }}" alt="{{ about.portrait_alt }}" class="about-photo" />{% endif %}
           <div class="about-name">{{ site.name }}</div>
           {% if about_card.role %}<div class="about-role">{{ about_card.role }}</div>{% endif %}
           {% if about_card.school %}<div class="about-school">{{ about_card.school }}</div>{% endif %}
@@ -2545,6 +2570,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
       <div class="contact-form">
         <h3>Send a Message</h3>
+        <p class="form-note form-required">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
         {% with messages = get_flashed_messages() %}
           {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
         {% endwith %}
@@ -2557,17 +2583,17 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% endif %}
           <div class="form-row">
             <div class="form-group">
-              <label for="f-first">First Name</label>
-              <input id="f-first" type="text" name="first_name" placeholder="Jane" required />
+              <label for="f-first">First Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-first" type="text" name="first_name" placeholder="Jane" autocomplete="given-name" required />
             </div>
             <div class="form-group">
-              <label for="f-last">Last Name</label>
-              <input id="f-last" type="text" name="last_name" placeholder="Smith" required />
+              <label for="f-last">Last Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-last" type="text" name="last_name" placeholder="Smith" autocomplete="family-name" required />
             </div>
           </div>
           <div class="form-group">
-            <label for="f-email">Email</label>
-            <input id="f-email" type="email" name="email" placeholder="jane@example.com" required />
+            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" type="email" name="email" placeholder="jane@example.com" autocomplete="email" required />
           </div>
           <div class="form-group">
             <label for="f-topic">Subject</label>
@@ -2577,7 +2603,7 @@ TEMPLATE = r"""<!DOCTYPE html>
             </select>
           </div>
           <div class="form-group">
-            <label for="f-message">Message</label>
+            <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
             <textarea id="f-message" name="message" placeholder="Your message&hellip;" required></textarea>
           </div>
           <button class="btn-submit" type="submit">Send Message</button>
@@ -2605,7 +2631,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       if (e.isIntersecting) {
         navLinks.forEach(a => a.style.color = '');
         const active = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
-        if (active) active.style.color = 'var(--accent)';
+        if (active) active.style.color = 'var(--accent-text)';
       }
     });
   }, { threshold: 0.4 });
@@ -2844,7 +2870,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       text-align: center; padding: 2rem; font-size: .82rem;
     }
     footer strong { color: rgba(255,255,255,.8); }
-    .footer-privacy a { color: var(--accent-lit); text-decoration: none; }
+    .footer-privacy a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .footer-privacy a:hover { text-decoration: underline; }
 
     @media (max-width: 768px) {
@@ -2873,6 +2899,7 @@ _BLOG_FOOT = r"""
 """
 
 BLOG_TEMPLATE = _BLOG_HEAD + r"""
+<main id="main">
 <header class="blog-hero">
   <div class="blog-hero-inner">
     <div class="blog-kicker">{{ blog.label }}</div>
@@ -2886,7 +2913,7 @@ BLOG_TEMPLATE = _BLOG_HEAD + r"""
   </div>
 </header>
 
-<main class="wrap" id="main">
+<div class="wrap">
   <div class="post-list">
   {% for post in posts %}
     <div class="post-card">
@@ -2906,10 +2933,12 @@ BLOG_TEMPLATE = _BLOG_HEAD + r"""
     <p class="empty-note">Nothing here yet — the first post is on its way.</p>
   {% endfor %}
   </div>
+</div>
 </main>
 """ + _BLOG_FOOT
 
 POST_TEMPLATE = _BLOG_HEAD + r"""
+<main id="main">
 <header class="blog-hero">
   <div class="blog-hero-inner">
     <a href="./" class="back-link">&larr; {{ blog.name }}</a>
@@ -2923,7 +2952,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
   </div>
 </header>
 
-<article id="main">
+<article>
   <div class="post-body">
 {% if post.note %}<aside class="editor-note" role="note"><strong>Editor's note</strong>{{ post.note }}</aside>{% endif %}
 {{ post.body | safe }}
@@ -2934,6 +2963,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
     <a href="/#contact">Get in touch &rarr;</a>
   </div>
 </article>
+</main>
 """ + _BLOG_FOOT
 
 
@@ -2943,6 +2973,7 @@ PRIVACY_UPDATED = "10 December 2026"
 PRIVACY_UPDATED_ISO = "2026-12-10"
 
 PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
+<main id="main">
 <header class="blog-hero">
   <div class="blog-hero-inner">
     <div class="blog-kicker">{{ site.name }}</div>
@@ -2951,7 +2982,7 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
   </div>
 </header>
 
-<article id="main">
+<article>
   <div class="post-body">
     <h2>Visit statistics (Google Analytics)</h2>
     {% if site.ga_measurement_id %}
@@ -2989,6 +3020,7 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
     <p><em>Last updated {{ updated }}.</em></p>
   </div>
 </article>
+</main>
 """ + _BLOG_FOOT
 
 
@@ -3043,7 +3075,7 @@ PORTFOLIO_CSS = r"""
       border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--text);
     }
     .pf-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 600; }
-    .pf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pf-btn:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }   /* 5.8:1 on white */
     .pf-panel { display: flex; flex-direction: column; gap: .6rem; }
     .pf-panel[hidden] { display: none; }
     .pf-stack { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
@@ -3069,7 +3101,7 @@ PORTFOLIO_CSS = r"""
     .pf-dbar--loss { background: #a8870a; right: 50%; }
     .pf-drow-value { flex: 0 0 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
     .pf-picker { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-    .pf-picker-label { flex: 0 0 9.5rem; font-size: .875rem; }
+    .pf-picker-label { flex: 0 0 100%; font-size: .875rem; }
     .pf-result {
       background: var(--light); border-radius: 8px; padding: 1rem;
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem;
@@ -3077,7 +3109,15 @@ PORTFOLIO_CSS = r"""
     .pf-result span { font-size: .875rem; color: #3f4d59; }
     .pf-result output { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--navy); }
     .pf-chart { width: 100%; height: auto; display: block; }
-    .pf-chart text { font-family: 'Inter', sans-serif; font-size: 11px; fill: var(--muted); }
+    .pf-chart text { font-family: 'Inter', sans-serif; fill: var(--muted); }
+    .pf-chart--wide text { font-size: 13px; }       /* user units: >= 11 px on screen with >= 440 px of card */
+    .pf-chart--narrow text { font-size: 12px; }     /* about 13 px at a 390 px phone */
+    .pf-chart--narrow { display: none; }
+    .pf-chartbox { container-type: inline-size; width: 100%; }   /* not on .pf-card: a contained grid item collapses */
+    @container (max-width: 440px) {
+      .pf-chart--wide { display: none; }
+      .pf-chart--narrow { display: block; }
+    }
     .pf-chart .pf-ci { stroke: var(--blue); stroke-width: 2; }
     .pf-chart .pf-pt { fill: var(--blue); }
     .pf-chart .pf-pt--ref { fill: var(--white); stroke: var(--blue); stroke-width: 2; }
@@ -3104,12 +3144,17 @@ PORTFOLIO_CSS = r"""
       max-width: 1100px; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--border);
       font-size: .82rem; color: var(--muted); line-height: 1.6;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 1000px) {
       .pf-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (forced-colors: active) {
+      .pf-btn[aria-pressed="true"] { border: 3px solid Highlight; text-decoration: underline; }
+      .pf-card [role="img"], .pf-stack, .pf-track, .pf-dtrack { forced-color-adjust: none; }
+    }
+    @media (max-width: 760px) {
       .pf-hero { padding: 8rem 1.5rem 3.5rem; }
       .pf-wrap { padding: 3rem 1.25rem 4rem; }
       .pf-card { padding: 1.4rem; }
-      .pf-picker-label { flex-basis: 100%; }
     }
     @media (max-width: 480px) {
       .pf-row { flex-wrap: wrap; row-gap: .3rem; }
@@ -3120,6 +3165,7 @@ PORTFOLIO_CSS = r"""
 """
 
 PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
+<main id="main">
 <header class="pf-hero">
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
@@ -3131,7 +3177,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   </div>
 </header>
 
-<main class="pf-wrap" id="main">
+<div class="pf-wrap">
   <div class="pf-grid">
 {%- macro head(c) %}
     <p class="pf-eyebrow">{{ c.eyebrow }}</p>
@@ -3208,12 +3254,16 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {% set c = cards.medicaid %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-years>
 {{ head(c) }}
-    <svg class="pf-chart" viewBox="0 0 {{ med.w }} {{ med.h }}" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
-      {% for t in med.ticks %}<line class="pf-grid-line" x1="{{ med.left }}" x2="{{ med.w - med.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text x="{{ med.left - 6 }}" y="{{ t.y + 4 }}" text-anchor="end">{{ t.display }}</text>{% endfor %}
-      {% for p in med.points %}<rect class="pf-sel" data-pf-sel="{{ p.t }}" x="{{ p.x - med.step / 2 }}" y="{{ med.top }}" width="{{ med.step }}" height="{{ med.h - med.top - med.bottom }}"{% if p.t != med.default %} visibility="hidden"{% endif %}/>{% endfor %}
-      <line class="pf-zero" x1="{{ med.left }}" x2="{{ med.w - med.right }}" y1="{{ med.zero }}" y2="{{ med.zero }}"/>
-      {% for p in med.points %}<line class="pf-ci" x1="{{ p.x }}" x2="{{ p.x }}" y1="{{ p.ylo }}" y2="{{ p.yhi }}"/><circle class="pf-pt{{ ' pf-pt--ref' if p.t == -1 }}" cx="{{ p.x }}" cy="{{ p.y }}" r="4.5"/><text x="{{ p.x }}" y="{{ med.h - med.bottom + 16 }}" text-anchor="middle">{{ p.t_display }}</text>{% endfor %}
+    <div class="pf-chartbox">
+    {% for g in med.layouts %}
+    <svg class="pf-chart pf-chart--{{ g.layout }}" viewBox="0 0 {{ g.w }} {{ g.h }}" role="img" aria-label="Event-study estimates by year relative to expansion, with 95% intervals">
+      {% for t in g.ticks %}<line class="pf-grid-line" x1="{{ g.left }}" x2="{{ g.w - g.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text x="{{ g.left - 6 }}" y="{{ t.y + 4 }}" text-anchor="end">{{ t.display }}</text>{% endfor %}
+      {% for p in g.points %}<rect class="pf-sel" data-pf-sel="{{ p.t }}" x="{{ p.x - g.step / 2 }}" y="{{ g.top }}" width="{{ g.step }}" height="{{ g.h - g.top - g.bottom }}"{% if p.t != med.default %} visibility="hidden"{% endif %}/>{% endfor %}
+      <line class="pf-zero" x1="{{ g.left }}" x2="{{ g.w - g.right }}" y1="{{ g.zero }}" y2="{{ g.zero }}"/>
+      {% for p in g.points %}<line class="pf-ci" x1="{{ p.x }}" x2="{{ p.x }}" y1="{{ p.ylo }}" y2="{{ p.yhi }}"/><circle class="pf-pt{{ ' pf-pt--ref' if p.t == -1 }}" cx="{{ p.x }}" cy="{{ p.y }}" r="{{ 4.5 if g.layout == 'wide' else 3.5 }}"/>{% if p.label %}<text x="{{ p.x }}" y="{{ g.h - g.bottom + 16 }}" text-anchor="middle">{{ p.t_display }}</text>{% endif %}{% endfor %}
     </svg>
+    {% endfor %}
+    </div>
     <div class="pf-years" role="group" aria-label="Choose a year relative to expansion">
       {% for p in c.points %}<button type="button" class="pf-btn" data-pf-year="{{ p.t }}" data-pf-readout="{{ p.readout }}" aria-pressed="{{ 'true' if p.t == med.default else 'false' }}">{{ p.t_display }}</button>{% endfor %}
     </div>
@@ -3252,6 +3302,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   </article>
   </div>
   <p class="pf-foot">Each project lists its sources and licences on its own page.</p>
+</div>
 </main>
 
 <script src="static/js/retention-sim.js"></script>

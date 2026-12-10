@@ -46,12 +46,13 @@ CHROME_CSS = """
 }
 body { padding-top: 64px; }
 [id] { scroll-margin-top: 120px; }
-.nav { top: 64px; }                        /* the page's sticky chapter bar sits below the fixed site nav */
+nav.nav { top: 64px; }                     /* the page's sticky chapter bar sits below the fixed site nav;
+                                              nav.nav outranks the page's own later .nav{top:0} */
 .skip-link { position:absolute; left:1rem; top:-3rem; z-index:200; background:var(--s-navy); color:var(--s-white);
   padding:.6rem 1rem; border-radius:8px; font:600 .875rem 'Inter',sans-serif; text-decoration:none; }
 .skip-link:focus { top:.75rem; }
 nav.site-nav { position:fixed; top:0; left:0; right:0; z-index:100; backdrop-filter:blur(14px) saturate(160%);
-  background:rgba(255,255,255,.88); border-bottom:1px solid var(--s-border); height:64px; display:flex; align-items:center;
+  background:#fff; border-bottom:1px solid var(--s-border); height:64px; display:flex; align-items:center;
   font-family:'Inter',sans-serif; line-height:1.65; }
 .site-nav .nav-inner { max-width:1100px; margin:0 auto; padding:0 2rem; width:100%; display:flex; align-items:center;
   justify-content:space-between; }
@@ -81,12 +82,37 @@ nav.site-nav { position:fixed; top:0; left:0; right:0; z-index:100; backdrop-fil
 }
 footer.site-footer { background:var(--s-navy); color:rgba(255,255,255,.5); text-align:center; padding:2rem;
   font:.82rem/1.65 'Inter',sans-serif; }
-footer.site-footer p { margin:0; }
+footer.site-footer p { margin:0 auto; max-width:none; }   /* the page's p{max-width:68ch} would left-align it */
+@media print { .card img.fig-pic { max-height:7in!important; width:auto!important; max-width:100%!important;
+  margin:0 auto!important } }
 footer.site-footer strong { color:rgba(255,255,255,.8); }
-footer.site-footer a { color:#e2c84b; text-decoration:none; }
+footer.site-footer a { color:#e2c84b; text-decoration:underline; text-underline-offset:2px; }
 footer.site-footer a:hover { text-decoration:underline; }
 </style>
 """
+
+
+PAIR = re.compile(r'<img class="fig-wide" src="figs/([^"]+\.svg)"([^>]*)>'
+                  r'<img class="fig-narrow" src="figs/([^"]+\.svg)"[^>]*>')
+
+
+def svg_size(path: Path) -> tuple[int, int]:
+    m = re.search(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"', path.read_text(encoding="utf-8")[:2000])
+    if not m:
+        raise SystemExit(f"build_playbook_page: no viewBox in {path.name}")
+    return round(float(m.group(1))), round(float(m.group(2)))
+
+
+def chart_pictures(page: str, charts: Path) -> tuple[str, int]:
+    """Each wide/narrow pair of <img> (one hidden by CSS, both downloaded) becomes one <picture>: the browser
+    fetches only the file it shows. width/height from the wide SVG's viewBox reserve the space."""
+    def one(m):
+        wide, attrs, narrow = m.group(1), m.group(2), m.group(3)
+        w, h = svg_size(charts / wide)
+        return (f'<picture><source media="(max-width:600px)" srcset="figs/{narrow}">'
+                f'<img class="fig-pic" src="figs/{wide}"{attrs} width="{w}" height="{h}" loading="lazy" '
+                f'decoding="async"></picture>')
+    return PAIR.subn(one, page)
 
 
 def once(text: str, old: str, new: str) -> str:
@@ -171,6 +197,10 @@ def build(source: Path, charts: Path) -> dict:
                 " <p style=\"font-size:14.5px;color:var(--mute);margin:10px 0 0\">This page is non-commercial research; "
                 "results from KKBox and Orange Belgium data are not offered or used for consulting.</p>\n"
                 " <h3 style=\"font-size:18px;margin:26px 0 6px\">The confirmatory family")
+    page = once(page, '<div class="draft">', '<aside class="draft" aria-label="Version">')
+    i = page.index('<aside class="draft" aria-label="Version">')
+    j = page.index("</div>", i)
+    page = page[:j] + "</aside>" + page[j + len("</div>"):]
     # the page brings its own <main id="main"> and skip link (§10 D47); keep the site's skip link only
     page = once(page, '<a class="skip-link" href="#main">Skip to content</a>\n', '')
     page = once(page, "<body>\n", "<body>\n" + nav + "\n")
@@ -180,12 +210,17 @@ def build(source: Path, charts: Path) -> dict:
     missing = [n for n in used if not (charts / n).exists()]
     if missing:
         raise SystemExit(f"build_playbook_page: charts not found in {charts}: {missing}")
+    # `used` (above) already lists the narrow charts: it is read before the pairs become <picture>s
+    page, n_pictures = chart_pictures(page, charts)
+    if 'class="fig-narrow"' in page:
+        raise SystemExit("build_playbook_page: a narrow chart is left outside a <picture>")
     pdfs = sorted(set(re.findall(r'href="([^"/:]+\.pdf)"', page)))     # the page's PDF, built beside it
     for name in pdfs:
         if not (source.parent / name).exists():
             raise SystemExit(f"build_playbook_page: {name} not found beside the source page (rebuild the page)")
         page = page.replace(f'href="{name}"', f'href="{CHART_URL}{name}"')
     page = page.replace('src="figs/', f'src="{CHART_URL}')
+    page = page.replace('srcset="figs/', f'srcset="{CHART_URL}')
     page = page.replace('href="figs/', f'href="{CHART_URL}')      # "Open full size" links to the same SVGs
     if 'figs/' in page:
         raise SystemExit("build_playbook_page: a figs/ path was left unrewritten")
@@ -201,7 +236,7 @@ def build(source: Path, charts: Path) -> dict:
         raise SystemExit("build_playbook_page: standalone.html not found beside the source page (rebuild the page)")
     shutil.copy2(standalone, CHART_DIR / STANDALONE_NAME)
     OUT.write_text(page, encoding="utf-8")
-    return {"page": str(OUT.relative_to(HERE)), "charts": len(used), "pdf": pdfs, "standalone": STANDALONE_NAME}
+    return {"page": str(OUT.relative_to(HERE)), "charts": len(used), "pdf": pdfs, "standalone": STANDALONE_NAME, "pictures": n_pictures}
 
 
 if __name__ == "__main__":
