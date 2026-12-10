@@ -135,7 +135,8 @@ class ExpectedValues(unittest.TestCase):
         c = self.cards["breach"]
         self.assertEqual([f["display"] for f in c["flow"]], ["1,054", "489"])
         self.assertEqual(c["flow"][0]["label"], "breach notices")
-        self.assertIn("compiled from public filings in a licensed database", c["shows"])
+        self.assertIn("Breach notices from the Privacy Rights Clearinghouse chronology (licensed)", c["shows"])
+        self.assertIn("terms do not allow redistribution", c["shows"])
 
     def test_phase1_wording(self):
         self.assertEqual(self.cards["fiber"]["eyebrow"], "Working paper \u00b7 2026")

@@ -12,8 +12,8 @@
 - title: Breach Disclosure Research Pipeline
   label: "Data engineering · 2024–2026"
   text: >-
-    1,054 breach notices from 2006 to 2025, compiled from public filings in a
-    licensed database, resolved to 489
+    1,054 breach notices from the Privacy Rights Clearinghouse chronology
+    (licensed), from 2006 to 2025, resolved to 489
     distinct events and matched to market data in a Python and Snowflake
     pipeline. The empirical backbone of my dissertation.
 

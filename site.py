@@ -414,9 +414,9 @@ ABOUT = {
         "and whether the public data used to answer that question can support "
         "the answer. The empirical design compares breaches at carriers subject "
         "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
-        "public firms, using 1,054 breach notices from 2006 to 2025, compiled from "
-        "public filings in a licensed database, that resolve to 489 distinct "
-        "breach events.",
+        "public firms, using 1,054 breach notices from the Privacy Rights "
+        "Clearinghouse chronology (licensed), from 2006 to 2025, that resolve to "
+        "489 distinct breach events.",
 
         "His broader work follows two lines. One examines security culture: whether "
         "fear-based policies, rigid IT controls and workplace surveillance create "
@@ -571,8 +571,8 @@ something worth saying, and not otherwise. If that suits you, there is an
                  "records, which resolve to 489 distinct breach events. The "
                  "analysis has since been revised, and final results will be "
                  "reported with the dissertation. Updated 10 December 2026: the "
-                 "post now gives the corrected counts and the revised findings, "
-                 "and the count of ISACA Journal articles is corrected to two."),
+                 "counts and the number of ISACA Journal articles are corrected, "
+                 "and the paragraph on findings now points to the current results."),
         "title": "The Faster-Is-Better Assumption",
         "date": "2026-07-20",
         "tags": ["Mandatory Disclosure", "Cybersecurity", "Research"],
@@ -592,11 +592,10 @@ well.</p>
 events), with the FCC's
 2007 disclosure rule as a natural experiment, my research traces what
 regulatory timing actually does to pricing efficiency, post-disclosure
-uncertainty, and governance structures. The revised analysis finds no reliable
-difference in any of the three channels: breaches at regulated carriers look
-like breaches at other firms in the market reaction, the change in return
-volatility and executive departures, and disclosure timing is not associated
-with the market reaction.</p>
+uncertainty, and governance structures. The revised analysis, with records
+deduplicated into events and regulatory status taken from FCC filings, changes
+several of the original conclusions; the current results are in the three
+essay abstracts on the <a href="/#dissertation">Research page</a>.</p>
 
 <p>That thread connects back to earlier work during my MBA on the cable and
 telecom industry, where the same gap kept showing up between policy intent and
@@ -3026,7 +3025,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
     <h1>Public data, honest tests, decisions people can use</h1>
-    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Each card links to the full analysis, and to code and data where they can be shared.</p>
+    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Each card links to more where it can be shared: the full analysis, code or data.</p>
     <ul class="pf-skills" aria-label="Skills">
       <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
     </ul>

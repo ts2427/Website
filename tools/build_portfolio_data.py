@@ -417,8 +417,8 @@ def card_breach() -> dict:
         "question": "Turning public breach records into events a study can trust.",
         "flow": [{"display": m.group(1), "label": "breach notices"},
                  {"display": m.group(2), "label": "distinct events"}],
-        "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. The notices are compiled from "
-                  "public filings in a licensed database whose terms do not allow redistribution, so there is no "
+        "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. Breach notices from the Privacy "
+                  "Rights Clearinghouse chronology (licensed); its terms do not allow redistribution, so there is no "
                   "public download."),
         "links": [],
         "source": [source("Website", HERE, rel)],
