@@ -367,6 +367,13 @@ SITE = {
     "institution": "University of South Alabama · Mitchell College of Business",
     # The one disclaimer, in every footer and nowhere else.
     "disclaimer": "Views are my own. Public data only; no employer data or input.",
+    # Shown under telecom and workplace posts (post flag "employer_note": True).
+    "employer_note": ("The author works for a US cable operator. Views are his own; no "
+                      "employer information was used."),
+    "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
+    # One line on AI use, matching the playbook's statement (home page footer).
+    "ai_note": ("Some analysis code on this site was written with AI coding assistants "
+                "under my direction."),
     "meta_description": (
         "Timothy D. Spivey: business analytics researcher studying mandatory "
         "breach disclosure, competition in broadband markets, and security "
@@ -436,7 +443,7 @@ ABOUT = {
         "customers to retain.",
 
         "Outside the dissertation, he supervises management information systems at "
-        "Mediacom Communications and teaches Introduction to Entrepreneurship, and "
+        "a US cable operator and teaches Introduction to Entrepreneurship, and "
         "from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at "
         "Pensacola State College. More than 15 years in telecom operations lie "
         "beneath the research: he has built reporting pipelines, executive "
@@ -497,7 +504,8 @@ CONTACT = {
         "Research Collaboration",
         "Speaking / Presentation",
         "Teaching Inquiry",
-        "Industry or consulting",
+        "Industry research",
+        "Media",
         "Request CV",
         "Other",
     ],
@@ -877,6 +885,7 @@ August 5, 2026.</em></p>
     },
     {
         "slug": "what-the-broadband-labels-revealed",
+        "employer_note": True,
         "title": "What the Broadband Labels Revealed",
         "date": "2026-08-10",
         "tags": ["Telecom", "FCC", "Mandatory Disclosure"],
@@ -933,6 +942,7 @@ August 10, 2026.</em></p>
     },
     {
         "slug": "the-dashboard-is-green",
+        "employer_note": True,
         "title": "The Dashboard Is Green",
         "date": "2026-08-12",
         "tags": ["Metrics", "Goodhart's Law", "Data Governance"],
@@ -1110,6 +1120,7 @@ August 19, 2026.</em></p>
     },
     {
         "slug": "gulf-coast-who-the-money-moves-through",
+        "employer_note": True,
         "title": "Gulf Coast: Who the Money Moves Through",
         "date": "2026-08-24",
         "tags": ["BEAD", "Broadband", "Gulf Coast", "Telecom"],
@@ -1218,7 +1229,7 @@ def person_json_ld():
                        "Mandatory breach disclosure", "Broadband markets",
                        "Customer retention analytics"],
         "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
-                               ORCID_URL, SSRN_URL, FIRM_URL) if u],
+                               ORCID_URL, SSRN_URL) if u],
     }
     if not person["jobTitle"]:
         del person["jobTitle"]
@@ -1240,7 +1251,7 @@ def contact_rows():
     else:
         rows = [("Teaching & academic", SITE["email"])]
     if PROFESSIONAL_EMAIL:
-        rows.append(("Industry or consulting" if RESEARCH_EMAIL
+        rows.append(("Consulting" if RESEARCH_EMAIL
                      else "Research, consulting & industry", PROFESSIONAL_EMAIL))
     return rows
 
@@ -1484,6 +1495,23 @@ def _medicaid_chart(card, default=0):
             "ticks": [{"y": y(t["value"]), "display": t["display"]} for t in card["y_ticks"]]}
 
 
+def render_privacy():
+    return render_template_string(
+        PRIVACY_TEMPLATE,
+        site=SITE,
+        nav_html=nav_html(on_blog=True),
+        nav_css=NAV_CSS,
+        blog=BLOG,
+        og_type="website",
+        contact_email=RESEARCH_EMAIL or SITE["email"],
+        updated=PRIVACY_UPDATED,
+        page_title=f"Privacy | {SITE['name']}",
+        page_desc="What timothydspivey.com collects (Google Analytics, Google Fonts, the contact form) and how to opt out.",
+        page_url=f"{SITE['base_url']}/privacy",
+        year=date.today().year,
+    )
+
+
 def render_portfolio():
     with open(PORTFOLIO_JSON, encoding="utf-8") as fh:
         data = json.load(fh)
@@ -1539,7 +1567,7 @@ def sitemap_xml():
     No lastmod on undated pages, so the build stays byte-for-byte stable."""
     base = SITE["base_url"]
     urls = [(f"{base}/", ""), (f"{base}/retention-playbook", ""),
-            (f"{base}/portfolio", ""), (f"{base}/blog/", "")]
+            (f"{base}/portfolio", ""), (f"{base}/privacy", ""), (f"{base}/blog/", "")]
     for p in _published_posts():
         v = _post_view(p)
         if v["canonical"] == v["url"]:
@@ -1611,6 +1639,12 @@ def cv():
     return send_from_directory(HERE, "timothy-spivey-cv.pdf")
 
 
+@app.route("/privacy")
+@app.route("/privacy.html")
+def privacy_page():
+    return render_privacy()
+
+
 @app.route("/portfolio")
 @app.route("/portfolio.html")
 def portfolio_page():
@@ -1668,6 +1702,13 @@ def build():
     with open(th_out, "w", encoding="utf-8") as fh:
         fh.write(th_html)
     print("Wrote", th_out)
+
+    pv_out = os.path.join(HERE, "privacy.html")
+    with app.test_request_context():
+        pv_html = render_privacy()
+    with open(pv_out, "w", encoding="utf-8") as fh:
+        fh.write(pv_html)
+    print("Wrote", pv_out)
 
     pf_out = os.path.join(HERE, "portfolio.html")
     with app.test_request_context():
@@ -2100,6 +2141,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     .footer-links { margin-top: .5rem; }
     .footer-links a { color: var(--accent-lit); text-decoration: none; }
     .footer-links a:hover { text-decoration: underline; }
+    .form-note { margin-top: .85rem; font-size: .78rem; color: var(--muted); line-height: 1.55; }
+    .form-note a { color: var(--accent-text); }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
@@ -2444,6 +2487,17 @@ TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </div>
         {% endfor %}
+        {% if site.links.firm %}
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Consulting practice</div>
+            <div class="contact-value"><a href="{{ site.links.firm }}">{{ firm_name }}</a></div>
+          </div>
+        </div>
+        {% endif %}
         <div class="contact-item">
           <div class="contact-icon">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -2493,6 +2547,7 @@ TEMPLATE = r"""<!DOCTYPE html>
             <textarea id="f-message" name="message" placeholder="Your message&hellip;" required></textarea>
           </div>
           <button class="btn-submit" type="submit">Send Message</button>
+          <p class="form-note">{{ site.form_note }} <a href="privacy">Privacy</a></p>
         </form>
       </div>
     </div>
@@ -2502,10 +2557,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 
 <footer>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
-  <p class="footer-links">Also: <a href="{{ site.links.firm }}">{{ firm_name }}</a> &nbsp;&middot;&nbsp; Writing: <a href="blog/">Threshold Effects</a></p>
+  <p class="footer-links">Writing: <a href="blog/">Threshold Effects</a></p>
   <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
-  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
-  {% if site.ga_measurement_id %}<p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>{% endif %}
+  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }} {{ site.ai_note }}</p>
+  <p class="footer-links" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{{ site.form_note }} <a href="privacy">Privacy</a></p>
 </footer>
 
 <script>
@@ -2742,6 +2797,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
     }
     .post-end a { font-size: .88rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
     .post-end a:hover { text-decoration: underline; }
+    .employer-note { margin-top: 2.5rem; font-size: .88rem; color: var(--muted); font-style: italic; }
 
     /* FOOTER (same as main page) */
     footer {
@@ -2749,6 +2805,8 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       text-align: center; padding: 2rem; font-size: .82rem;
     }
     footer strong { color: rgba(255,255,255,.8); }
+    .footer-privacy a { color: var(--accent-lit); text-decoration: none; }
+    .footer-privacy a:hover { text-decoration: underline; }
 
     @media (max-width: 768px) {
       .blog-hero { padding: 8rem 1.5rem 3.5rem; }
@@ -2769,7 +2827,7 @@ _BLOG_FOOT = r"""
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
   <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.</p>
   <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
-  {% if site.ga_measurement_id %}<p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits.</p>{% endif %}
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}<a href="/privacy">Privacy</a></p>
 </footer>
 </body>
 </html>
@@ -2831,9 +2889,64 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 {% if post.note %}<aside class="editor-note" role="note"><strong>Editor's note</strong>{{ post.note }}</aside>{% endif %}
 {{ post.body | safe }}
   </div>
+  {% if post.employer_note %}<p class="employer-note">{{ site.employer_note }}</p>{% endif %}
   <div class="post-end">
     <a href="./">&larr; All posts</a>
     <a href="/#contact">Get in touch &rarr;</a>
+  </div>
+</article>
+""" + _BLOG_FOOT
+
+
+# --- Privacy page ---------------------------------------------------------------------------------------------------
+# What the site collects and who handles it. Facts about this site only; update it when a service changes.
+PRIVACY_UPDATED = "10 December 2026"
+
+PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
+<header class="blog-hero">
+  <div class="blog-hero-inner">
+    <div class="blog-kicker">{{ site.name }}</div>
+    <h1>Privacy</h1>
+    <p class="blog-tagline">What this site collects, who handles it, and how to opt out.</p>
+  </div>
+</header>
+
+<article id="main">
+  <div class="post-body">
+    <h2>Visit statistics (Google Analytics)</h2>
+    {% if site.ga_measurement_id %}
+    <p>This site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
+    <code>_ga_</code> followed by an ID) so that repeat visits can be told apart. Google collects the pages you view,
+    the page that sent you here, your browser, device and screen size, and an approximate location derived from your
+    IP address, and processes that data on its own servers. I see only totals: how many visits, to which pages, from
+    where in broad terms.</p>
+    <p>Google keeps this data for the retention period set in this site's Analytics account (Google's default is two
+    months; the most a standard account allows is fourteen). How Google uses it is explained in
+    <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps
+    that use its services</a>.</p>
+    <p>To opt out, block cookies for this site in your browser, or install Google's
+    <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out browser add-on</a>.</p>
+    {% else %}
+    <p>This site does not use analytics.</p>
+    {% endif %}
+
+    <h2>Fonts</h2>
+    <p>Pages load their fonts from Google Fonts, so your browser sends Google a request, including your IP address,
+    when a page opens.</p>
+
+    <h2>The contact form</h2>
+    <p>The form on the home page sends your name, email address, chosen topic and message through
+    <a href="https://formsubmit.co">FormSubmit</a>, a third-party service, which delivers them to my email. FormSubmit
+    handles the message under its own terms. I use what you send only to reply to you; I don't add you to any list or
+    pass your message on. I keep messages in my email only as long as the conversation needs them; to have yours
+    deleted, email me.</p>
+
+    <h2>Nothing else</h2>
+    <p>The site has no accounts, comments, advertising or tracking beyond what is listed here.</p>
+
+    <h2>Questions</h2>
+    <p>Email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+    <p><em>Last updated {{ updated }}.</em></p>
   </div>
 </article>
 """ + _BLOG_FOOT
@@ -3095,6 +3208,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
 {{ head(c) }}
     <p class="pf-small">{{ c.note }}</p>
+    {% if c.disclosure %}<p class="pf-small">{{ c.disclosure }}</p>{% endif %}
   </article>
   </div>
   <p class="pf-foot">Each project lists its sources and licences on its own page.</p>

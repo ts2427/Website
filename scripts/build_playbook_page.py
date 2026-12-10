@@ -83,6 +83,8 @@ footer.site-footer { background:var(--s-navy); color:rgba(255,255,255,.5); text-
   font:.82rem/1.65 'Inter',sans-serif; }
 footer.site-footer p { margin:0; }
 footer.site-footer strong { color:rgba(255,255,255,.8); }
+footer.site-footer a { color:#e2c84b; text-decoration:none; }
+footer.site-footer a:hover { text-decoration:underline; }
 </style>
 """
 
@@ -108,7 +110,7 @@ def head_extras(site: dict, page: str) -> str:
          "name": "Aggregate results: Who leaves, who to save, and what it costs",
          "description": "Aggregate results and chart data behind the page, built from public datasets; Orange Belgium-"
                         "derived outputs are CC BY-NC-ND 4.0, the rest CC BY 4.0. No customer-level data.",
-         "creator": author, "license": "https://creativecommons.org/licenses/by/4.0/", "url": url,
+         "creator": author, "url": url,
          "isAccessibleForFree": True}]}
     ga = site.get("ga_measurement_id")
     ga_html = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
@@ -146,6 +148,20 @@ def build(source: Path, charts: Path) -> dict:
     page = once(page, '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
                 '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head_extras(site, page))
     page = once(page, "</head>", CHROME_CSS + "</head>")
+    # Site rules applied to the playbook's own text (site review, Dec 2026), so a rebuild never brings the old
+    # wording back: one disclaimer sentence site-wide; the employment disclosure, the playbook's AI-use statement
+    # and its dataset terms stay as written.
+    disclaimer = site["disclaimer"]
+    page = once(page, "  <li>Disclosure: The author works for a US cable operator. This is independent work on public "
+                      "data only; no employer data or input. The author's employer is excluded from every comparison.</li>",
+                "  <li>Disclosure: The author works for a US cable operator, and the author's employer is excluded "
+                f"from every comparison. {disclaimer}</li>")
+    page = once(page, "Analysis built in Python from public data; no employer data. © ", f"{disclaimer} © ")
+    page = once(page, " </table></div>\n <h3 style=\"font-size:18px;margin:26px 0 6px\">The confirmatory family",
+                " </table></div>\n"
+                " <p style=\"font-size:14.5px;color:var(--mute);margin:10px 0 0\">This page is non-commercial research; "
+                "results from KKBox and Orange Belgium data are not offered or used for consulting.</p>\n"
+                " <h3 style=\"font-size:18px;margin:26px 0 6px\">The confirmatory family")
     # the page brings its own <main id="main"> and skip link (§10 D47); keep the site's skip link only
     page = once(page, '<a class="skip-link" href="#main">Skip to content</a>\n', '')
     page = once(page, "<body>\n", "<body>\n" + nav + "\n")

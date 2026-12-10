@@ -140,6 +140,9 @@ class ExpectedValues(unittest.TestCase):
 
     def test_phase1_wording(self):
         self.assertEqual(self.cards["fiber"]["eyebrow"], "Working paper \u00b7 2026")
+        self.assertEqual(self.cards["fiber"]["disclosure"],
+                         "The author works for a US cable operator. Views are his own; no employer information "
+                         "was used.")
         b = self.cards["btngd"]
         self.assertEqual(b["verdict_plain"], "the rule failed the pass/fail test set before scoring")
         self.assertIn("Scored: the 13 storms with a National Hurricane Center advisory 48 hours before arrival, "

@@ -56,8 +56,7 @@
       "https://scholar.google.com/citations?user=S9sSV1EAAAAJ&hl=en",
       "https://www.linkedin.com/in/tispivey/",
       "https://orcid.org/0009-0009-8990-4308",
-      "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=13977868",
-      "https://thresholddatasciences.com"
+      "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=13977868"
     ]
   }
 }
@@ -475,6 +474,8 @@
     .footer-links { margin-top: .5rem; }
     .footer-links a { color: var(--accent-lit); text-decoration: none; }
     .footer-links a:hover { text-decoration: underline; }
+    .form-note { margin-top: .85rem; font-size: .78rem; color: var(--muted); line-height: 1.55; }
+    .form-note a { color: var(--accent-text); }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
@@ -576,7 +577,7 @@
         <div class="section-label">About</div>
         <h2 class="section-title">Researcher, Analyst &amp; Educator</h2>
         <div class="divider"></div>
-        <p>Timothy D. Spivey is a PhD candidate in Business Administration (Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure timing actually does — to markets, to organizations, and to boards.</p><p>The question is not whether disclosure matters. It is whether mandating when a firm discloses produces the benefit regulators assumed it would, and whether the public data used to answer that question can support the answer. The empirical design compares breaches at carriers subject to the FCC&#39;s 2007 breach rule (47 CFR § 64.2011) with breaches at other public firms, using breach notices from the Privacy Rights Clearinghouse chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.</p><p>Across all of it, he studies what public disclosure rules actually produce, and builds open datasets to test it. His broader work follows two lines. One examines security culture: whether fear-based policies, rigid IT controls and workplace surveillance create the risks they are meant to prevent. The other extends into telecom markets: how competition from fiber and fixed wireless shapes cable incumbents’ service and networks, and how operators should decide which customers to retain.</p><p>Outside the dissertation, he supervises management information systems at Mediacom Communications and teaches Introduction to Entrepreneurship, and from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at Pensacola State College. More than 15 years in telecom operations lie beneath the research: he has built reporting pipelines, executive scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get made under real pressure. That is why the empirical questions he chases are the ones practitioners recognize.</p><p>He holds an MBA in Business Analytics from the University of West Florida and a BAS in Organizational Administration from Pensacola State College — where he now teaches.</p>
+        <p>Timothy D. Spivey is a PhD candidate in Business Administration (Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure timing actually does — to markets, to organizations, and to boards.</p><p>The question is not whether disclosure matters. It is whether mandating when a firm discloses produces the benefit regulators assumed it would, and whether the public data used to answer that question can support the answer. The empirical design compares breaches at carriers subject to the FCC&#39;s 2007 breach rule (47 CFR § 64.2011) with breaches at other public firms, using breach notices from the Privacy Rights Clearinghouse chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.</p><p>Across all of it, he studies what public disclosure rules actually produce, and builds open datasets to test it. His broader work follows two lines. One examines security culture: whether fear-based policies, rigid IT controls and workplace surveillance create the risks they are meant to prevent. The other extends into telecom markets: how competition from fiber and fixed wireless shapes cable incumbents’ service and networks, and how operators should decide which customers to retain.</p><p>Outside the dissertation, he supervises management information systems at a US cable operator and teaches Introduction to Entrepreneurship, and from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at Pensacola State College. More than 15 years in telecom operations lie beneath the research: he has built reporting pipelines, executive scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get made under real pressure. That is why the empirical questions he chases are the ones practitioners recognize.</p><p>He holds an MBA in Business Analytics from the University of West Florida and a BAS in Organizational Administration from Pensacola State College — where he now teaches.</p>
         
         <div class="tags">
           <span class="tag">Mandatory Disclosure</span><span class="tag">Cybersecurity Governance</span><span class="tag">Event Studies</span><span class="tag">Capital Markets</span><span class="tag">IT Ethics</span><span class="tag">Business Analytics</span><span class="tag">Telecom Markets</span><span class="tag">Customer Analytics</span>
@@ -981,8 +982,19 @@
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div>
-            <div class="contact-label">Industry or consulting</div>
+            <div class="contact-label">Consulting</div>
             <div class="contact-value">timothy@thresholddatasciences.com</div>
+          </div>
+        </div>
+        
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Consulting practice</div>
+            <div class="contact-value"><a href="https://thresholddatasciences.com">Threshold Data Sciences</a></div>
           </div>
         </div>
         
@@ -1027,7 +1039,7 @@
             <label for="f-topic">Subject</label>
             <select id="f-topic" name="topic">
               <option value="">Select a topic&hellip;</option>
-              <option>Research Collaboration</option><option>Speaking / Presentation</option><option>Teaching Inquiry</option><option>Industry or consulting</option><option>Request CV</option><option>Other</option>
+              <option>Research Collaboration</option><option>Speaking / Presentation</option><option>Teaching Inquiry</option><option>Industry research</option><option>Media</option><option>Request CV</option><option>Other</option>
             </select>
           </div>
           <div class="form-group">
@@ -1035,6 +1047,7 @@
             <textarea id="f-message" name="message" placeholder="Your message&hellip;" required></textarea>
           </div>
           <button class="btn-submit" type="submit">Send Message</button>
+          <p class="form-note">Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply. <a href="privacy">Privacy</a></p>
         </form>
       </div>
     </div>
@@ -1044,10 +1057,10 @@
 
 <footer>
   <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD candidate in Business Administration (Business Analytics), University of South Alabama</p>
-  <p class="footer-links">Also: <a href="https://thresholddatasciences.com">Threshold Data Sciences</a> &nbsp;&middot;&nbsp; Writing: <a href="blog/">Threshold Effects</a></p>
+  <p class="footer-links">Writing: <a href="blog/">Threshold Effects</a></p>
   <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved. &nbsp;&middot;&nbsp; Last updated December 2026</p>
-  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public data only; no employer data or input.</p>
-  <p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>
+  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public data only; no employer data or input. Some analysis code on this site was written with AI coding assistants under my direction.</p>
+  <p class="footer-links" style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply. <a href="privacy">Privacy</a></p>
 </footer>
 
 <script>

@@ -434,6 +434,9 @@ def card_fiber() -> dict:
         "question": ("Does fiber entry push cable incumbents to improve service? Pre-registered staggered "
                      "difference-in-differences on FCC complaint and broadband data."),
         "note": "Results appear here once the paper is submitted.",
+        # Same sentence as site.py's SITE["employer_note"] (tests check they match).
+        "disclosure": ("The author works for a US cable operator. Views are his own; no employer information "
+                       "was used."),
         "links": [],
         "source": [{"note": "Text only; no results are shown."}],
         "built_at": now(),

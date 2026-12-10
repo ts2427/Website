@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:14:47Z"
+   "built_at": "2026-12-10T19:28:19Z"
   },
   {
    "id": "btngd",
@@ -231,7 +231,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:14:49Z"
+   "built_at": "2026-12-10T19:28:21Z"
   },
   {
    "id": "retention",
@@ -360,7 +360,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-10T19:14:47Z"
+   "built_at": "2026-12-10T19:28:18Z"
   },
   {
    "id": "medicaid",
@@ -501,7 +501,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:14:50Z"
+   "built_at": "2026-12-10T19:28:21Z"
   },
   {
    "id": "mlb",
@@ -557,7 +557,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-10T19:14:51Z"
+   "built_at": "2026-12-10T19:28:22Z"
   },
   {
    "id": "breach",
@@ -579,13 +579,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "b369edd",
+     "ref": "2a22684",
      "path": "content/papers.yaml",
      "sha256": "dcb53da6640b093721d764b6e879f85b2db13fb4a521f12c14caee629a597fc1",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T19:14:51Z"
+   "built_at": "2026-12-10T19:28:22Z"
   },
   {
    "id": "fiber",
@@ -593,13 +593,14 @@
    "title": "Competition Without Discipline?",
    "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
    "note": "Results appear here once the paper is submitted.",
+   "disclosure": "The author works for a US cable operator. Views are his own; no employer information was used.",
    "links": [],
    "source": [
     {
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-10T19:14:51Z"
+   "built_at": "2026-12-10T19:28:22Z"
   }
  ]
 }
