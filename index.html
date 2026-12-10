@@ -302,6 +302,8 @@
     }
     .stream-related a { color: var(--accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
     .stream-related a:hover { text-decoration: underline; }
+    .paper-abstract a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+    .paper-abstract a:hover { text-decoration: underline; }
     .paper-list { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
     .paper-title { font-size: .98rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
     .paper-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
@@ -330,23 +332,6 @@
     .essay-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
     .essay-abstract { font-size: .92rem; color: var(--muted); margin-top: .6rem; max-width: 780px; }
     .research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-    .research-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem;
-      transition: all .22s; position: relative; overflow: hidden;
-    }
-    .research-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-lit));
-      transform: scaleX(0); transform-origin: left; transition: transform .3s;
-    }
-    .research-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-    .research-card:hover::before { transform: scaleX(1); }
-    .research-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
-    .research-card p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
-
-    /* APPLIED RESEARCH */
-    #applied { background: var(--sand); }
 
     /* PAPER LABELS */
     .pub-journal { font-size: .82rem; color: var(--accent-text); font-style: italic; margin-top: .15rem; }
@@ -367,7 +352,7 @@
     #awards { background: var(--white); }
 
     /* SERVICE & AFFILIATIONS */
-    #service { background: var(--white); }
+    #service { background: var(--sand); }
     .service-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
     @media (max-width: 768px) { .service-grid { grid-template-columns: 1fr; } }
     .service-card {
@@ -512,12 +497,12 @@
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">Timothy D. Spivey</a>
     <ul class="nav-links">
-      <li><a href="#research">Research</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#applied">Applied research</a></li><li><a href="portfolio">Portfolio</a></li><li><a href="timothy-spivey-cv.pdf">CV</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#research">Research</a></li><li><a href="#teaching">Teaching</a></li><li><a href="portfolio">Portfolio</a></li><li><a href="blog/">Writing</a></li><li><a href="timothy-spivey-cv.pdf">CV</a></li><li><a href="#contact">Contact</a></li>
     </ul>
     <details class="nav-menu">
       <summary>Menu</summary>
       <ul>
-        <li><a href="#research">Research</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#applied">Applied research</a></li><li><a href="portfolio">Portfolio</a></li><li><a href="timothy-spivey-cv.pdf">CV</a></li><li><a href="#contact">Contact</a></li>
+        <li><a href="#research">Research</a></li><li><a href="#teaching">Teaching</a></li><li><a href="portfolio">Portfolio</a></li><li><a href="blog/">Writing</a></li><li><a href="timothy-spivey-cv.pdf">CV</a></li><li><a href="#contact">Contact</a></li>
       </ul>
     </details>
   </div>
@@ -538,6 +523,7 @@
         CV (PDF)
       </a>
       <a href="#research" class="btn btn-outline">Research</a>
+      <a href="portfolio" class="btn btn-outline">Data portfolio</a>
     </div>
   </div>
 </section>
@@ -590,7 +576,7 @@
         <div class="section-label">About</div>
         <h2 class="section-title">Researcher, Analyst &amp; Educator</h2>
         <div class="divider"></div>
-        <p>Timothy D. Spivey is a PhD candidate in Business Administration (Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure timing actually does — to markets, to organizations, and to boards.</p><p>The question is not whether disclosure matters. It is whether mandating when a firm discloses produces the benefit regulators assumed it would, and whether the public data used to answer that question can support the answer. The empirical design compares breaches at carriers subject to the FCC&#39;s 2007 breach rule (47 CFR § 64.2011) with breaches at other public firms, using 1,054 breach notices from the Privacy Rights Clearinghouse chronology (licensed), from 2006 to 2025, that resolve to 489 distinct breach events.</p><p>His broader work follows two lines. One examines security culture: whether fear-based policies, rigid IT controls and workplace surveillance create the risks they are meant to prevent. The other extends into telecom markets: how competition from fiber and fixed wireless shapes cable incumbents’ service and networks, and how operators should decide which customers to retain.</p><p>Outside the dissertation, he supervises management information systems at Mediacom Communications and teaches Introduction to Entrepreneurship, and from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at Pensacola State College. More than 15 years in telecom operations lie beneath the research: he has built the reporting pipelines, sat in the escalation calls, and watched compliance decisions get made under real pressure. That is why the empirical questions he chases are the ones practitioners recognize.</p><p>He holds an MBA in Business Analytics from the University of West Florida and a BAS in Organizational Administration from Pensacola State College — where he now teaches.</p>
+        <p>Timothy D. Spivey is a PhD candidate in Business Administration (Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure timing actually does — to markets, to organizations, and to boards.</p><p>The question is not whether disclosure matters. It is whether mandating when a firm discloses produces the benefit regulators assumed it would, and whether the public data used to answer that question can support the answer. The empirical design compares breaches at carriers subject to the FCC&#39;s 2007 breach rule (47 CFR § 64.2011) with breaches at other public firms, using breach notices from the Privacy Rights Clearinghouse chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.</p><p>Across all of it, he studies what public disclosure rules actually produce, and builds open datasets to test it. His broader work follows two lines. One examines security culture: whether fear-based policies, rigid IT controls and workplace surveillance create the risks they are meant to prevent. The other extends into telecom markets: how competition from fiber and fixed wireless shapes cable incumbents’ service and networks, and how operators should decide which customers to retain.</p><p>Outside the dissertation, he supervises management information systems at Mediacom Communications and teaches Introduction to Entrepreneurship, and from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at Pensacola State College. More than 15 years in telecom operations lie beneath the research: he has built reporting pipelines, executive scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get made under real pressure. That is why the empirical questions he chases are the ones practitioners recognize.</p><p>He holds an MBA in Business Analytics from the University of West Florida and a BAS in Organizational Administration from Pensacola State College — where he now teaches.</p>
         
         <div class="tags">
           <span class="tag">Mandatory Disclosure</span><span class="tag">Cybersecurity Governance</span><span class="tag">Event Studies</span><span class="tag">Capital Markets</span><span class="tag">IT Ethics</span><span class="tag">Business Analytics</span><span class="tag">Telecom Markets</span><span class="tag">Customer Analytics</span>
@@ -636,7 +622,7 @@
     <div class="divider"></div>
     <div class="essay-list">
       
-      <article class="essay essay-featured">
+      <article class="essay essay-featured" id="essay-1">
         <div class="essay-head">
           <span class="essay-num">Essay 1</span>
           <span class="jmp-tag">Job market paper</span>
@@ -645,7 +631,7 @@
         <p class="essay-abstract">Public breach databases record notifications, not incidents. One breach can appear many times, filing dates can stand in for breach dates, and industry codes stand in for regulatory status. This essay rebuilds the data at the event level, collapsing 1,054 notification records into 489 breaches, and takes regulatory status from the FCC&#39;s Form 499 registry. It then compares breaches at carriers subject to the FCC&#39;s breach notification rule with breaches at other public firms. Neither regulatory status, disclosure timing, breach history, nor health-data exposure is associated with the 30-day market reaction. The data also show that the standard timing measure cannot test whether faster disclosure matters, because most breaches coded as &#34;fast&#34; carry a filing date in place of a breach date.</p>
       </article>
       
-      <article class="essay">
+      <article class="essay" id="essay-2">
         <div class="essay-head">
           <span class="essay-num">Essay 2</span>
           
@@ -654,7 +640,7 @@
         <p class="essay-abstract">Research on regulated firms often identifies them by industry code, but an industry code says what a firm does, not which rules it must follow. This essay shows that no industry-code convention reproduces the firms registered with the FCC as telecommunications carriers. The convention drawn from published practice finds only half of the regulated parent firms. Using the Form 499 registry and event-level breach data, the essay finds that regulated status predicts neither disclosure delay nor the change in return volatility after a breach is disclosed. A size pattern in volatility that industry codes produce shrinks under registry-verified treatment and reverses once breaches are counted as events, not notifications.</p>
       </article>
       
-      <article class="essay">
+      <article class="essay" id="essay-3">
         <div class="essay-head">
           <span class="essay-num">Essay 3</span>
           
@@ -686,7 +672,8 @@
             <div class="paper-title">Records Are Not Events: Disclosure Timing, Regulatory Status, and Market Reactions to Data Breaches</div>
             <div class="paper-meta">Sole author · 2026</div>
             
-            <p class="paper-abstract">Public breach databases record notifications, not incidents. One breach can appear many times, filing dates can stand in for breach dates, and industry codes stand in for regulatory status. This essay rebuilds the data at the event level, collapsing 1,054 notification records into 489 breaches, and takes regulatory status from the FCC&#39;s Form 499 registry. It then compares breaches at carriers subject to the FCC&#39;s breach notification rule with breaches at other public firms. Neither regulatory status, disclosure timing, breach history, nor health-data exposure is associated with the 30-day market reaction. The data also show that the standard timing measure cannot test whether faster disclosure matters, because most breaches coded as &#34;fast&#34; carry a filing date in place of a breach date.</p>
+            <p class="paper-abstract"><a href="#essay-1">Essay 1 of the dissertation: abstract above &uarr;</a></p>
+            
             <div class="paper-tags">
               <span class="jmp-tag">Job market paper</span>
               <span class="pub-type">Dissertation essay</span>
@@ -698,7 +685,8 @@
             <div class="paper-title">Codes Are Not Coverage: Industry Classification, Regulatory Status, and Return Volatility After Data Breaches</div>
             <div class="paper-meta">Sole author · 2026</div>
             
-            <p class="paper-abstract">Research on regulated firms often identifies them by industry code, but an industry code says what a firm does, not which rules it must follow. This essay shows that no industry-code convention reproduces the firms registered with the FCC as telecommunications carriers. The convention drawn from published practice finds only half of the regulated parent firms. Using the Form 499 registry and event-level breach data, the essay finds that regulated status predicts neither disclosure delay nor the change in return volatility after a breach is disclosed. A size pattern in volatility that industry codes produce shrinks under registry-verified treatment and reverses once breaches are counted as events, not notifications.</p>
+            <p class="paper-abstract"><a href="#essay-2">Essay 2 of the dissertation: abstract above &uarr;</a></p>
+            
             <div class="paper-tags">
               
               <span class="pub-type">Dissertation essay</span>
@@ -710,7 +698,8 @@
             <div class="paper-title">Filings Are Not Departures: Regulatory Status and Leadership Change After Data Breaches</div>
             <div class="paper-meta">Sole author · 2026</div>
             
-            <p class="paper-abstract">A regulator is a stakeholder with power and legitimacy, and a breach makes that relationship urgent. This essay asks whether boards at FCC-regulated carriers are more or less likely than boards at other public firms to see an executive officer depart after a breach. It separates actual departures from routine Item 5.02 filings, using a classifier validated against blind reference codes. At 180 days, two thirds of breaches at other firms are followed by an Item 5.02 filing, but only a quarter by an executive departure. Measured within 30, 90, and 180 days of public notification, departure rates at regulated carriers do not differ from those at other firms, and the design rules out large effects.</p>
+            <p class="paper-abstract"><a href="#essay-3">Essay 3 of the dissertation: abstract above &uarr;</a></p>
+            
             <div class="paper-tags">
               
               <span class="pub-type">Dissertation essay</span>
@@ -741,6 +730,8 @@
         </ul>
         
         <p class="stream-related">Related: a pre-registered retention playbook for broadband operators, built on real public churn data. <a href="retention-playbook.html">Open the playbook &rarr;</a></p>
+        
+        <p class="stream-related">Related: an open, versioned dataset of cell-site outages in Gulf Coast hurricanes and tropical storms, 2017–2026. <a href="portfolio#pf-wtngd">See it in the portfolio &rarr;</a></p>
         
       </div>
       
@@ -901,39 +892,6 @@
 
 
 
-<section id="applied">
-  <div class="container">
-    <div class="section-label">Practice</div>
-    <h2 class="section-title">Applied research</h2>
-    <p class="section-desc">Analytics built to answer operating questions, using public data and reproducible code.</p>
-    <div class="divider"></div>
-    <div class="research-grid">
-      
-      <div class="research-card">
-        <h3>Who Leaves, Who to Save, and What It Costs</h3>
-        <div class="section-label">Pre-registered analysis · 2026</div>
-        <p>A pre-registered retention playbook for broadband, built on real public data. It follows churn analysis through to the targeting decision: when customers leave, what they are worth, calibrated models with profit-based contact rules, uplift targeting, and a fairness audit.</p>
-        <a href="retention-playbook.html" class="btn btn-accent" style="margin-top:1.25rem">Open the playbook</a>
-      </div>
-      
-      <div class="research-card">
-        <h3>Breach Disclosure Research Pipeline</h3>
-        <div class="section-label">Data engineering · 2024–2026</div>
-        <p>1,054 breach notices from the Privacy Rights Clearinghouse chronology (licensed), from 2006 to 2025, resolved to 489 distinct events and matched to market data in a Python and Snowflake pipeline. The empirical backbone of my dissertation.</p>
-        
-      </div>
-      
-      <div class="research-card">
-        <h3>Operational Reporting and Forecasting</h3>
-        <div class="section-label">Industry practice</div>
-        <p>More than 15 years building reporting pipelines, executive scorecards and workforce forecasts in telecom operations.</p>
-        
-      </div>
-      
-    </div>
-  </div>
-</section>
-
 
 
 <section id="service">
@@ -985,7 +943,6 @@
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
       Download CV (PDF)
     </a>
-    <a href="https://scholar.google.com/citations?user=S9sSV1EAAAAJ&amp;hl=en" target="_blank" rel="me noopener" class="btn btn-outline">Google Scholar</a>
   </div>
 </section>
 
@@ -1038,26 +995,6 @@
             <div class="contact-value">Pensacola State College<br/>Pensacola, Florida</div>
           </div>
         </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Scholar</div>
-            <div class="contact-value"><a href="https://scholar.google.com/citations?user=S9sSV1EAAAAJ&amp;hl=en" target="_blank" rel="me noopener">Google Scholar Profile</a></div>
-          </div>
-        </div>
-        
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 10v7M8 7v.01M12 10v7h2.5a3.5 3.5 0 000-7H12z"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">ORCID</div>
-            <div class="contact-value"><a href="https://orcid.org/0009-0009-8990-4308" target="_blank" rel="me noopener">ORCID 0009-0009-8990-4308</a></div>
-          </div>
-        </div>
-        
       </div>
 
       <div class="contact-form">
@@ -1109,7 +1046,7 @@
   <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD candidate in Business Administration (Business Analytics), University of South Alabama</p>
   <p class="footer-links">Also: <a href="https://thresholddatasciences.com">Threshold Data Sciences</a> &nbsp;&middot;&nbsp; Writing: <a href="blog/">Threshold Effects</a></p>
   <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved. &nbsp;&middot;&nbsp; Last updated December 2026</p>
-  <p style="margin-top:.6rem; font-size:.72rem">Views expressed on this site are my own and do not represent my employer, Pensacola State College, or the University of South Alabama. Analyses published here use only publicly available data.</p>
+  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public data only; no employer data or input.</p>
   <p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>
 </footer>
 

@@ -7,7 +7,7 @@ Timothy D. Spivey — personal / academic site. Single file, no other assets.
     python site.py --build    # writes index.html + blog/ + threshold/ + sitemap.xml
 
 Settings are in the CONTENT section at the top; papers, courses, teaching
-interests, applied work, service, talks and awards live in content/*.yaml.
+interests, service, talks and awards live in content/*.yaml.
 The HTML, CSS, and JS are in TEMPLATE at the bottom.
 
 Drop a headshot named headshot.jpg beside this file and it will be picked up
@@ -139,12 +139,16 @@ KIND_LABELS = {
 }
 # Optional "Related" link under a research stream.
 STREAM_RELATED = {
-    "broadband": {
-        "text": ("Related: a pre-registered retention playbook for broadband operators, "
-                 "built on real public churn data."),
-        "label": "Open the playbook",
-        "href": "retention-playbook.html",
-    },
+    "broadband": [
+        {"text": ("Related: a pre-registered retention playbook for broadband operators, "
+                  "built on real public churn data."),
+         "label": "Open the playbook",
+         "href": "retention-playbook.html"},
+        {"text": ("Related: an open, versioned dataset of cell-site outages in Gulf Coast "
+                  "hurricanes and tropical storms, 2017\u20132026."),
+         "label": "See it in the portfolio",
+         "href": "portfolio#pf-wtngd"},
+    ],
 }
 STREAMS = [
     ("disclosure", "Mandatory disclosure and markets"),
@@ -199,6 +203,10 @@ for _i, _p in enumerate([p for p in PAPERS_RAW if p.get("kind") == "dissertation
     if _v:
         _v["number"] = _i
         ESSAYS.append(_v)
+# In Research, an essay shows its title and a pointer to its abstract under Dissertation.
+_ESSAY_NO = {e["title"]: e["number"] for e in ESSAYS}
+for _p in PAPERS:
+    _p["essay_number"] = _ESSAY_NO.get(_p["title"])
 N_ESSAYS = sum(1 for p in PAPERS_RAW if p.get("kind") == "dissertation_essay")
 RESEARCH_STREAMS = [
     {"key": k, "title": t, "papers": [p for p in PAPERS if p["stream"] == k],
@@ -228,7 +236,6 @@ def load_course_list(name):
 
 QUALIFIED_TO_TEACH = load_course_list("qualified_to_teach")
 TEACHING_INTERESTS = load_course_list("teaching_interests")
-APPLIED_CARDS = [c for c in load_yaml("applied") if shown(c.get("title"))]
 _service = load_yaml("service") or {}
 SERVICE = {
     "review": [r for r in (_service.get("review") or [])
@@ -358,6 +365,8 @@ SITE = {
     "research_statement": RESEARCH_STATEMENT,
     "footer_degree": DEGREE["footer"],
     "institution": "University of South Alabama · Mitchell College of Business",
+    # The one disclaimer, in every footer and nowhere else.
+    "disclaimer": "Views are my own. Public data only; no employer data or input.",
     "meta_description": (
         "Timothy D. Spivey: business analytics researcher studying mandatory "
         "breach disclosure, competition in broadband markets, and security "
@@ -389,8 +398,8 @@ SITE = {
 NAV = [
     {"label": "Research", "href": "#research"},
     {"label": "Teaching", "href": "#teaching"},
-    {"label": "Applied research", "href": "#applied"},
     {"label": "Portfolio", "href": "portfolio"},
+    {"label": "Writing", "href": "blog/"},
     {"label": "CV", "href": "timothy-spivey-cv.pdf"},
     {"label": "Contact", "href": "#contact"},
 ]
@@ -414,11 +423,12 @@ ABOUT = {
         "and whether the public data used to answer that question can support "
         "the answer. The empirical design compares breaches at carriers subject "
         "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
-        "public firms, using 1,054 breach notices from the Privacy Rights "
-        "Clearinghouse chronology (licensed), from 2006 to 2025, that resolve to "
-        "489 distinct breach events.",
+        "public firms, using breach notices from the Privacy Rights Clearinghouse "
+        "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
 
-        "His broader work follows two lines. One examines security culture: whether "
+        "Across all of it, he studies what public disclosure rules actually "
+        "produce, and builds open datasets to test it. His broader work follows "
+        "two lines. One examines security culture: whether "
         "fear-based policies, rigid IT controls and workplace surveillance create "
         "the risks they are meant to prevent. The other extends into telecom "
         "markets: how competition from fiber and fixed wireless shapes cable "
@@ -429,8 +439,8 @@ ABOUT = {
         "Mediacom Communications and teaches Introduction to Entrepreneurship, and "
         "from Spring 2027 Entrepreneurship Marketing and Sales, as an adjunct at "
         "Pensacola State College. More than 15 years in telecom operations lie "
-        "beneath the research: he has built the reporting "
-        "pipelines, sat in the escalation calls, and watched compliance decisions get "
+        "beneath the research: he has built reporting pipelines, executive "
+        "scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get "
         "made under real pressure. That is why the empirical questions he chases are "
         "the ones practitioners recognize.",
 
@@ -463,12 +473,6 @@ RESEARCH = {
         "competition and regulation in broadband, and security culture and IT "
         "governance."
     ),
-}
-
-APPLIED = {
-    "intro": ("Analytics built to answer operating questions, using public data "
-              "and reproducible code."),
-    "cards": APPLIED_CARDS,
 }
 
 TEACHING = {
@@ -1342,7 +1346,6 @@ def render(building=False):
         dissertation_title=clean(DISSERTATION_TITLE),
         dissertation_chair=clean(DISSERTATION_CHAIR),
         stats=STATS,
-        applied=APPLIED,
         talks=TALKS,
         awards=AWARDS,
         contact_rows=contact_rows(),
@@ -1428,7 +1431,7 @@ def render_blog():
     return render_template_string(
         BLOG_TEMPLATE,
         site=SITE,
-        nav_html=nav_html(on_blog=True),
+        nav_html=nav_html(on_blog=True, active="blog/"),
         nav_css=NAV_CSS,
         blog=BLOG,
         posts=[_post_view(p) for p in _published_posts()],
@@ -1444,7 +1447,7 @@ def render_post(post):
     return render_template_string(
         POST_TEMPLATE,
         site=SITE,
-        nav_html=nav_html(on_blog=True),
+        nav_html=nav_html(on_blog=True, active="blog/"),
         nav_css=NAV_CSS,
         blog=BLOG,
         post=view,
@@ -1924,6 +1927,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     .stream-related a { color: var(--accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
     .stream-related a:hover { text-decoration: underline; }
+    .paper-abstract a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+    .paper-abstract a:hover { text-decoration: underline; }
     .paper-list { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
     .paper-title { font-size: .98rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
     .paper-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
@@ -1952,23 +1957,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     .essay-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
     .essay-abstract { font-size: .92rem; color: var(--muted); margin-top: .6rem; max-width: 780px; }
     .research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-    .research-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem;
-      transition: all .22s; position: relative; overflow: hidden;
-    }
-    .research-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-lit));
-      transform: scaleX(0); transform-origin: left; transition: transform .3s;
-    }
-    .research-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-    .research-card:hover::before { transform: scaleX(1); }
-    .research-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
-    .research-card p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
-
-    /* APPLIED RESEARCH */
-    #applied { background: var(--sand); }
 
     /* PAPER LABELS */
     .pub-journal { font-size: .82rem; color: var(--accent-text); font-style: italic; margin-top: .15rem; }
@@ -1989,7 +1977,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     #awards { background: var(--white); }
 
     /* SERVICE & AFFILIATIONS */
-    #service { background: var(--white); }
+    #service { background: var(--sand); }
     .service-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
     @media (max-width: 768px) { .service-grid { grid-template-columns: 1fr; } }
     .service-card {
@@ -2146,6 +2134,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         CV (PDF)
       </a>
       <a href="#research" class="btn btn-outline">Research</a>
+      <a href="portfolio" class="btn btn-outline">Data portfolio</a>
     </div>
   </div>
 </section>
@@ -2230,7 +2219,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="divider"></div>
     <div class="essay-list">
       {% for e in essays %}
-      <article class="essay{% if e.featured %} essay-featured{% endif %}">
+      <article class="essay{% if e.featured %} essay-featured{% endif %}" id="essay-{{ e.number }}">
         <div class="essay-head">
           <span class="essay-num">Essay {{ e.number }}</span>
           {% if e.featured %}<span class="jmp-tag">Job market paper</span>{% endif %}
@@ -2262,7 +2251,8 @@ TEMPLATE = r"""<!DOCTYPE html>
             <div class="paper-title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
             <div class="paper-meta">{{ p.authors_line }}{% if p.authors_line and p.year %} · {% endif %}{{ p.year }}</div>
             {% if p.venue %}<div class="pub-journal">{{ p.venue }}</div>{% endif %}
-            {% if p.abstract %}<p class="paper-abstract">{{ p.abstract }}</p>{% endif %}
+            {% if p.essay_number %}<p class="paper-abstract"><a href="#essay-{{ p.essay_number }}">Essay {{ p.essay_number }} of the dissertation: abstract above &uarr;</a></p>
+            {% elif p.abstract %}<p class="paper-abstract">{{ p.abstract }}</p>{% endif %}
             <div class="paper-tags">
               {% if p.featured %}<span class="jmp-tag">Job market paper</span>{% endif %}
               {% if p.kind_label %}<span class="pub-type">{{ p.kind_label }}</span>{% endif %}
@@ -2271,9 +2261,9 @@ TEMPLATE = r"""<!DOCTYPE html>
           </li>
           {% endfor %}
         </ul>
-        {% if s.related %}
-        <p class="stream-related">{{ s.related.text }} <a href="{{ s.related.href }}">{{ s.related.label }} &rarr;</a></p>
-        {% endif %}
+        {% for r in s.related or [] %}
+        <p class="stream-related">{{ r.text }} <a href="{{ r.href }}">{{ r.label }} &rarr;</a></p>
+        {% endfor %}
       </div>
       {% endfor %}
     </div>
@@ -2333,26 +2323,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 </section>
 {% endif %}
 
-{% if applied.cards %}
-<section id="applied">
-  <div class="container">
-    <div class="section-label">Practice</div>
-    <h2 class="section-title">Applied research</h2>
-    {% if applied.intro %}<p class="section-desc">{{ applied.intro }}</p>{% endif %}
-    <div class="divider"></div>
-    <div class="research-grid">
-      {% for c in applied.cards %}
-      <div class="research-card">
-        <h3>{{ c.title }}</h3>
-        {% if c.label %}<div class="section-label">{{ c.label }}</div>{% endif %}
-        {% if c.text %}<p>{{ c.text }}</p>{% endif %}
-        {% if c.cta_href %}<a href="{{ c.cta_href }}" class="btn btn-accent" style="margin-top:1.25rem">{{ c.cta_label }}</a>{% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
+
 
 {% if service.review or service.affiliations %}
 <section id="service">
@@ -2450,7 +2421,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
       Download CV (PDF)
     </a>
-    <a href="{{ site.links.scholar }}" target="_blank" rel="me noopener" class="btn btn-outline">Google Scholar</a>
   </div>
 </section>
 
@@ -2483,26 +2453,6 @@ TEMPLATE = r"""<!DOCTYPE html>
             <div class="contact-value">{{ site.location_lines | join('<br/>') | safe }}</div>
           </div>
         </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Scholar</div>
-            <div class="contact-value"><a href="{{ site.links.scholar }}" target="_blank" rel="me noopener">Google Scholar Profile</a></div>
-          </div>
-        </div>
-        {% if orcid_url %}
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 10v7M8 7v.01M12 10v7h2.5a3.5 3.5 0 000-7H12z"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">ORCID</div>
-            <div class="contact-value"><a href="{{ orcid_url }}" target="_blank" rel="me noopener">{{ orcid_label }}</a></div>
-          </div>
-        </div>
-        {% endif %}
       </div>
 
       <div class="contact-form">
@@ -2554,7 +2504,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
   <p class="footer-links">Also: <a href="{{ site.links.firm }}">{{ firm_name }}</a> &nbsp;&middot;&nbsp; Writing: <a href="blog/">Threshold Effects</a></p>
   <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
-  <p style="margin-top:.6rem; font-size:.72rem">Views expressed on this site are my own and do not represent my employer, Pensacola State College, or the University of South Alabama. Analyses published here use only publicly available data.</p>
+  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
   {% if site.ga_measurement_id %}<p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>{% endif %}
 </footer>
 
@@ -2737,10 +2687,6 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
       background: var(--light); color: var(--blue); font-size: .74rem; font-weight: 600;
       padding: .25rem .8rem; border-radius: 999px; border: 1px solid rgba(184,151,10,.3);
     }
-    .read-more {
-      font-size: .84rem; font-weight: 600; color: var(--accent-text); text-decoration: none;
-    }
-    .read-more:hover { text-decoration: underline; }
     .empty-note { text-align: center; color: var(--muted); font-size: .95rem; }
 
     /* ARTICLE */
@@ -2822,7 +2768,8 @@ _BLOG_FOOT = r"""
 <footer>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
   <p style="margin-top:.4rem">&copy; {{ year }} {{ site.name }}. All rights reserved.</p>
-  {% if site.ga_measurement_id %}<p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. Messages sent through the form are delivered by FormSubmit to my email and not shared.</p>{% endif %}
+  <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
+  {% if site.ga_measurement_id %}<p style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits.</p>{% endif %}
 </footer>
 </body>
 </html>
@@ -2856,7 +2803,6 @@ BLOG_TEMPLATE = _BLOG_HEAD + r"""
         <div class="tags">
           {% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
         </div>
-        <a class="read-more" href="{{ post.href }}">Read the post &rarr;</a>
       </div>
     </div>
   {% else %}
@@ -3151,7 +3097,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <p class="pf-small">{{ c.note }}</p>
   </article>
   </div>
-  <p class="pf-foot">The views are the author&rsquo;s alone. Each project lists its sources and licences on its own page.</p>
+  <p class="pf-foot">Each project lists its sources and licences on its own page.</p>
 </main>
 
 <script src="static/js/retention-sim.js"></script>
