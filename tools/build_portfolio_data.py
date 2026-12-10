@@ -19,8 +19,10 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -28,12 +30,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 OUT = HERE / "static" / "data" / "portfolio.json"
+SIM_JS = HERE / "static" / "js" / "retention-sim.js"   # byte-for-byte copy of the playbook's sim.js
 MAX_BYTES = 30 * 1024
 
 PROJECTS = Path(os.environ.get("PORTFOLIO_PROJECTS", HERE.parent))
 WTNGD = Path(os.environ.get("PORTFOLIO_WTNGD", "C:/Users/mcobp/data/before-network/wtngd-v4.0.1"))
 BTNGD = PROJECTS / "before-the-network-goes-dark"
 TDS = PROJECTS / "threshold-site"
+RETENTION = PROJECTS / "retention-playbook"
 
 # Values checked by hand when the page was designed (Dec 2026). A mismatch stops the build.
 EXPECTED = {
@@ -44,6 +48,7 @@ EXPECTED = {
     "btngd_forecast": (7, 1, 5),    # wins, ties, losses
     "btngd_observed": (12, 1, 0),
     "mlb": {"field": 5, "byes": 13, "seeds": 34, "of": 54},
+    "retention_default": 2410,     # value of a save at $50 margin, 1.25% monthly churn, nearest $10
 }
 
 MLB_SOURCE_NOTE = "MLB postseason analysis, Dec 2026 (file not yet in a repo)"
@@ -231,25 +236,55 @@ def card_btngd() -> dict:
 
 # --- Retention playbook ---------------------------------------------------------------------------------------------
 
+def customer_value(margin: float, churn: float, annual: float) -> float:
+    """Port of SIM.customerValue in the playbook's docs/simulator/sim.js (V = m\u00b7r / (1 + i \u2212 r), r = 1 \u2212 churn,
+    i = (1 + annual)^(1/12) \u2212 1). The browser test checks the page's JS gives the same rounded values."""
+    r, i = 1 - churn, (1 + annual) ** (1 / 12) - 1
+    return margin * r / (1 + i - r)
+
+
+def round10(v: float) -> int:
+    return int(math.floor(v / 10 + 0.5) * 10)      # Math.round(v / 10) * 10, as on the page
+
+
+def pct_label(rate: float) -> str:
+    """1.0%, 1.25%, 1.5%: two places, one trailing zero dropped."""
+    t = f"{100 * rate:.2f}"
+    return (t[:-1] if t.endswith("0") else t) + "%"
+
+
 def card_retention() -> dict:
-    margins, months = [35, 50, 65], [6, 12, 24]
-    grid = {f"{m}x{k}": {"value": m * k, "display": f"${m * k:,}"} for m in margins for k in months}
+    sim_rel = "docs/simulator/sim.js"
+    sim_src = source("retention-playbook", RETENTION, sim_rel)
+    if not sim_src["committed"]:
+        raise SystemExit(f"build_portfolio_data: {sim_rel} has uncommitted changes in the playbook repo. "
+                         "Nothing written.")
+    margins, churns, annual = [35, 50, 65], [0.01, 0.0125, 0.015], 0.10
+    default = {"margin": 50, "churn": 0.0125}
+    grid = {}
+    for m in margins:
+        for c in churns:
+            v = round10(customer_value(m, c, annual))
+            grid[f"{m}|{c}"] = {"margin": m, "churn": c, "value": v, "display": f"${v:,}"}
+    check("Retention value of a save at $50 and 1.25%", grid["50|0.0125"]["value"], EXPECTED["retention_default"])
     return {
         "id": "retention",
         "eyebrow": "Customer retention \u00b7 industry playbook",
         "title": "The Retention Playbook",
         "question": "When is a save offer worth what it costs?",
         "margins": [{"value": m, "display": f"${m}"} for m in margins],
-        "months": [{"value": k, "display": f"{k} mo"} for k in months],
-        "default": {"margin": 50, "months": 12},
+        "churns": [{"value": c, "display": pct_label(c)} for c in churns],
+        "annual_discount": annual,
+        "default": default,
         "grid": grid,
-        "note": ("Illustrative: monthly margin times the extra months a save keeps, before discounting. The full "
-                 "playbook adds churn rates, offer costs and backfire."),
+        "note": ("Customer lifetime value at a 10% annual discount, using the playbook's model. Exploratory; "
+                 "the full analysis adds save rates, contact costs and backfire."),
         "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
         "links": [{"label": "Full playbook", "href": "/retention-playbook"}],
-        "source": [{"note": "Illustrative values; no results file is read."}],
+        "script": {"path": SIM_JS.relative_to(HERE).as_posix(), "copied_from": sim_rel},
+        "source": [sim_src],
         "built_at": now(),
-    }
+    }, RETENTION / sim_rel
 
 
 # --- Medicaid expansion ---------------------------------------------------------------------------------------------
@@ -375,13 +410,18 @@ def card_fiber() -> dict:
 
 
 def build() -> dict:
-    cards = [card_wtngd(), card_btngd(), card_retention(), card_medicaid(), card_mlb(), card_breach(), card_fiber()]
+    retention, sim_js = card_retention()
+    cards = [card_wtngd(), card_btngd(), retention, card_medicaid(), card_mlb(), card_breach(), card_fiber()]
     data = {"version": 1, "generated_by": "tools/build_portfolio_data.py", "cards": cards}
     body = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if len(body.encode("utf-8")) > MAX_BYTES:
         raise SystemExit(f"build_portfolio_data: portfolio.json would be {len(body.encode())} bytes "
                          f"(limit {MAX_BYTES}). Nothing written.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    SIM_JS.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(sim_js, SIM_JS)
+    if sha256(SIM_JS) != retention["source"][0]["sha256"]:
+        raise SystemExit("build_portfolio_data: the copied retention-sim.js does not match its source")
     OUT.write_text(body, encoding="utf-8")
     return data
 

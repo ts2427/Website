@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:24:33Z"
+   "built_at": "2026-12-10T18:37:30Z"
   },
   {
    "id": "btngd",
@@ -230,7 +230,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:24:33Z"
+   "built_at": "2026-12-10T18:37:30Z"
   },
   {
    "id": "retention",
@@ -251,63 +251,82 @@
      "display": "$65"
     }
    ],
-   "months": [
+   "churns": [
     {
-     "value": 6,
-     "display": "6 mo"
+     "value": 0.01,
+     "display": "1.0%"
     },
     {
-     "value": 12,
-     "display": "12 mo"
+     "value": 0.0125,
+     "display": "1.25%"
     },
     {
-     "value": 24,
-     "display": "24 mo"
+     "value": 0.015,
+     "display": "1.5%"
     }
    ],
+   "annual_discount": 0.1,
    "default": {
     "margin": 50,
-    "months": 12
+    "churn": 0.0125
    },
    "grid": {
-    "35x6": {
-     "value": 210,
-     "display": "$210"
+    "35|0.01": {
+     "margin": 35,
+     "churn": 0.01,
+     "value": 1930,
+     "display": "$1,930"
     },
-    "35x12": {
-     "value": 420,
-     "display": "$420"
+    "35|0.0125": {
+     "margin": 35,
+     "churn": 0.0125,
+     "value": 1690,
+     "display": "$1,690"
     },
-    "35x24": {
-     "value": 840,
-     "display": "$840"
+    "35|0.015": {
+     "margin": 35,
+     "churn": 0.015,
+     "value": 1500,
+     "display": "$1,500"
     },
-    "50x6": {
-     "value": 300,
-     "display": "$300"
+    "50|0.01": {
+     "margin": 50,
+     "churn": 0.01,
+     "value": 2750,
+     "display": "$2,750"
     },
-    "50x12": {
-     "value": 600,
-     "display": "$600"
+    "50|0.0125": {
+     "margin": 50,
+     "churn": 0.0125,
+     "value": 2410,
+     "display": "$2,410"
     },
-    "50x24": {
-     "value": 1200,
-     "display": "$1,200"
+    "50|0.015": {
+     "margin": 50,
+     "churn": 0.015,
+     "value": 2140,
+     "display": "$2,140"
     },
-    "65x6": {
-     "value": 390,
-     "display": "$390"
+    "65|0.01": {
+     "margin": 65,
+     "churn": 0.01,
+     "value": 3580,
+     "display": "$3,580"
     },
-    "65x12": {
-     "value": 780,
-     "display": "$780"
+    "65|0.0125": {
+     "margin": 65,
+     "churn": 0.0125,
+     "value": 3140,
+     "display": "$3,140"
     },
-    "65x24": {
-     "value": 1560,
-     "display": "$1,560"
+    "65|0.015": {
+     "margin": 65,
+     "churn": 0.015,
+     "value": 2790,
+     "display": "$2,790"
     }
    },
-   "note": "Illustrative: monthly margin times the extra months a save keeps, before discounting. The full playbook adds churn rates, offer costs and backfire.",
+   "note": "Customer lifetime value at a 10% annual discount, using the playbook's model. Exploratory; the full analysis adds save rates, contact costs and backfire.",
    "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
    "links": [
     {
@@ -315,12 +334,20 @@
      "href": "/retention-playbook"
     }
    ],
+   "script": {
+    "path": "static/js/retention-sim.js",
+    "copied_from": "docs/simulator/sim.js"
+   },
    "source": [
     {
-     "note": "Illustrative values; no results file is read."
+     "repository": "retention-playbook",
+     "ref": "e523a74",
+     "path": "docs/simulator/sim.js",
+     "sha256": "ffd626b01bf5987a2d5c9573e3d3f1b978168a9bf172b8c92bf29891b0383157",
+     "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:24:33Z"
+   "built_at": "2026-12-10T18:37:29Z"
   },
   {
    "id": "medicaid",
@@ -460,7 +487,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:24:33Z"
+   "built_at": "2026-12-10T18:37:30Z"
   },
   {
    "id": "mlb",
@@ -516,7 +543,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-10T18:24:34Z"
+   "built_at": "2026-12-10T18:37:31Z"
   },
   {
    "id": "breach",
@@ -538,13 +565,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "ee6fe8e",
+     "ref": "a7e084b",
      "path": "content/applied.yaml",
      "sha256": "fff3a20e5e21b36e31cabda4091e2f21b8c328b1d364f88e86631cfb84f2b7c1",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T18:24:35Z"
+   "built_at": "2026-12-10T18:37:31Z"
   },
   {
    "id": "fiber",
@@ -558,7 +585,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-10T18:24:35Z"
+   "built_at": "2026-12-10T18:37:31Z"
   }
  ]
 }
