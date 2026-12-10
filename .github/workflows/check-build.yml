@@ -32,4 +32,4 @@ jobs:
           fi
       - name: No leftover export tags or placeholder text in published pages
         run: |
-          ! grep -n -i -E 'claude:viewport|>TODO|TODO:' index.html retention-playbook.html threshold/index.html blog/*.html
+          ! grep -n -i -E 'claude:viewport|>TODO|TODO:' index.html retention-playbook.html portfolio.html threshold/index.html blog/*.html

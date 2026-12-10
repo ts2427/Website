@@ -1,0 +1,183 @@
+"""Checks for /portfolio. Standard library only:
+
+    python -m unittest discover -s tests
+
+1. The values checked when the page was designed are the values in static/data/portfolio.json.
+2. Every number shown on the built page (portfolio.html, inside <main>) exists in portfolio.json.
+3. The page names no employer, carrier or AI tool, and the data file stays under 30 KB with a source per card.
+"""
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "static" / "data" / "portfolio.json"
+PAGE = ROOT / "portfolio.html"
+
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def numbers_in(text: str) -> set[float]:
+    """Numbers as written, sign and thousands separators dropped (signs are checked in the expected-value tests)."""
+    return {round(float(m.replace(",", "")), 4) for m in NUMBER.findall(text)}
+
+
+def json_numbers(obj) -> set[float]:
+    out: set[float] = set()
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out |= json_numbers(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            out |= json_numbers(v)
+    elif isinstance(obj, bool):
+        pass
+    elif isinstance(obj, (int, float)):
+        out.add(round(abs(float(obj)), 4))
+    elif isinstance(obj, str):
+        out |= numbers_in(obj)
+    return out
+
+
+class _MainText(HTMLParser):
+    """Visible text inside <main>: element text, SVG <text>, aria-labels. Skips <script> and <style>."""
+
+    def __init__(self):
+        super().__init__()
+        self.depth_main = 0
+        self.skip = 0
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.depth_main += 1
+        if tag in ("script", "style"):
+            self.skip += 1
+        if self.depth_main and not self.skip:
+            for k, v in attrs:
+                if k in ("aria-label", "data-pf-readout") and v:
+                    self.parts.append(v)
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.depth_main -= 1
+        if tag in ("script", "style"):
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if self.depth_main and not self.skip:
+            self.parts.append(data)
+
+
+def page_text() -> str:
+    p = _MainText()
+    p.feed(PAGE.read_text(encoding="utf-8"))
+    return "\n".join(p.parts)
+
+
+def load():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    return data, {c["id"]: c for c in data["cards"]}
+
+
+class ExpectedValues(unittest.TestCase):
+    def setUp(self):
+        self.data, self.cards = load()
+
+    def test_wtngd(self):
+        c = self.cards["wtngd"]
+        self.assertEqual({s["key"]: s["value"] for s in c["causes"]},
+                         {"power": 58.0, "transport": 30.1, "damage": 6.4, "unattributed": 5.9})
+        self.assertEqual([s["label"] for s in c["causes"]], ["Power", "Transport", "Damage", "Unattributed"])
+        self.assertEqual({z["key"]: z["value"] for z in c["zones"]}, {"inside 64 kt": 32.4, "outside 34 kt": 0.7})
+        self.assertIn("median of 2 days", c["takeaway"])
+        self.assertIn("Shares add to 100.4%", c["causes_note"])
+
+    def test_btngd(self):
+        c = self.cards["btngd"]
+        self.assertEqual(len(c["storms"]), 13)
+
+        def tally(key):
+            v = [s[key] for s in c["storms"]]
+            return sum(x > 0 for x in v), sum(x == 0 for x in v), sum(x < 0 for x in v)
+
+        self.assertEqual(tally("forecast"), (7, 1, 5))
+        self.assertEqual(tally("observed"), (12, 1, 0))
+        for s in c["storms"]:
+            for key in ("forecast", "observed"):
+                self.assertEqual(s[key], round(s[key], 1), "gains are points to 1 decimal")
+        self.assertIn("wins 12 of 13 storms", c["result"])
+        self.assertIn("forecast, 7.", c["result"])
+
+    def test_medicaid(self):
+        c = self.cards["medicaid"]
+        self.assertEqual([p["t"] for p in c["points"]], list(range(-5, 6)))
+        ref = next(p for p in c["points"] if p["t"] == -1)
+        self.assertEqual((ref["estimate"], ref["lo"], ref["hi"]), (0.0, 0.0, 0.0))
+        self.assertEqual(c["takeaway"], "Expansion lowered the uninsured rate among low-income adults by "
+                                        "7.2 percentage points (95% interval 4.6 to 9.7).")
+
+    def test_mlb(self):
+        c = self.cards["mlb"]
+        self.assertEqual(c["of"], 54)
+        self.assertEqual({o["key"]: o["n"] for o in c["outcomes"]}, {"field": 5, "byes": 13, "seeds": 34})
+        self.assertTrue(c["source"][0].get("constants"), "MLB numbers are flagged as constants until a file exists")
+
+    def test_breach(self):
+        self.assertEqual([f["display"] for f in self.cards["breach"]["flow"]], ["1,054", "489"])
+
+    def test_retention_grid(self):
+        c = self.cards["retention"]
+        for m in c["margins"]:
+            for k in c["months"]:
+                self.assertEqual(c["grid"][f"{m['value']}x{k['value']}"]["value"], m["value"] * k["value"])
+
+
+class PageAndFile(unittest.TestCase):
+    def setUp(self):
+        self.data, self.cards = load()
+
+    def test_every_number_on_the_page_is_in_the_json(self):
+        shown = numbers_in(page_text())
+        missing = sorted(shown - json_numbers(self.data))
+        self.assertEqual(missing, [], f"numbers on the page that are not in portfolio.json: {missing}")
+
+    def test_page_shows_the_headline_numbers(self):
+        text = page_text()
+        for s in ("58.0%", "30.1%", "6.4%", "5.9%", "32.4%", "0.7%", "1,054", "489", "$600"):
+            self.assertIn(s, text)
+
+    def test_cards_and_sources(self):
+        self.assertEqual([c["id"] for c in self.data["cards"]],
+                         ["wtngd", "btngd", "retention", "medicaid", "mlb", "breach", "fiber"])
+        for c in self.data["cards"]:
+            self.assertTrue(c["source"], c["id"])
+            self.assertRegex(c["built_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+            for s in c["source"]:
+                if "path" in s:
+                    self.assertRegex(s["sha256"], r"^[0-9a-f]{64}$")
+                    self.assertFalse(re.match(r"^[A-Za-z]:|^/", s["path"]), "paths stay inside their repository")
+
+    def test_size(self):
+        self.assertLess(DATA.stat().st_size, 30 * 1024)
+
+    def test_no_employer_carrier_or_ai_names(self):
+        text = PAGE.read_text(encoding="utf-8") + DATA.read_text(encoding="utf-8")
+        banned = r"\b(AI|A\.I\.|artificial intelligence|Claude|ChatGPT|Anthropic|OpenAI|Mediacom|Comcast|Xfinity|" \
+                 r"Charter|Spectrum|Cox|AT&amp;T|AT&T|Verizon|T-Mobile|Frontier|Altice|Optimum|Lumen|CenturyLink|" \
+                 r"Windstream|Orange|KKBox)\b"
+        self.assertEqual(re.findall(banned, text), [])
+
+    def test_nav_and_sitemap(self):
+        self.assertIn('<a href="/portfolio" class="active" aria-current="page">Portfolio</a>',
+                      PAGE.read_text(encoding="utf-8"))
+        self.assertIn("<loc>https://timothydspivey.com/portfolio</loc>",
+                      (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
