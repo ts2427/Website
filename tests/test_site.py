@@ -96,7 +96,8 @@ class Disclosure(unittest.TestCase):
 
     def test_employer_note_on_telecom_and_workplace_posts(self):
         flagged = {"gulf-coast-who-the-money-moves-through", "what-the-broadband-labels-revealed",
-                   "the-dashboard-is-green"}
+                   "the-dashboard-is-green", "say-something-vs-build-something", "the-faster-is-better-assumption",
+                   "wanted-the-best-counterexample", "why-threshold-effects"}
         for p in (ROOT / "blog").glob("*.html"):
             if p.name == "index.html":
                 continue
@@ -149,6 +150,56 @@ class Disclosure(unittest.TestCase):
         self.assertIn("<li>AI use: ", html)   # the playbook's own statement is kept (its wording is the playbook's)
         self.assertNotIn("Analysis built in Python from public data; no employer data.", html)
 
+
+
+class Essays(unittest.TestCase):
+    """The series copies follow the consulting site's 14 Dec edits and the owner's decisions of 15 Dec 2026."""
+    POSTS = sorted(p for p in (ROOT / "blog").glob("*.html") if p.name != "index.html")
+
+    def test_no_carrier_names_closing_prompts_or_old_tag(self):
+        banned = (r"(?i)comcast|at&amp;t|\bat&t|\bsonic\b|google fiber|millry|ardmore|the only kind|"
+                  r"curious what others|genuine rethink|love to hear about it|what was the metric|"
+                  r"largest broadband investment in american history|natural experiment")
+        for p in self.POSTS + [ROOT / "blog" / "index.html", ROOT / "blog" / "feed.xml"]:
+            text = p.read_text(encoding="utf-8")
+            self.assertNotRegex(text, banned, p.name)
+            self.assertNotIn("AI Governance", text, p.name)   # tag renamed (P5); "AI governance" as a topic stays
+        self.assertIn('<span class="tag">Technology Governance</span>', read("blog/index.html"))
+
+    def test_source_lines_and_canonicals(self):
+        for p in self.POSTS:
+            html = p.read_text(encoding="utf-8")
+            canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+            self.assertIn(f'<meta property="og:url" content="{canonical}" />', html, p.name)
+            if p.stem == "why-threshold-effects":
+                continue
+            line = re.search(r'<p class="source-line"><em>(.*?)</em></p>', html).group(1)
+            self.assertIn("in the Threshold Effects series. First published on LinkedIn, ", line, p.name)
+            if "thresholddatasciences.com" in canonical:
+                self.assertIn(f'; the maintained version is at <a href="{canonical}">Threshold Data Sciences</a>.',
+                              line, p.name)
+        # No. 001 is a draft on the firm site: this copy is canonical and points nowhere else
+        self.assertIn('<link rel="canonical" href="https://timothydspivey.com/blog/the-faster-is-better-assumption.html" />',
+                      read("blog/the-faster-is-better-assumption.html"))
+
+    def test_years_wording_and_sources(self):
+        for p in self.POSTS:
+            text = " ".join(p.read_text(encoding="utf-8").split())
+            for m in re.finditer(r"(\d+|twenty) years", text):
+                self.assertIn("more than 15 years in telecom operations", text[m.start() - 10:m.end() + 25], p.name)
+        sox = read("blog/a-fair-fight-with-sox-404.html")
+        self.assertIn("<h2>Sources</h2>", sox)
+        self.assertIn("Accounting Horizons, 28(3), 627–671.", sox)
+        self.assertIn('rel="noopener"', read("blog/why-threshold-effects.html"))
+        self.assertNotRegex(read("blog/why-threshold-effects.html"), r'target="_blank"(?! rel="noopener")')
+        gulf = " ".join(read("blog/gulf-coast-who-the-money-moves-through.html").split())
+        self.assertIn("a national cable operator ($157 million); a national telecom carrier took $93 million", gulf)
+        self.assertIn("is about to start putting fiber in the ground", gulf)
+        labels = " ".join(read("blog/what-the-broadband-labels-revealed.html").split())
+        self.assertIn("belonged to a small regional ISP, one of the smallest providers in the sample, tied with a "
+                      "fiber provider.", labels)
+        self.assertIn("That looks more like capacity than size, though 35 labels can't separate the two.", labels)
+        self.assertIn("An essay series", read("blog/index.html"))
 
 
 class SearchAndSharing(unittest.TestCase):

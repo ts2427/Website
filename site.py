@@ -526,13 +526,14 @@ BLOG = {
     "name": "Threshold Effects",
     "label": "Essays & Research Notes",
     "tagline": ("Rules change what organizations are required to do. They "
-                "rarely change what they are. A research series on the "
+                "rarely change what they are. An essay series on the "
                 "gap between the two — regulation, disclosure, governance, and "
                 "the organizational capacity that actually decides outcomes."),
+    # Same idea as the tagline, within 160 characters.
     "meta_description": (
-        "Threshold Effects — essays and research notes by Timothy D. Spivey on "
-        "mandatory breach disclosure, cybersecurity governance, and the practice "
-        "of data science."
+        "Threshold Effects, essays by Timothy D. Spivey: rules change what "
+        "organizations must do, rarely what they are. On regulation, disclosure "
+        "and governance."
     ),
 }
 
@@ -544,6 +545,7 @@ BLOG = {
 POSTS = [
     {
         "slug": "why-threshold-effects",
+        "employer_note": True,
         "title": "Why “Threshold Effects”",
         "date": "2026-08-25",
         "tags": ["Meta"],
@@ -566,7 +568,7 @@ answer so far is that the interesting action is almost never in the average.
 It is at the thresholds.</p>
 
 <p>The name is also, admittedly, an echo of
-<a href="https://thresholddatasciences.com" target="_blank">Threshold Data
+<a href="https://thresholddatasciences.com" target="_blank" rel="noopener">Threshold Data
 Sciences</a>, my separate consulting practice.
 The pun was sitting right there.</p>
 
@@ -575,8 +577,8 @@ The pun was sitting right there.</p>
 <p>Research notes as the dissertation moves toward defense — methods,
 measurement decisions, and the occasional dead end, because dead ends are data
 too. Commentary on disclosure regulation as it keeps evolving. Notes from
-teaching entrepreneurship, and from more than 15
-years of telecom operations that keep the empirical questions honest.</p>
+teaching entrepreneurship, and from more than 15 years in telecom operations
+that keep the empirical questions honest.</p>
 
 <p>The cadence will be honest rather than ambitious: I will write when I have
 something worth saying, and not otherwise. If that suits you, there is an
@@ -589,36 +591,38 @@ something worth saying, and not otherwise. If that suits you, there is an
     # ------------------------------------------------------------------
     {
         "slug": "the-faster-is-better-assumption",
-        # Editor's note shown above the archived body; body and summary unchanged.
-        "note": ("Update, November 2026: The 1,054 figure counts public breach "
-                 "records, which resolve to 489 distinct breach events. The "
-                 "analysis has since been revised, and final results will be "
-                 "reported with the dissertation. Updated 10 December 2026: the "
-                 "counts and the number of ISACA Journal articles are corrected, "
-                 "and the paragraph on findings now points to the current results."),
+        "employer_note": True,
+        # One dated editor's note above the body (it replaces the November and 10 December notes).
+        "note": ("Updated 15 December 2026: The 1,054 figure counts public breach "
+                 "records, which resolve to 489 distinct breach events. The analysis "
+                 "has since been revised. This post first said faster disclosure "
+                 "brought costs without the regulatory payoff; it now says what the "
+                 "revised analysis found about the timing measure itself, as in the "
+                 "abstract of the dissertation's first essay. The counts and the number "
+                 "of ISACA Journal articles were corrected earlier."),
         "title": "The Faster-Is-Better Assumption",
         "date": "2026-07-20",
+        "updated": "2026-12-15",
         "tags": ["Mandatory Disclosure", "Cybersecurity", "Research"],
-        "summary": ("The assumption behind mandatory breach disclosure timing "
-                    "is that faster equals better. Across 1,054 breach records "
-                    "(489 distinct events) and three empirical channels, that assumption doesn't "
-                    "hold up well."),
+        "summary": ("Breach disclosure deadlines assume faster is better. "
+                    "Rebuilding 1,054 breach records into 489 events shows the "
+                    "standard timing measure cannot test it."),
         "body": """
 <p>The assumption behind mandatory breach disclosure timing is that faster =
 better. Markets get cleaner signals. Firms recover faster. Uncertainty
 drops.</p>
 
-<p>I've been testing that assumption for a while now. It doesn't hold up
-well.</p>
+<p>I've been testing that assumption for a while now. The first thing the
+test turned up was a measurement problem.</p>
 
-<p>Using event study methodology across 1,054 breach records (489 distinct
-events), with the FCC's
-2007 disclosure rule as a natural experiment, my research traces what
-regulatory timing actually does to pricing efficiency, post-disclosure
-uncertainty, and governance structures. The revised analysis, with records
-deduplicated into events and regulatory status taken from FCC filings, changes
-several of the original conclusions; the current results are in the three
-essay abstracts on the <a href="/#dissertation">Research page</a>.</p>
+<p>Public breach databases record notifications, not incidents. Rebuilt as
+events, 1,054 breach records resolve to 489 distinct breaches. Most breaches
+coded as "fast" carry a filing date in place of a breach date, so the standard
+timing measure cannot test whether faster disclosure matters. In the rebuilt
+data, comparing breaches at carriers under the FCC's 2007 breach rule with
+breaches at other public firms, neither regulatory status nor disclosure timing
+is associated with the 30-day market reaction. The current results are in the
+<a href="/#dissertation">dissertation abstracts</a>.</p>
 
 <p>That thread connects back to earlier work during my MBA on the cable and
 telecom industry, where the same gap kept showing up between policy intent and
@@ -627,12 +631,8 @@ market reality.</p>
 <p>Two ISACA Journal articles and more than 15 years in telecom operations
 underneath all of it.</p>
 
-<p>Still a lot of work left on this. If any of it connects with work you're
-doing, I'd love to hear about it.</p>
+<p>Still a lot of work left on this.</p>
 
-<hr />
-<p><em>No. 001 in the Threshold Effects series. First published on LinkedIn,
-July 20, 2026.</em></p>
 """,
     },
     {
@@ -677,16 +677,17 @@ it?</p>
 
 <p>We're not great at answering that second question yet.</p>
 
-<hr />
-<p><em>No. 002 in the Threshold Effects series. First published on LinkedIn,
-July 22, 2026.</em></p>
 """,
     },
     {
         "slug": "paper-trails-and-shadow-ai",
+        "sources": [
+            {"name": "ISACA 2026 AI Pulse Poll (3,400 digital trust professionals)", "publisher": "ISACA"},
+            {"name": "Trust, Attitudes and Use of AI \u2014 Global Study 2025", "publisher": "KPMG"},
+        ],
         "title": "Paper Trails and Shadow AI",
         "date": "2026-07-27",
-        "tags": ["AI Governance", "Shadow AI", "Compliance"],
+        "tags": ["Technology Governance", "Shadow AI", "Compliance"],
         "summary": ("Only 37% of compliance leaders can measure whether their "
                     "programs work — and half the U.S. workforce is using AI "
                     "at work without knowing if it's allowed. Why did we "
@@ -709,8 +710,6 @@ to govern exists in the first place?</p>
 
 <p>Most of the time, they don't. And a rule written without that understanding
 doesn't change behavior — it just creates a paper trail.</p>
-
-<p>Curious what others are seeing on the ground.</p>
 
 <p>ISACA's 2026 AI Pulse Poll surveyed 3,400 digital trust professionals and
 found that 90% believe employees at their organizations are using AI tools.
@@ -748,27 +747,30 @@ AI is following the same road at a much faster speed.</p>
 have. It's why did we think a document was going to govern a behavior in the
 first place.</p>
 
-<hr />
-<p><em>No. 003 in the Threshold Effects series. First published on LinkedIn,
-July 27, 2026.</em></p>
 """,
     },
     {
         "slug": "shadow-it-was-the-rehearsal",
+        "sources": [
+            {"name": ("Navigating the Shadows: A Comprehensive Framework for Anticipating, Identifying, and "
+                      "Managing Shadow IT in Organizations"),
+             "publisher": "ISACA Journal, vol. 6", "date": 2024,
+             "url": "https://www.isaca.org/resources/isaca-journal/issues/2024/volume-6/navigating-the-shadows"},
+        ],
         "title": "Shadow IT Was the Rehearsal",
         "date": "2026-07-29",
-        "tags": ["Shadow IT", "AI Governance", "ISACA"],
+        "tags": ["Shadow IT", "Technology Governance", "ISACA"],
         "summary": ("Shadow IT persisted because unsanctioned tools solved "
                     "real problems faster than approved ones. AI governance "
                     "is replaying the same dynamic — in months instead of "
                     "years."),
         "body": """
-<p>In 2024 I published a piece in the ISACA Journal on shadow IT governance —
+<p>In 2024, T. McIlveene and I published a piece in the ISACA Journal on shadow IT governance —
 specifically how and why employees adopt unauthorized technology outside of
 sanctioned IT channels, and what that means for organizational security
 culture.</p>
 
-<p>The core finding wasn't surprising in hindsight: employees don't adopt
+<p>The core argument wasn't surprising in hindsight: employees don't adopt
 shadow IT because they're trying to create risk. They adopt it because the
 unsanctioned tools solve a real problem faster than the approved ones do. The
 productivity gain is immediate and personal. The governance risk is diffuse
@@ -792,13 +794,25 @@ organization.</p>
 <p>A policy document didn't solve shadow IT. It's not going to solve this
 either.</p>
 
-<hr />
-<p><em>No. 004 in the Threshold Effects series. First published on LinkedIn,
-July 29, 2026.</em></p>
 """,
     },
     {
         "slug": "three-rules-same-outcome",
+        "sources": [
+            {"name": "Doshi, Dowell & Toffel (2013), How firms respond to mandatory information disclosure",
+             "publisher": "Strategic Management Journal",
+             "url": "https://sms.onlinelibrary.wiley.com/doi/abs/10.1002/smj.2055"},
+            {"name": "Doshi, Dowell & Toffel \u2014 free working paper version", "publisher": "Harvard Business School",
+             "url": "https://www.hbs.edu/ris/Publication%20Files/12-001_0ea15705-512a-49eb-aae3-451e27e4ba28.pdf"},
+            {"name": "Haapam\u00e4ki & Sihvonen (2026), cybersecurity disclosures under the SEC 10-K requirement",
+             "publisher": "International Journal of Accounting Information Systems",
+             "url": "https://www.sciencedirect.com/science/article/pii/S1467089526000059"},
+            {"name": "Haapam\u00e4ki & Sihvonen \u2014 free full text", "publisher": "University of Vaasa (Osuva)",
+             "url": ("https://osuva.uwasa.fi/server/api/core/bitstreams/"
+                     "dffcef7c-7d76-4df1-9338-5947aa52a495/content")},
+            {"name": "Corporate Enforcement and Voluntary Self-Disclosure Policy (justice.gov)",
+             "publisher": "U.S. Department of Justice, Criminal Division"},
+        ],
         "title": "Three Rules, Same Outcome",
         "date": "2026-08-03",
         "tags": ["Regulatory Policy", "Mandatory Disclosure",
@@ -808,7 +822,7 @@ July 29, 2026.</em></p>
                     "The rule changes what organizations are required to do. "
                     "It rarely changes what they are."),
         "body": """
-<p>In my series over the past three weeks, the same pattern has shown up in
+<p>In Nos. 002 to 004 of this series, the same pattern has shown up in
 three different places.</p>
 
 <p>AI governance: ISACA found that 90% of organizations believe employees are
@@ -855,13 +869,11 @@ required to do. It rarely changes what they are.</p>
 that were already going to do it, do it. The ones that weren't, don't. The
 rule itself changes very little.</p>
 
-<hr />
-<p><em>No. 005 in the Threshold Effects series. First published on LinkedIn,
-August 3, 2026.</em></p>
 """,
     },
     {
         "slug": "wanted-the-best-counterexample",
+        "employer_note": True,
         "title": "Wanted: The Best Counterexample",
         "date": "2026-08-05",
         "tags": ["Regulatory Policy", "Organizational Behavior"],
@@ -869,9 +881,9 @@ August 3, 2026.</em></p>
                     "best counterexample. So: what's the strongest case of a "
                     "rule that actually changed what organizations are?"),
         "body": """
-<p>On Monday I made an argument: rules change what organizations are required
+<p>In No. 005 I made an argument: rules change what organizations are required
 to do, but rarely change what they are. The research I cited backs it. So does
-most of what I've seen in more than 15 years of operations.</p>
+most of what I've seen in more than 15 years in telecom operations.</p>
 
 <p>But the honest version of that argument has to survive its best
 counterexample — and I'd rather go looking for it than wait for it to find
@@ -887,29 +899,32 @@ Something in your industry I've never heard of?</p>
 
 <p>I have a candidate or two of my own, but I'm more interested in yours.</p>
 
-<p>Best counterexample gets a genuine rethink in a future post.</p>
 
-<hr />
-<p><em>No. 006 in the Threshold Effects series. First published on LinkedIn,
-August 5, 2026.</em></p>
 """,
     },
     {
         "slug": "what-the-broadband-labels-revealed",
         "employer_note": True,
+        "sources": [
+            {"name": "Obar & Chen (2025), broadband label compliance study, York University",
+             "publisher": ("TPRC conference paper (SSRN) \u2014 conference proceedings, not a peer-reviewed journal "
+                           "publication")},
+            {"name": "Ettredge et al., disclosure compliance and governance", "publisher": "Review of Accounting Studies"},
+            {"name": "Trebbi et al., economies of scale in regulatory compliance"},
+        ],
         "title": "What the Broadband Labels Revealed",
         "date": "2026-08-10",
         "tags": ["Telecom", "FCC", "Mandatory Disclosure"],
-        "summary": ("The FCC's broadband label mandate was identical for all "
-                    "35 ISPs a 2025 study scored. What it produced depended "
-                    "on what each organization already was."),
+        "summary": ("The FCC's broadband nutrition labels were identical for all "
+                    "35 ISPs a 2025 study scored. What the mandate produced depended "
+                    "entirely on what each organization already was."),
         "body": """
 <p>In 2021, Congress mandated "broadband nutrition labels" — standardized
 disclosures of pricing, fees, and speeds, modeled on FDA food labels. The FCC
 adopted the rules in November 2022. Unanimously. Full compliance was required
 by October 2024.</p>
 
-<p>I've spent more than 15 years in this industry. Here's how it played out.</p>
+<p>I've spent more than 15 years in telecom operations. Here's how it played out.</p>
 
 <p>A 2025 study by Obar and Chen (York University, presented at TPRC) assessed
 35 ISPs against ten FCC-mandated criteria — label placement, formatting,
@@ -920,11 +935,12 @@ provider received full marks.</p>
 <p>On average, compliance tracked size — larger ISPs scored 5.8, medium 5.4,
 smaller 3.75. But the averages hide the more interesting finding. Three small
 ISPs scored zero. No compliant label at all. And one of the highest scores in
-the entire study — 7.5 out of 10 — belonged to Sonic, one of the smallest
-providers in the sample, tied with Google Fiber.</p>
+the entire study — 7.5 out of 10 — belonged to a small regional ISP, one of
+the smallest providers in the sample, tied with a fiber provider.</p>
 
-<p>That's not a size effect. That's a capacity effect. And it's consistent
-with what the academic literature has been saying for years. Research on SEC
+<p>That looks more like capacity than size, though 35 labels can't separate
+the two. And it's consistent with what the academic literature has been
+saying for years. Research on SEC
 disclosure compliance (Ettredge et al., Review of Accounting Studies) found
 noncompliant firms weren't smaller than compliant ones — they had weaker
 governance. Work on regulatory cost (Trebbi et al.) documents economies of
@@ -946,9 +962,6 @@ and consumers. The asymmetry that actually determined the outcome was inside
 the firms — between organizations with the capacity to comply and
 organizations without it.</p>
 
-<hr />
-<p><em>No. 007 in the Threshold Effects series. First published on LinkedIn,
-August 10, 2026.</em></p>
 """,
     },
     {
@@ -999,25 +1012,23 @@ will improve it. Fifty years of research says: only if the capacity and the
 culture underneath already point that way. Otherwise you get a green dashboard
 and a red reality.</p>
 
-<p>You've seen this one. What was the metric?</p>
+<p>Most organizations have a version of this.</p>
 
-<hr />
-<p><em>No. 008 in the Threshold Effects series. First published on LinkedIn,
-August 12, 2026.</em></p>
 """,
     },
     {
         "slug": "say-something-vs-build-something",
+        "employer_note": True,
         "title": "Say Something vs. Build Something",
         "date": "2026-08-17",
         "tags": ["Regulatory Policy", "SOX", "Telecom"],
         "summary": ("There are rules that require organizations to say "
                     "something and rules that require them to build "
-                    "something. Only the second kind has a track record of "
-                    "changing what organizations are."),
+                    "something. The second kind has the clearest track record "
+                    "of changing what organizations are."),
         "body": """
-<p>For five weeks I've made the same argument from different angles: rules
-change what organizations are required to do, but rarely change what they are.
+<p>Across the earlier issues in this series I've made the same argument from
+different angles: rules change what organizations are required to do, but rarely change what they are.
 Disclosure mandates get absorbed by whatever the organization already is — its
 capacity, its culture, its governance.</p>
 
@@ -1028,8 +1039,8 @@ all?</p>
 
 <p>There are two kinds of mandates. Rules that require organizations to SAY
 something — disclose the breach, post the label, file the 8-K. And rules that
-require organizations to BUILD something. The evidence from five weeks of
-posts is about the first kind. The second kind behaves differently, and my own
+require organizations to BUILD something. The evidence in the earlier issues
+in this series is about the first kind. The second kind behaves differently, and my own
 industry produced the best example I know.</p>
 
 <p>In 1996 and 1999, the FCC ordered wireless carriers to be able to locate
@@ -1058,23 +1069,25 @@ claims about Section 404: that firms satisfied it with a filing.</p>
 <p>Disclosure mandates are cheap to write, cheap to comply with, and cheap to
 verify — which is exactly why we keep writing them. A timing window costs the
 regulator a paragraph and costs the firm a template. Capacity mandates are
-expensive, slow, contested, and hard to specify. They're also the only kind
-with a track record of changing what organizations are.</p>
+expensive, slow, contested, and hard to specify. They're also the kind with
+the clearest track record of changing what organizations are.</p>
 
 <p>We regulate the announcement because the announcement is what we can afford
 to regulate. Then we're surprised the announcement is all we get.</p>
 
 <p>If the outcome is what we want, the capacity is what we have to require.
 Everything else is asking organizations to describe themselves — and they
-will, in exactly the way five weeks of evidence predicts.</p>
+will, in exactly the way the earlier issues in this series predict.</p>
 
-<hr />
-<p><em>No. 009 in the Threshold Effects series. First published on LinkedIn,
-August 17, 2026.</em></p>
 """,
     },
     {
         "slug": "a-fair-fight-with-sox-404",
+        "sources": [
+            {"name": ("Coates, J. C., & Srinivasan, S. (2014). SOX after ten years: A multidisciplinary review. "
+                      "Accounting Horizons, 28(3), 627\u2013671."),
+             "url": "https://doi.org/10.2308/acch-50759"},
+        ],
         "title": "A Fair Fight with SOX 404",
         "date": "2026-08-19",
         "tags": ["SOX", "Regulatory Policy", "Compliance"],
@@ -1082,8 +1095,8 @@ August 17, 2026.</em></p>
                     "counterexample to this series' thesis. The argument "
                     "survives — but comes out more precise than it went in."),
         "body": """
-<p>I've spent six weeks arguing that rules change what organizations are
-required to do — but rarely change what they are. Today I'm arguing against
+<p>Since the start of this series I've been arguing that rules change what
+organizations are required to do — but rarely change what they are. Today I'm arguing against
 myself, because every argument deserves a fair fight against its best
 counterexample.</p>
 
@@ -1113,7 +1126,7 @@ to be changed by it.</p>
 <p>And the part of SOX that worked was precisely the part that couldn't be
 satisfied with paperwork. The certification and disclosure provisions — the
 say-something parts — produced exactly the boilerplate this series has been
-documenting for six weeks.</p>
+documenting from the start.</p>
 
 <p>So the honest scorecard: regulation can change what organizations are —
 when it mandates capability, verifies it independently, and the regulated
@@ -1124,28 +1137,30 @@ step.</p>
 <p>My argument survives — but it comes out more precise than it went in.
 That's what counterexamples are for.</p>
 
-<hr />
-<p><em>No. 010 in the Threshold Effects series. First published on LinkedIn,
-August 19, 2026.</em></p>
 """,
     },
     {
         "slug": "gulf-coast-who-the-money-moves-through",
         "employer_note": True,
+        "sources": [
+            {"name": "BEAD program and award announcements", "publisher": "NTIA"},
+            {"name": "Provisional award list", "publisher": "ADECA (Alabama Department of Economic and Community Affairs)"},
+            {"name": "Office of Broadband", "publisher": "FloridaCommerce"},
+        ],
         "title": "Gulf Coast: Who the Money Moves Through",
         "date": "2026-08-24",
         "tags": ["BEAD", "Broadband", "Gulf Coast", "Telecom"],
-        "summary": ("BEAD is finally putting fiber in the ground around "
+        "summary": ("BEAD is about to start putting fiber in the ground around "
                     "northwest Florida and south Alabama. Five years of "
                     "process decided who gets to build — and it wasn't "
                     "construction capability that decided."),
         "body": """
-<p>The largest broadband investment in American history is about to start
+<p>One of the largest federal broadband programs is about to start
 putting fiber in the ground in the counties around us. Florida was allocated
 $1.16 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
-counties between Pensacola and Montgomery. I've spent more than 15 years in this
-industry, in this region. So I've been watching this one closely.</p>
+counties between Pensacola and Montgomery. I've spent more than 15 years in
+telecom operations, in this region. So I've been watching this one closely.</p>
 
 <p>Here's the timeline that should get more attention than it does.</p>
 
@@ -1154,17 +1169,16 @@ industry, in this region. So I've been watching this one closely.</p>
 wasn't approved until April 2025. Then in June 2025, the federal government
 rewrote the program rules mid-stream, rescinding prior guidance and giving
 every state 90 days to redo its work. Florida's final proposal went in that
-October. NTIA approved it in January 2026. Construction: spring 2026.</p>
+October. NTIA approved it in January 2026. Construction was scheduled to start in spring 2026.</p>
 
-<p>Five years from law to shovels. The first half-decade of the largest
-infrastructure investment in broadband history produced, almost exclusively,
-compliance documents.</p>
+<p>Five years from law to shovels. The program's first half-decade produced,
+almost exclusively, compliance documents.</p>
 
 <p>Now look at who came through the process. Alabama's provisional award list
-is instructive. The largest single award went to Comcast — $157 million.
-AT&amp;T took $93 million. That part surprises no one. But keep reading the
-list: Millry Telephone, $9.4 million. Farmers Telecommunications, $8.3
-million. Ardmore Telephone, $3.2 million. Small rural Alabama telcos,
+is instructive. The largest single award went to a national cable operator
+($157 million); a national telecom carrier took $93 million. That part
+surprises no one. But keep reading the list: smaller regional providers won
+$9.4 million, $8.3 million and $3.2 million. Small rural Alabama telcos,
 competing and winning.</p>
 
 <p>What separated the small providers who won from the ones who never made
@@ -1175,7 +1189,7 @@ compliance muscle got through a five-year gauntlet. The ones without it aren't
 on the list — and their absence doesn't show up in any official record. The
 communities they might have served just wait for someone bigger.</p>
 
-<p>Here's the honest tension. BEAD is the kind of program I've argued FOR in
+<p>Here's the honest tension. BEAD is the kind of program I've argued for in
 this series — it mandates building something real, not describing something.
 You can't paper-comply with fiber in the ground. Some of that process is the
 legitimate price of spending $42 billion carefully. But a build-something
@@ -1190,9 +1204,6 @@ phone.</p>
 
 <p>The money is finally moving. Worth watching who it moves through.</p>
 
-<hr />
-<p><em>No. 011 in the Threshold Effects series. First published on LinkedIn,
-August 24, 2026.</em></p>
 """,
     },
 ]
@@ -1508,10 +1519,11 @@ def render_threshold():
 
 
 # The Threshold Effects series now has its canonical home on the firm site.
-# These posts stay readable here, but each carries a rel=canonical link to
-# its numbered counterpart so search engines treat the new site as the
-# record. Numbers match the "No. 0XX" footers in the posts themselves.
-SERIES_CANONICAL = {
+# These posts stay readable here, but each one published there carries a
+# rel=canonical link (and og:url) to its numbered counterpart so search engines
+# treat the firm site as the record. The template writes each post's source line
+# ("No. 0XX ... First published on LinkedIn ...") from these numbers.
+SERIES_NUMBER = {
     "the-faster-is-better-assumption": 1,
     "cover-yourself-8-ks": 2,
     "paper-trails-and-shadow-ai": 3,
@@ -1524,6 +1536,9 @@ SERIES_CANONICAL = {
     "a-fair-fight-with-sox-404": 10,
     "gulf-coast-who-the-money-moves-through": 11,
 }
+# No. 001 is a draft on the firm site (not published there as of 15 Dec 2026), so this copy is its canonical one.
+NOT_ON_FIRM_SITE = {"the-faster-is-better-assumption"}
+SERIES_CANONICAL = {slug: n for slug, n in SERIES_NUMBER.items() if slug not in NOT_ON_FIRM_SITE}
 
 
 def _published_posts():
@@ -1544,6 +1559,9 @@ def _post_view(post):
     view["canonical"] = (
         f"https://thresholddatasciences.com/threshold-effects/no-{n:03d}/"
         if n else view["url"])
+    view["number"] = SERIES_NUMBER.get(post["slug"])
+    view["maintained_elsewhere"] = bool(n)
+    view["sources"] = post.get("sources") or []
     return view
 
 
@@ -2724,7 +2742,7 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
   <meta property="og:title" content="{{ page_title }}" />
   <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:type" content="{{ og_type or 'article' }}" />
-  <meta property="og:url" content="{{ page_url }}" />
+  <meta property="og:url" content="{{ canonical or page_url }}" />
 {% if og_image %}  <meta property="og:image" content="{{ site.base_url }}/{{ og_image }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -2941,6 +2959,16 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
   <div class="post-body">
 {% if post.note %}<aside class="editor-note" role="note"><strong>Editor's note</strong>{{ post.note }}</aside>{% endif %}
 {{ post.body | safe }}
+{% if post.sources %}
+<h2>Sources</h2>
+<ul class="sources">
+{% for s in post.sources %}  <li>{% if s.url %}<a href="{{ s.url }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.publisher %} — {{ s.publisher }}{% endif %}{% if s.date %}, {{ s.date }}{% endif %}</li>
+{% endfor %}</ul>
+{% endif %}
+{% if post.number %}
+<hr />
+<p class="source-line"><em>No. {{ '%03d' % post.number }} in the Threshold Effects series. First published on LinkedIn, {{ post.display_date }}{% if post.maintained_elsewhere %}; the maintained version is at <a href="{{ post.canonical }}">Threshold Data Sciences</a>{% endif %}.</em></p>
+{% endif %}
   </div>
   {% if post.employer_note %}<p class="employer-note">{{ site.employer_note }}</p>{% endif %}
   <div class="post-end">
