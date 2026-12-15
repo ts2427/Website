@@ -92,7 +92,7 @@
   featured: false
 
 - title: "The Insider Threat Paradox: How Security Policies Inadvertently Create the Threats They're Designed to Prevent"
-  authors: ["Spivey, T. D."]   # add co-authors here
+  authors: ["Spivey, T. D."]
   year: 2026
   stream: security_culture
   kind: research

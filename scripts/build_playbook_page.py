@@ -26,6 +26,14 @@ CHART_URL = "/static/retention-playbook/"
 PUBLISHED = "2026-12-07"
 MODIFIED = "2026-12-10"
 STANDALONE_NAME = "Who-leaves-who-to-save-v2.html"   # offline copy, published beside the PDF
+# Archived since 15 Dec 2026 (owner decision P1): reachable at its URL, not indexed, promoted nowhere but the
+# portfolio card, and left out of the sitemap. The banner replaces the page's own version bar (the version stays in
+# the hero byline, so the page no longer shows it twice).
+ARCHIVE_ROBOTS = '<meta name="robots" content="noindex,follow">'
+ARCHIVE_BANNER = ('<style>.archive-note{background:var(--navy);color:#9fb7cf;font-size:14px;'
+                  'padding:8px max(5vw,16px);line-height:1.4;border-bottom:1px solid #2c4560}</style>\n'
+                  '<aside class="archive-note" aria-label="Archive status">Archived research demonstration '
+                  '(December 2026). Kept for reference; not maintained.</aside>')
 
 
 def load_site():
@@ -134,18 +142,14 @@ def head_extras(site: dict, page: str, common: str) -> str:
                 '<meta name="citation_author" content="Spivey, Timothy D.">\n'
                 f'<meta name="citation_publication_date" content="{PUBLISHED.replace("-", "/")}">\n'
                 + (f'<meta name="citation_pdf_url" content="{base}{CHART_URL}{pdf.group(1)}">\n' if pdf else ""))
+    # Article only. No Dataset node (review, 15 Dec 2026): there is no download, and a dataset licence would
+    # conflict with KKBox's research-only terms.
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ScholarlyArticle", "@id": f"{url}#article", "headline": html.unescape(title),
          "description": html.unescape(desc), "image": f"{base}/static/retention-card.png",
-         "datePublished": PUBLISHED, "dateModified": MODIFIED, "author": author, "mainEntityOfPage": url,
-         "isBasedOn": f"{url}#dataset"},
-        {"@type": "Dataset", "@id": f"{url}#dataset",
-         "name": "Aggregate results: Who leaves, who to save, and what it costs",
-         "description": "Aggregate results and chart data behind the page, built from public datasets; Orange Belgium-"
-                        "derived outputs are CC BY-NC-ND 4.0, the rest CC BY 4.0. No customer-level data.",
-         "creator": author, "url": url,
-         "isAccessibleForFree": True}]}
+         "datePublished": PUBLISHED, "dateModified": MODIFIED, "author": author, "mainEntityOfPage": url}]}
     return (f'<link rel="canonical" href="{url}">\n'
+            f'{ARCHIVE_ROBOTS}\n'
             '<meta name="author" content="Timothy D. Spivey">\n'
             f'<meta property="og:image" content="{base}/static/retention-card.png">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
@@ -198,10 +202,14 @@ def build(source: Path, charts: Path) -> dict:
                 " <p style=\"font-size:14.5px;color:var(--mute);margin:10px 0 0\">This page is non-commercial research; "
                 "results from KKBox and Orange Belgium data are not offered or used for consulting.</p>\n"
                 " <h3 style=\"font-size:18px;margin:26px 0 6px\">The confirmatory family")
-    page = once(page, '<div class="draft">', '<aside class="draft" aria-label="Version">')
-    i = page.index('<aside class="draft" aria-label="Version">')
-    j = page.index("</div>", i)
-    page = page[:j] + "</aside>" + page[j + len("</div>"):]
+    # the page's version bar becomes the archive banner (the hero byline keeps the version)
+    i = page.index('<div class="draft">')
+    if page.count('<div class="draft">') != 1:
+        raise SystemExit("build_playbook_page: expected one version bar")
+    j = page.index("</div>", i) + len("</div>")
+    if "config.release.current" not in page[i:j]:
+        raise SystemExit("build_playbook_page: the version bar no longer holds the version")
+    page = page[:i] + ARCHIVE_BANNER + page[j:]
     # the page brings its own <main id="main"> and skip link (§10 D47); keep the site's skip link only
     page = once(page, '<a class="skip-link" href="#main">Skip to content</a>\n', '')
     page = once(page, "<body>\n", "<body>\n" + nav + "\n")

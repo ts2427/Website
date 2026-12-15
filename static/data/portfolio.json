@@ -44,7 +44,7 @@
     }
    ],
    "causes_total": 100.4,
-   "causes_note": "Share of cell sites out, by the cause the FCC reports give: the 17 storms whose reports print cause columns (2019–2026), pooled. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).",
+   "causes_note": "Share of cell sites out, by the cause the FCC reports give: 17 of the 22 storms (2019–2026), pooled; the reports for the other 5 (2017–2018) print no cause columns. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).",
    "zones": [
     {
      "key": "inside 64 kt",
@@ -60,7 +60,7 @@
     }
    ],
    "zones_note": "Peak share of cell sites out, by county wind zone.",
-   "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Across 20 storms, the median time for half of a storm's peak outages to clear was 2 days.",
+   "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Across 20 of the 22 storms, the median time for half of a storm's peak outages to clear was 2 days (Nate and Nicole had no report after their peak, so no recovery could be observed).",
    "shows": "Building a checked, versioned dataset from 178 FCC reports; survival analysis.",
    "links": [
     {
@@ -73,7 +73,7 @@
     },
     {
      "label": "Data (DOI)",
-     "href": "https://doi.org/10.5281/zenodo.24757924"
+     "href": "https://doi.org/10.5281/zenodo.24477809"
     }
    ],
    "source": [
@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:30:41Z"
+   "built_at": "2026-12-15T23:00:28Z"
   },
   {
    "id": "btngd",
@@ -208,13 +208,13 @@
     "forecast": "Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses",
     "observed": "Gain by storm with actual winds: 12 wins, 1 tie"
    },
-   "axis_note": "Percentage points gained over ranking counties by size: the share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse. Scored: the 13 storms with a National Hurricane Center advisory 48 hours before arrival, of 16 eligible (Barry, Nicole, Debby had none).",
-   "result": "With actual winds the rule wins 12 of 13 storms; with the 48-hour forecast, 7. The forecast’s track error, not the rule, is the limit.",
+   "axis_note": "Percentage points gained over ranking counties by size: the share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).",
+   "result": "With the 48-hour forecast the rule won 7 of the 13 storms, tied 1 and lost 5; with actual winds it won 12, tied 1 and lost 0.",
    "verdict": "NO-GO",
    "verdict_plain": "the rule failed the pass/fail test set before scoring",
    "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
    "links": [],
-   "links_note": "Write-up and code coming.",
+   "links_note": "Status: write-up and code in progress (December 2026).",
    "source": [
     {
      "repository": "before-the-network-goes-dark",
@@ -229,15 +229,26 @@
      "path": "src/metrics.py",
      "sha256": "373d1fc615b9f32800a25e0635e843399652cb079dc1697be38ebc8fffdc4c46",
      "committed": true
+    },
+    {
+     "repository": "before-the-network-goes-dark",
+     "ref": "87d73ac",
+     "path": "src/observed_checks.py",
+     "sha256": "16d598b80d07e9e518cc20f980ece15e9e48b3592eeadd112e382e172a275ab9",
+     "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:30:41Z"
+   "built_at": "2026-12-15T23:00:28Z"
   },
   {
    "id": "retention",
-   "eyebrow": "Customer retention · industry playbook",
-   "title": "The Retention Playbook",
-   "question": "When is a save offer worth what it costs?",
+   "eyebrow": "Experiment design · customer retention",
+   "title": "Testing a retention campaign before scaling it",
+   "question": "How do you test a retention campaign before rolling it out to every customer?",
+   "findings": [
+    "The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
+    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
+   ],
    "margins": [
     {
      "value": 35,
@@ -327,15 +338,17 @@
      "display": "$2,790"
     }
    },
+   "value_label": "Lifetime value of a kept customer (rounded)",
+   "table_caption": "Lifetime value of a kept customer (rounded), by monthly margin and monthly churn",
    "headline": {
     "value": 1660,
     "display": "$1,660"
    },
    "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
-   "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
+   "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
    "links": [
     {
-     "label": "Full playbook",
+     "label": "Archived write-up",
      "href": "/retention-playbook"
     }
    ],
@@ -360,13 +373,13 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-10T20:30:40Z"
+   "built_at": "2026-12-15T23:00:28Z"
   },
   {
    "id": "medicaid",
    "eyebrow": "Program evaluation · “Did it work?”",
    "title": "Medicaid expansion and uninsured rates",
-   "question": "Did states that expanded Medicaid see fewer uninsured residents?",
+   "question": "Did the uninsured rate among low-income adults fall more in states that expanded Medicaid than in states that did not?",
    "points": [
     {
      "t": -5,
@@ -475,9 +488,11 @@
      "display": "−15"
     }
    ],
-   "chart_note": "Change in the uninsured rate among low-income adults, in percentage points (pp), by year relative to expansion, with 95% intervals. Select a year for its estimate.",
-   "takeaway_label": "Takeaway, average over the years after expansion",
-   "takeaway": "Expansion lowered the uninsured rate among low-income adults by 7.2 percentage points (95% interval 4.6 to 9.7).",
+   "chart_note": "Change in the uninsured rate among low-income adults (19–64, under 138% of the poverty line), expansion states compared with comparison states, in percentage points (pp), by year relative to expansion, with 95% intervals. Below zero: fewer uninsured. Select a year for its estimate.",
+   "takeaway_label": "Takeaway",
+   "takeaway": "Uninsured rates among low-income adults fell by 7.2 percentage points more in expansion states than in comparison states (−7.2 points, 95% interval −9.7 to −4.6), averaged over the expansion year and the five years after.",
+   "design": "Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall, but the states that expanded in 2015 were already drifting, and dropping them leaves the result unchanged.",
+   "data_note": "Data: U.S. Census Bureau, American Community Survey 1-year microdata, 2009–2019; expansion dates from KFF.",
    "shows": "Difference-in-differences with staggered adoption.",
    "links": [
     {
@@ -488,20 +503,20 @@
    "source": [
     {
      "repository": "ThresholdDataSciences",
-     "ref": "e25db8a",
+     "ref": "7cc9fbc",
      "path": "content/data/medicaid-event-study.csv",
      "sha256": "14bb5f97507175fcbca9aeb650f9f4903a3208a22f7cf67b04a1c9119099dd65",
      "committed": true
     },
     {
      "repository": "ThresholdDataSciences",
-     "ref": "e25db8a",
+     "ref": "7cc9fbc",
      "path": "content/analysis/medicaid-expansion-uninsured.md",
-     "sha256": "d5946bea1fd522962b6ce71df4c81d9380d49267b266baa23d4b2f4a50fee948",
+     "sha256": "efd2115817d60aa2696f23b4f1c57b15b70676a0009fbcb7d63c8ecc2f6ea915",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:30:41Z"
+   "built_at": "2026-12-15T23:00:28Z"
   },
   {
    "id": "mlb",
@@ -542,12 +557,8 @@
      "share_display": "63.0%"
     }
    ],
-   "chart_note": {
-    "count": "League-seasons out of 54 where the proposed rules change the outcome.",
-    "share": "Share of the 54 league-seasons where the proposed rules change the outcome."
-   },
    "aria": "Of 54 league-seasons: playoff field changes in 5, byes move in 13, seeds change in 34",
-   "takeaway": "The .500 rule rarely binds; dropping automatic division berths changes far more.",
+   "takeaway": "With the two rules together, the playoff field changes in 5 of the 54 league-seasons; seeding changes far more often, in 34.",
    "takeaway_label": "So far",
    "shows": "Policy simulation on historical data (Lahman database).",
    "links": [],
@@ -557,13 +568,13 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-10T20:30:44Z"
+   "built_at": "2026-12-15T23:00:29Z"
   },
   {
    "id": "breach",
    "eyebrow": "Data engineering · dissertation",
    "title": "Breach disclosure research pipeline",
-   "question": "Turning public breach records into events a study can trust.",
+   "question": "Turning publicly reported breach notices, compiled in the licensed Privacy Rights Clearinghouse chronology, into events a study can trust.",
    "flow": [
     {
      "display": "1,054",
@@ -574,33 +585,32 @@
      "label": "distinct events"
     }
    ],
-   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. Breach notices from the Privacy Rights Clearinghouse chronology (licensed); its terms do not allow redistribution, so there is no public download.",
+   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The chronology's terms do not allow redistribution, so there is no public download.",
    "links": [],
    "source": [
     {
      "repository": "Website",
-     "ref": "c232ca5",
+     "ref": "e1dc54d",
      "path": "content/papers.yaml",
      "sha256": "63d30ad62e343ae14ad389b1cd971f284f6b20b2a533075879330b114ab64521",
      "committed": true
     }
    ],
-   "built_at": "2026-12-10T20:30:44Z"
+   "built_at": "2026-12-15T23:00:29Z"
   },
   {
    "id": "fiber",
    "eyebrow": "Working paper · 2026",
    "title": "Competition Without Discipline?",
    "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
-   "note": "Results appear here once the paper is submitted.",
-   "disclosure": "The author works for a US cable operator. Views are his own; no employer information was used.",
+   "note": "Status: in progress (December 2026).",
    "links": [],
    "source": [
     {
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-10T20:30:44Z"
+   "built_at": "2026-12-15T23:00:29Z"
   }
  ]
 }

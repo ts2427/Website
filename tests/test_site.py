@@ -69,6 +69,17 @@ class Structure(unittest.TestCase):
         self.assertEqual(body.count("scholar.google.com"), 1, "one Google Scholar link in the body")
         self.assertEqual(body.count('href="https://orcid.org'), 1, "one ORCID link in the body")
 
+    def test_home_facts(self):
+        """Review of 15 Dec 2026: location, degree wording, one FormSubmit sentence, APA author lists."""
+        html = read("index.html")
+        self.assertIn('<div class="contact-label">Location</div>\n            <div class="contact-value">Pensacola, Florida</div>',
+                      html)
+        self.assertIn("BAS, Business and Management (Organizational Administration)", html)
+        self.assertNotIn("BAS in Organizational Administration", html)
+        self.assertEqual(html.count("relayed by FormSubmit"), 1, "the footer's copy only")
+        self.assertIn("Spivey, T. D., &amp; McIlveene, T.", html)
+        self.assertIn("Batchelor, J. H., Spivey, T. D., &amp; McIlveene, T.", html)
+
     def test_blog_index_one_link_per_card(self):
         html = read("blog/index.html")
         for card in re.findall(r'<div class="post-card">(.*?)\n    </div>\n  ', html, re.S):
@@ -85,12 +96,16 @@ class Disclosure(unittest.TestCase):
 
     def test_employer_note_on_telecom_and_workplace_posts(self):
         flagged = {"gulf-coast-who-the-money-moves-through", "what-the-broadband-labels-revealed",
-                   "the-dashboard-is-green"}
+                   "the-dashboard-is-green", "say-something-vs-build-something", "the-faster-is-better-assumption",
+                   "wanted-the-best-counterexample", "why-threshold-effects"}
         for p in (ROOT / "blog").glob("*.html"):
             if p.name == "index.html":
                 continue
             self.assertEqual(self.EMPLOYER_NOTE in p.read_text(encoding="utf-8"), p.stem in flagged, p.name)
-        self.assertIn(self.EMPLOYER_NOTE, read("portfolio.html"), "fiber paper card")
+        pf = read("portfolio.html")
+        self.assertIn(f'<p class="pf-foot">Each project lists its sources and licences on its own page. '
+                      f'{self.EMPLOYER_NOTE}</p>', pf, "page-level, not on the fiber card")
+        self.assertEqual(pf.count(self.EMPLOYER_NOTE), 1)
 
     def test_privacy_link_in_every_footer(self):
         for rel in PAGES:
@@ -137,15 +152,68 @@ class Disclosure(unittest.TestCase):
 
 
 
+class Essays(unittest.TestCase):
+    """The series copies follow the consulting site's 14 Dec edits and the owner's decisions of 15 Dec 2026."""
+    POSTS = sorted(p for p in (ROOT / "blog").glob("*.html") if p.name != "index.html")
+
+    def test_no_carrier_names_closing_prompts_or_old_tag(self):
+        banned = (r"(?i)comcast|at&amp;t|\bat&t|\bsonic\b|google fiber|millry|ardmore|the only kind|"
+                  r"curious what others|genuine rethink|love to hear about it|what was the metric|"
+                  r"largest broadband investment in american history|natural experiment")
+        for p in self.POSTS + [ROOT / "blog" / "index.html", ROOT / "blog" / "feed.xml"]:
+            text = p.read_text(encoding="utf-8")
+            self.assertNotRegex(text, banned, p.name)
+            self.assertNotIn("AI Governance", text, p.name)   # tag renamed (P5); "AI governance" as a topic stays
+        self.assertIn('<span class="tag">Technology Governance</span>', read("blog/index.html"))
+
+    def test_source_lines_and_canonicals(self):
+        for p in self.POSTS:
+            html = p.read_text(encoding="utf-8")
+            canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+            self.assertIn(f'<meta property="og:url" content="{canonical}" />', html, p.name)
+            if p.stem == "why-threshold-effects":
+                continue
+            line = re.search(r'<p class="source-line"><em>(.*?)</em></p>', html).group(1)
+            self.assertIn("in the Threshold Effects series. First published on LinkedIn, ", line, p.name)
+            if "thresholddatasciences.com" in canonical:
+                self.assertIn(f'; the maintained version is at <a href="{canonical}">Threshold Data Sciences</a>.',
+                              line, p.name)
+        # No. 001 is a draft on the firm site: this copy is canonical and points nowhere else
+        self.assertIn('<link rel="canonical" href="https://timothydspivey.com/blog/the-faster-is-better-assumption.html" />',
+                      read("blog/the-faster-is-better-assumption.html"))
+
+    def test_years_wording_and_sources(self):
+        for p in self.POSTS:
+            text = " ".join(p.read_text(encoding="utf-8").split())
+            for m in re.finditer(r"(\d+|twenty) years", text):
+                self.assertIn("more than 15 years in telecom operations", text[m.start() - 10:m.end() + 25], p.name)
+        sox = read("blog/a-fair-fight-with-sox-404.html")
+        self.assertIn("<h2>Sources</h2>", sox)
+        self.assertIn("Accounting Horizons, 28(3), 627–671.", sox)
+        self.assertIn('rel="noopener"', read("blog/why-threshold-effects.html"))
+        self.assertNotRegex(read("blog/why-threshold-effects.html"), r'target="_blank"(?! rel="noopener")')
+        gulf = " ".join(read("blog/gulf-coast-who-the-money-moves-through.html").split())
+        self.assertIn("The largest awards went to national providers.", gulf)
+        self.assertIn("smaller rural telephone companies also won awards of $3.2 million to $9.4 million", gulf)
+        self.assertNotRegex(gulf, r"157|\$93", "no per-carrier amounts (Tim, 15 Dec)")
+        self.assertIn("is about to start putting fiber in the ground", gulf)
+        labels = " ".join(read("blog/what-the-broadband-labels-revealed.html").split())
+        self.assertIn("belonged to a small regional ISP, one of the smallest providers in the sample, tied with a "
+                      "fiber provider.", labels)
+        self.assertIn("That looks more like capacity than size, though 35 labels can't separate the two.", labels)
+        self.assertIn("An essay series", read("blog/index.html"))
+
+
 class SearchAndSharing(unittest.TestCase):
     def test_sitemap_has_lastmod_everywhere(self):
         sm = read("sitemap.xml")
         urls = re.findall(r"<url>(.*?)</url>", sm)
-        self.assertGreaterEqual(len(urls), 6)
+        self.assertGreaterEqual(len(urls), 5)
         for u in urls:
             self.assertRegex(u, r"<lastmod>\d{4}-\d\d-\d\d</lastmod>", u)
-        for path in ("/", "/retention-playbook", "/portfolio", "/privacy", "/blog/"):
+        for path in ("/", "/portfolio", "/privacy", "/blog/"):
             self.assertIn(f"<loc>https://timothydspivey.com{path}</loc>", sm)
+        self.assertNotIn("retention-playbook", sm, "the archived playbook pages are not in the sitemap")
 
     def test_share_cards(self):
         home, pf = read("index.html"), read("portfolio.html")
@@ -161,7 +229,9 @@ class SearchAndSharing(unittest.TestCase):
 
     def test_home_links_and_identity(self):
         home = read("index.html")
-        self.assertNotIn('href="retention-playbook.html"', home)
+        self.assertNotIn("retention-playbook", home, "the archived playbook is promoted only by its portfolio card")
+        self.assertNotIn("which customers to retain", home)
+        self.assertNotIn("Customer retention analytics", home)
         self.assertIn("University of South Alabama", re.search(r"<title>(.*?)</title>", home).group(1))
         self.assertIn("University of South Alabama", re.search(r'<meta name="description" content="([^"]*)"', home).group(1))
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
@@ -169,11 +239,112 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn("https://github.com/ts2427", ld)
         self.assertNotIn("ssrn.com", ld)
 
+    def test_titles_and_descriptions_fit(self):
+        """Review of 15 Dec 2026: descriptions 160 characters or fewer; the home title about 60."""
+        for rel in PAGES:
+            if rel == "retention-playbook.html":       # the playbook repository owns its wording
+                continue
+            desc = html_lib.unescape(re.search(r'<meta name="description" content="([^"]*)"', read(rel)).group(1))
+            self.assertLessEqual(len(desc), 160, rel)
+        title = re.search(r"<title>(.*?)</title>", read("index.html")).group(1)
+        self.assertLessEqual(len(title), 62, title)
+
+    def test_one_research_identity(self):
+        home = read("index.html")
+        statement = ("I study how the public data behind regulatory research is built, and how fixing it changes what "
+                     "we conclude about disclosure rules and the markets they govern.")
+        self.assertIn(f'<p class="hero-statement">{statement}</p>', home)
+        about = home[home.index('<section id="about">'):home.index('<section id="dissertation">')]
+        first = re.search(r"<p>(.*?)</p>", about).group(1)
+        self.assertIn("He studies how the public data behind regulatory research is built", first)
+        self.assertIn("Breach disclosure is the core of that work", about)
+        self.assertIn('<h3 class="stream-title">Other work: security culture and IT governance</h3>', home)
+
+    def test_shared_head(self):
+        """Review of 15 Dec 2026: every subpage shares og:site_name, a share image and a Twitter card."""
+        subpages = [r for r in PAGES if r not in ("index.html", "retention-playbook.html")] + ["404.html", "thanks.html"]
+        for rel in subpages + ["index.html"]:
+            html = read(rel)
+            self.assertIn('<meta property="og:site_name" content="Timothy D. Spivey" />', html, rel)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image" />', html, rel)
+            self.assertRegex(html, r'<meta property="og:image" content="https://timothydspivey\.com/static/[a-z-]+\.png" />')
+            self.assertIn('<link rel="icon" href="/favicon.ico" sizes="any" />', html, rel)
+        self.assertIn('<meta property="og:type" content="website" />', read("blog/index.html"))
+        for rel in ("404.html", "thanks.html"):
+            self.assertNotIn('rel="canonical"', read(rel), f"{rel} is noindex: no canonical")
+        ico = (ROOT / "favicon.ico").read_bytes()
+        self.assertEqual(ico[:4], b"\x00\x00\x01\x00", "favicon.ico is an icon file")
+        self.assertTrue((ROOT / "headshot.jpg").is_file(), "the Person JSON-LD image")
+
+    def test_blogposting_json_ld_on_self_canonical_posts(self):
+        import json
+        for p in sorted((ROOT / "blog").glob("*.html")):
+            if p.name == "index.html":
+                continue
+            html = p.read_text(encoding="utf-8")
+            canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+            ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            if canonical.startswith("https://timothydspivey.com/"):
+                data = json.loads(ld.group(1))
+                self.assertEqual(data["@type"], "BlogPosting", p.name)
+                self.assertEqual(data["author"]["@id"], "https://timothydspivey.com/#person")
+                self.assertRegex(data["datePublished"], r"^\d{4}-\d\d-\d\d$")
+            else:
+                self.assertIsNone(ld, p.name)
+
+    def test_pages_excludes_sources(self):
+        """Pages builds with Jekyll; _config.yml keeps the sources out of the published site (15 Dec 2026)."""
+        import yaml
+        cfg = yaml.safe_load(read("_config.yml"))
+        for path in ("content", "docs", "tools", "scripts", "site.py"):
+            self.assertIn(path, cfg["exclude"])
+        for rel in PAGES + ["404.html", "thanks.html"]:
+            self.assertNotRegex(read(rel), r'(href|src)="/?(content|docs|tools|scripts|tests)/|(href|src)="/?site\.py"', rel)
+
+    def test_school_logos(self):
+        """About card: USA and PSC logos from the official brand files, served locally (15 Dec 2026)."""
+        for name in ("usa-logo-56h.png", "usa-logo-112h.png", "psc-logo-56h.png", "psc-logo-112h.png"):
+            data = (ROOT / "static" / "img" / name).read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", name)
+            self.assertEqual(int.from_bytes(data[20:24], "big"), 112 if "112h" in name else 56, f"{name} height")
+        home = read("index.html")
+        for key, alt in (("usa", "University of South Alabama"), ("psc", "Pensacola State College")):
+            img = re.search(rf'<img src="/?static/img/{key}-logo-56h\.png"[^>]*>', home)
+            self.assertIsNotNone(img, key)
+            tag = img.group(0)
+            self.assertIn(f'srcset="static/img/{key}-logo-112h.png 2x"', tag)
+            self.assertIn(f'alt="{alt}"', tag)
+            self.assertRegex(tag, r'width="\d+" height="56"')
+            self.assertNotIn("target=", home[home.rindex("<a ", 0, img.start()):img.start()])
+        css = home[home.index("<style>"):home.index("</style>")]
+        rules = re.findall(r"\.school-logo[^{]*\{([^}]*)\}", css)
+        self.assertTrue(rules)
+        for r in rules:
+            self.assertNotRegex(r, r"filter|opacity", "brand rules: no effects on the logos")
+
+    def test_no_hotlinked_wikimedia_images(self):
+        for rel in PAGES + ["404.html", "thanks.html", "threshold/index.html"]:
+            self.assertNotRegex(read(rel), r'(?i)(src|srcset|content)="[^"]*(wikipedia|wikimedia)\.org', rel)
+
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):
             self.assertIn(f'<meta name="{name}"', pb)
-        self.assertEqual(pb.count('"@id": "https://timothydspivey.com/#person"'), 2, "article author and dataset creator")
+        self.assertEqual(pb.count('"@id": "https://timothydspivey.com/#person"'), 1, "article author")
+
+    def test_playbook_is_an_archive(self):
+        """Owner decision P1 (15 Dec 2026): noindex,follow, an archive banner, no Dataset node, one version line."""
+        for rel in ("retention-playbook.html", "retention-playbook-v1.html"):
+            self.assertIn('<meta name="robots" content="noindex,follow">', read(rel), rel)
+        pb = read("retention-playbook.html")
+        self.assertIn("Archived research demonstration (December 2026). Kept for reference; not maintained.", pb)
+        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', pb, re.S).group(1)
+        self.assertNotIn('"Dataset"', ld)
+        self.assertIn('"ScholarlyArticle"', ld)
+        self.assertNotIn('class="draft"', pb)
+        self.assertEqual(pb.count('data-r="config.release.current"'), 1, "the version bar is gone (byline and closing keep it)")
+        pf = read("portfolio.html")
+        self.assertIn('<a href="/retention-playbook">Archived write-up</a>', pf)
 
 
 

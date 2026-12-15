@@ -150,10 +150,6 @@ KIND_LABELS = {
 # Optional "Related" link under a research stream.
 STREAM_RELATED = {
     "broadband": [
-        {"text": ("Related: a pre-registered retention playbook for broadband operators, "
-                  "built on real public churn data."),
-         "label": "Open the playbook",
-         "href": "retention-playbook"},
         {"text": ("Related: an open, versioned dataset of cell-site outages in Gulf Coast "
                   "hurricanes and tropical storms, 2017\u20132026."),
          "label": "See it in the portfolio",
@@ -163,7 +159,7 @@ STREAM_RELATED = {
 STREAMS = [
     ("disclosure", "Mandatory disclosure and markets"),
     ("broadband", "Competition and regulation in broadband"),
-    ("security_culture", "Security culture and IT governance"),
+    ("security_culture", "Other work: security culture and IT governance"),
 ]
 
 
@@ -175,7 +171,7 @@ def _authors_line(authors):
         return "Sole author"
     if len(authors) <= 1:
         return "".join(authors)
-    return ", ".join(authors[:-1]) + (", & " if len(authors) > 2 else " & ") + authors[-1]
+    return ", ".join(authors[:-1]) + ", & " + authors[-1]
 
 
 def _paper_view(p):
@@ -296,11 +292,16 @@ _pos_title = clean(POSITION["title"])
 _pos_school = clean(POSITION["school"])
 _pos_dept = clean(POSITION["department"])
 
+# The About section opens with the hero's idea (RESEARCH_STATEMENT), in the third person.
+_BIO_IDEA = ("He studies how the public data behind regulatory research is built, and how fixing it "
+             "changes what we conclude about disclosure rules and the markets they govern.")
+
 DEGREE_WORDING = {
     "candidate": {
         "name_suffix": "",
         "short_title": ("PhD candidate in Business Administration (Business Analytics), "
                         "University of South Alabama"),
+        "head_title": "PhD candidate, University of South Alabama",
         "job_title": "PhD Candidate",
         "hero_line": ("PhD candidate in Business Administration (Business Analytics), "
                       "University of South Alabama · Mitchell College of Business"),
@@ -310,8 +311,7 @@ DEGREE_WORDING = {
                    "University of South Alabama"),
         "bio_first": (
             "Timothy D. Spivey is a PhD candidate in Business Administration "
-            "(Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure "
-            "timing actually does — to markets, to organizations, and to boards."),
+            "(Business Analytics) at the University of South Alabama. " + _BIO_IDEA),
     },
     "defended": {
         # Between the defense (January 2027) and conferral (May 2027): still a candidate. Nothing here
@@ -319,6 +319,7 @@ DEGREE_WORDING = {
         "name_suffix": "",
         "short_title": ("PhD candidate in Business Administration (Business Analytics), "
                         "University of South Alabama"),
+        "head_title": "PhD candidate, University of South Alabama",
         "job_title": "PhD Candidate",
         "hero_line": ("PhD candidate in Business Administration (Business Analytics), "
                       "University of South Alabama · Dissertation defended January 2027; "
@@ -331,13 +332,13 @@ DEGREE_WORDING = {
         "bio_first": (
             "Timothy D. Spivey is a PhD candidate in Business Administration "
             "(Business Analytics) at the University of South Alabama, where he defended "
-            "his dissertation in January 2027. It examines what mandatory breach disclosure "
-            "timing actually does — to markets, to organizations, and to boards."),
+            "his dissertation in January 2027. " + _BIO_IDEA),
     },
     "conferred": {
         "name_suffix": ", PhD",
         "short_title": ("PhD in Business Administration (Business Analytics), "
                         "University of South Alabama"),
+        "head_title": "PhD, University of South Alabama",
         "job_title": "Adjunct Instructor",
         "hero_line": ("PhD in Business Administration (Business Analytics), "
                       "University of South Alabama (2027)"),
@@ -347,13 +348,12 @@ DEGREE_WORDING = {
                    "University of South Alabama"),
         "bio_first": (
             "Timothy D. Spivey holds a PhD in Business Administration (Business "
-            "Analytics) from the University of South Alabama. His dissertation examines "
-            "what mandatory breach disclosure timing actually does — to markets, to "
-            "organizations, and to boards."),
+            "Analytics) from the University of South Alabama. " + _BIO_IDEA),
     },
     "faculty": {
         "name_suffix": ", PhD",
         "short_title": _pos_title or "PhD in Business Administration (Business Analytics)",
+        "head_title": ", ".join(x for x in (_pos_title, _pos_school) if x) or "PhD, Business Analytics",
         "job_title": _pos_title,
         "hero_line": " · ".join(x for x in (_pos_title, _pos_dept, _pos_school) if x),
         "defense_line": "",
@@ -361,9 +361,7 @@ DEGREE_WORDING = {
         "footer": ", ".join(x for x in (_pos_title, _pos_school) if x),
         "bio_first": (
             "Timothy D. Spivey holds a PhD in Business Administration (Business "
-            "Analytics) from the University of South Alabama. His dissertation examines "
-            "what mandatory breach disclosure timing actually does — to markets, to "
-            "organizations, and to boards."),
+            "Analytics) from the University of South Alabama. " + _BIO_IDEA),
     },
 }
 DEGREE = DEGREE_WORDING[DEGREE_STAGE]
@@ -377,6 +375,8 @@ SITE = {
     # Nav logo; gains ", PhD" once the degree is conferred.
     "display_name": "Timothy D. Spivey" + DEGREE["name_suffix"],
     "title": DEGREE["short_title"],
+    # The home page <title> (about 60 characters).
+    "head_title": DEGREE["head_title"],
     "hero_line": DEGREE["hero_line"],
     "defense_line": DEGREE["defense_line"],
     "research_statement": RESEARCH_STATEMENT,
@@ -389,13 +389,14 @@ SITE = {
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
                       "employer information was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
+    # From the hero sentence, 160 characters or fewer.
     "meta_description": (
-        "Timothy D. Spivey, PhD candidate in Business Administration (Business "
-        "Analytics) at the University of South Alabama, studies mandatory breach "
-        "disclosure, competition in broadband markets, and IT governance."
+        "Timothy D. Spivey (University of South Alabama) studies how public data "
+        "behind regulatory research is built, and what fixing it changes about "
+        "disclosure rules."
     ),
     "email": "tspivey@pensacolastate.edu",
-    "location_lines": ["Pensacola State College", "Pensacola, Florida"],
+    "location_lines": ["Pensacola, Florida"],
     "cv_url": "timothy-spivey-cv.pdf",
     "links": {
         "linkedin": "https://www.linkedin.com/in/tispivey/",
@@ -433,6 +434,15 @@ ABOUT_CARD = {
                else _pos_school),
     "secondary_role": ("Adjunct Instructor · Pensacola State College"
                        if DEGREE_STAGE != "faculty" else ""),
+    # Official brand files, served from this site (never hotlinked), resized only: scripts/make_logo_copies.py makes
+    # the 1x (56 px) and 2x (112 px) copies from static/img/*-logo-horizontal.png. Shown on the card's white
+    # background with no CSS filter or opacity (both schools' brand rules).
+    "school_logos": [
+        {"src": "static/img/usa-logo-56h.png", "src2x": "static/img/usa-logo-112h.png", "width": 271, "height": 56,
+         "alt": "University of South Alabama", "href": "https://www.southalabama.edu/colleges/mcob/"},
+        {"src": "static/img/psc-logo-56h.png", "src2x": "static/img/psc-logo-112h.png", "width": 231, "height": 56,
+         "alt": "Pensacola State College", "href": "https://www.pensacolastate.edu/"},
+    ],
 }
 
 ABOUT = {
@@ -440,7 +450,9 @@ ABOUT = {
     "paragraphs": [
         DEGREE["bio_first"],
 
-        "The question is not whether disclosure matters. It is whether mandating "
+        "Breach disclosure is the core of that work: the dissertation examines what "
+        "mandatory breach disclosure timing actually does — to markets, to "
+        "organizations, and to boards. The question is not whether disclosure matters. It is whether mandating "
         "when a firm discloses produces the benefit regulators assumed it would, "
         "and whether the public data used to answer that question can support "
         "the answer. The empirical design compares breaches at carriers subject "
@@ -448,14 +460,11 @@ ABOUT = {
         "public firms, using breach notices from the Privacy Rights Clearinghouse "
         "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
 
-        "Across all of it, he studies what public disclosure rules actually "
-        "produce, and builds open datasets to test it. His broader work follows "
-        "two lines. One examines security culture: whether "
-        "fear-based policies, rigid IT controls and workplace surveillance create "
-        "the risks they are meant to prevent. The other extends into telecom "
-        "markets: how competition from fiber and fixed wireless shapes cable "
-        "incumbents’ service and networks, and how operators should decide which "
-        "customers to retain.",
+        "The second line is broadband: how competition from fiber and fixed "
+        "wireless shapes cable incumbents’ service and networks, with an open "
+        "dataset of cell-site outages in Gulf Coast storms. Other work examines "
+        "security culture: whether fear-based policies, rigid IT controls and "
+        "workplace surveillance create the risks they are meant to prevent.",
 
         "Outside the dissertation, he supervises management information systems at "
         "a US cable operator and teaches Introduction to Entrepreneurship and "
@@ -467,8 +476,8 @@ ABOUT = {
         "the ones practitioners recognize.",
 
         "He holds an MBA in Business Analytics from the University of West Florida "
-        "and a BAS in Organizational Administration from Pensacola State College — "
-        "where he now teaches.",
+        "and a BAS, Business and Management (Organizational Administration), from "
+        "Pensacola State College — where he now teaches.",
     ],
     # Fallback if headshot.jpg is ever removed — the local file wins when present.
     "portrait": ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
@@ -491,9 +500,9 @@ ABOUT = {
 
 RESEARCH = {
     "intro": (
-        "Three lines of empirical work: mandatory disclosure and markets, "
-        "competition and regulation in broadband, and security culture and IT "
-        "governance."
+        "Two lines of empirical work: mandatory disclosure and markets, the core, "
+        "and competition and regulation in broadband. Other work covers security "
+        "culture and IT governance."
     ),
 }
 
@@ -531,13 +540,14 @@ BLOG = {
     "name": "Threshold Effects",
     "label": "Essays & Research Notes",
     "tagline": ("Rules change what organizations are required to do. They "
-                "rarely change what they are. A research series on the "
+                "rarely change what they are. An essay series on the "
                 "gap between the two — regulation, disclosure, governance, and "
                 "the organizational capacity that actually decides outcomes."),
+    # Same idea as the tagline, within 160 characters.
     "meta_description": (
-        "Threshold Effects — essays and research notes by Timothy D. Spivey on "
-        "mandatory breach disclosure, cybersecurity governance, and the practice "
-        "of data science."
+        "Threshold Effects, essays by Timothy D. Spivey: rules change what "
+        "organizations must do, rarely what they are. On regulation, disclosure "
+        "and governance."
     ),
 }
 
@@ -549,6 +559,9 @@ BLOG = {
 POSTS = [
     {
         "slug": "why-threshold-effects",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "The name comes from econometrics: a relationship that changes character once a variable crosses a critical value. It also describes what this blog is about.",
+        "employer_note": True,
         "title": "Why “Threshold Effects”",
         "date": "2026-08-25",
         "tags": ["Meta"],
@@ -571,7 +584,7 @@ answer so far is that the interesting action is almost never in the average.
 It is at the thresholds.</p>
 
 <p>The name is also, admittedly, an echo of
-<a href="https://thresholddatasciences.com" target="_blank">Threshold Data
+<a href="https://thresholddatasciences.com" target="_blank" rel="noopener">Threshold Data
 Sciences</a>, my separate consulting practice.
 The pun was sitting right there.</p>
 
@@ -580,8 +593,8 @@ The pun was sitting right there.</p>
 <p>Research notes as the dissertation moves toward defense — methods,
 measurement decisions, and the occasional dead end, because dead ends are data
 too. Commentary on disclosure regulation as it keeps evolving. Notes from
-teaching entrepreneurship, and from more than 15
-years of telecom operations that keep the empirical questions honest.</p>
+teaching entrepreneurship, and from more than 15 years in telecom operations
+that keep the empirical questions honest.</p>
 
 <p>The cadence will be honest rather than ambitious: I will write when I have
 something worth saying, and not otherwise. If that suits you, there is an
@@ -594,36 +607,38 @@ something worth saying, and not otherwise. If that suits you, there is an
     # ------------------------------------------------------------------
     {
         "slug": "the-faster-is-better-assumption",
-        # Editor's note shown above the archived body; body and summary unchanged.
-        "note": ("Update, November 2026: The 1,054 figure counts public breach "
-                 "records, which resolve to 489 distinct breach events. The "
-                 "analysis has since been revised, and final results will be "
-                 "reported with the dissertation. Updated 10 December 2026: the "
-                 "counts and the number of ISACA Journal articles are corrected, "
-                 "and the paragraph on findings now points to the current results."),
+        "employer_note": True,
+        # One dated editor's note above the body (it replaces the November and 10 December notes).
+        "note": ("Updated 15 December 2026: The 1,054 figure counts public breach "
+                 "records, which resolve to 489 distinct breach events. The analysis "
+                 "has since been revised. This post first said faster disclosure "
+                 "brought costs without the regulatory payoff; it now says what the "
+                 "revised analysis found about the timing measure itself, as in the "
+                 "abstract of the dissertation's first essay. The counts and the number "
+                 "of ISACA Journal articles were corrected earlier."),
         "title": "The Faster-Is-Better Assumption",
         "date": "2026-07-20",
+        "updated": "2026-12-15",
         "tags": ["Mandatory Disclosure", "Cybersecurity", "Research"],
-        "summary": ("The assumption behind mandatory breach disclosure timing "
-                    "is that faster equals better. Across 1,054 breach records "
-                    "(489 distinct events) and three empirical channels, that assumption doesn't "
-                    "hold up well."),
+        "summary": ("Breach disclosure deadlines assume faster is better. "
+                    "Rebuilding 1,054 breach records into 489 events shows the "
+                    "standard timing measure cannot test it."),
         "body": """
 <p>The assumption behind mandatory breach disclosure timing is that faster =
 better. Markets get cleaner signals. Firms recover faster. Uncertainty
 drops.</p>
 
-<p>I've been testing that assumption for a while now. It doesn't hold up
-well.</p>
+<p>I've been testing that assumption for a while now. The first thing the
+test turned up was a measurement problem.</p>
 
-<p>Using event study methodology across 1,054 breach records (489 distinct
-events), with the FCC's
-2007 disclosure rule as a natural experiment, my research traces what
-regulatory timing actually does to pricing efficiency, post-disclosure
-uncertainty, and governance structures. The revised analysis, with records
-deduplicated into events and regulatory status taken from FCC filings, changes
-several of the original conclusions; the current results are in the three
-essay abstracts on the <a href="/#dissertation">Research page</a>.</p>
+<p>Public breach databases record notifications, not incidents. Rebuilt as
+events, 1,054 breach records resolve to 489 distinct breaches. Most breaches
+coded as "fast" carry a filing date in place of a breach date, so the standard
+timing measure cannot test whether faster disclosure matters. In the rebuilt
+data, comparing breaches at carriers under the FCC's 2007 breach rule with
+breaches at other public firms, neither regulatory status nor disclosure timing
+is associated with the 30-day market reaction. The current results are in the
+<a href="/#dissertation">dissertation abstracts</a>.</p>
 
 <p>That thread connects back to earlier work during my MBA on the cable and
 telecom industry, where the same gap kept showing up between policy intent and
@@ -632,16 +647,14 @@ market reality.</p>
 <p>Two ISACA Journal articles and more than 15 years in telecom operations
 underneath all of it.</p>
 
-<p>Still a lot of work left on this. If any of it connects with work you're
-doing, I'd love to hear about it.</p>
+<p>Still a lot of work left on this.</p>
 
-<hr />
-<p><em>No. 001 in the Threshold Effects series. First published on LinkedIn,
-July 20, 2026.</em></p>
 """,
     },
     {
         "slug": "cover-yourself-8-ks",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "When the SEC required four-business-day incident disclosure, firms filed “cover yourself 8-Ks.” Organizations respond to regulatory incentives, not intent.",
         "title": "Cover-Yourself 8-Ks",
         "date": "2026-07-22",
         "tags": ["Mandatory Disclosure", "Regulatory Policy", "Cybersecurity"],
@@ -682,16 +695,19 @@ it?</p>
 
 <p>We're not great at answering that second question yet.</p>
 
-<hr />
-<p><em>No. 002 in the Threshold Effects series. First published on LinkedIn,
-July 22, 2026.</em></p>
 """,
     },
     {
         "slug": "paper-trails-and-shadow-ai",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Only 37% of compliance leaders can measure whether their programs work, and half the U.S. workforce uses AI at work without knowing if it's allowed.",
+        "sources": [
+            {"name": "ISACA 2026 AI Pulse Poll (3,400 digital trust professionals)", "publisher": "ISACA"},
+            {"name": "Trust, Attitudes and Use of AI \u2014 Global Study 2025", "publisher": "KPMG"},
+        ],
         "title": "Paper Trails and Shadow AI",
         "date": "2026-07-27",
-        "tags": ["AI Governance", "Shadow AI", "Compliance"],
+        "tags": ["Technology Governance", "Shadow AI", "Compliance"],
         "summary": ("Only 37% of compliance leaders can measure whether their "
                     "programs work — and half the U.S. workforce is using AI "
                     "at work without knowing if it's allowed. Why did we "
@@ -714,8 +730,6 @@ to govern exists in the first place?</p>
 
 <p>Most of the time, they don't. And a rule written without that understanding
 doesn't change behavior — it just creates a paper trail.</p>
-
-<p>Curious what others are seeing on the ground.</p>
 
 <p>ISACA's 2026 AI Pulse Poll surveyed 3,400 digital trust professionals and
 found that 90% believe employees at their organizations are using AI tools.
@@ -753,27 +767,32 @@ AI is following the same road at a much faster speed.</p>
 have. It's why did we think a document was going to govern a behavior in the
 first place.</p>
 
-<hr />
-<p><em>No. 003 in the Threshold Effects series. First published on LinkedIn,
-July 27, 2026.</em></p>
 """,
     },
     {
         "slug": "shadow-it-was-the-rehearsal",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Shadow IT persisted because unsanctioned tools solved real problems faster than approved ones. AI governance is replaying it, in months instead of years.",
+        "sources": [
+            {"name": ("Navigating the Shadows: A Comprehensive Framework for Anticipating, Identifying, and "
+                      "Managing Shadow IT in Organizations"),
+             "publisher": "ISACA Journal, vol. 6", "date": 2024,
+             "url": "https://www.isaca.org/resources/isaca-journal/issues/2024/volume-6/navigating-the-shadows"},
+        ],
         "title": "Shadow IT Was the Rehearsal",
         "date": "2026-07-29",
-        "tags": ["Shadow IT", "AI Governance", "ISACA"],
+        "tags": ["Shadow IT", "Technology Governance", "ISACA"],
         "summary": ("Shadow IT persisted because unsanctioned tools solved "
                     "real problems faster than approved ones. AI governance "
                     "is replaying the same dynamic — in months instead of "
                     "years."),
         "body": """
-<p>In 2024 I published a piece in the ISACA Journal on shadow IT governance —
+<p>In 2024, T. McIlveene and I published a piece in the ISACA Journal on shadow IT governance —
 specifically how and why employees adopt unauthorized technology outside of
 sanctioned IT channels, and what that means for organizational security
 culture.</p>
 
-<p>The core finding wasn't surprising in hindsight: employees don't adopt
+<p>The core argument wasn't surprising in hindsight: employees don't adopt
 shadow IT because they're trying to create risk. They adopt it because the
 unsanctioned tools solve a real problem faster than the approved ones do. The
 productivity gain is immediate and personal. The governance risk is diffuse
@@ -797,13 +816,27 @@ organization.</p>
 <p>A policy document didn't solve shadow IT. It's not going to solve this
 either.</p>
 
-<hr />
-<p><em>No. 004 in the Threshold Effects series. First published on LinkedIn,
-July 29, 2026.</em></p>
 """,
     },
     {
         "slug": "three-rules-same-outcome",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "AI governance, compliance programs, mandatory disclosure: three rules, same outcome. The rule changes what organizations must do, rarely what they are.",
+        "sources": [
+            {"name": "Doshi, Dowell & Toffel (2013), How firms respond to mandatory information disclosure",
+             "publisher": "Strategic Management Journal",
+             "url": "https://sms.onlinelibrary.wiley.com/doi/abs/10.1002/smj.2055"},
+            {"name": "Doshi, Dowell & Toffel \u2014 free working paper version", "publisher": "Harvard Business School",
+             "url": "https://www.hbs.edu/ris/Publication%20Files/12-001_0ea15705-512a-49eb-aae3-451e27e4ba28.pdf"},
+            {"name": "Haapam\u00e4ki & Sihvonen (2026), cybersecurity disclosures under the SEC 10-K requirement",
+             "publisher": "International Journal of Accounting Information Systems",
+             "url": "https://www.sciencedirect.com/science/article/pii/S1467089526000059"},
+            {"name": "Haapam\u00e4ki & Sihvonen \u2014 free full text", "publisher": "University of Vaasa (Osuva)",
+             "url": ("https://osuva.uwasa.fi/server/api/core/bitstreams/"
+                     "dffcef7c-7d76-4df1-9338-5947aa52a495/content")},
+            {"name": "Corporate Enforcement and Voluntary Self-Disclosure Policy (justice.gov)",
+             "publisher": "U.S. Department of Justice, Criminal Division"},
+        ],
         "title": "Three Rules, Same Outcome",
         "date": "2026-08-03",
         "tags": ["Regulatory Policy", "Mandatory Disclosure",
@@ -813,7 +846,7 @@ July 29, 2026.</em></p>
                     "The rule changes what organizations are required to do. "
                     "It rarely changes what they are."),
         "body": """
-<p>In my series over the past three weeks, the same pattern has shown up in
+<p>In Nos. 002 to 004 of this series, the same pattern has shown up in
 three different places.</p>
 
 <p>AI governance: ISACA found that 90% of organizations believe employees are
@@ -860,13 +893,11 @@ required to do. It rarely changes what they are.</p>
 that were already going to do it, do it. The ones that weren't, don't. The
 rule itself changes very little.</p>
 
-<hr />
-<p><em>No. 005 in the Threshold Effects series. First published on LinkedIn,
-August 3, 2026.</em></p>
 """,
     },
     {
         "slug": "wanted-the-best-counterexample",
+        "employer_note": True,
         "title": "Wanted: The Best Counterexample",
         "date": "2026-08-05",
         "tags": ["Regulatory Policy", "Organizational Behavior"],
@@ -874,9 +905,9 @@ August 3, 2026.</em></p>
                     "best counterexample. So: what's the strongest case of a "
                     "rule that actually changed what organizations are?"),
         "body": """
-<p>On Monday I made an argument: rules change what organizations are required
+<p>In No. 005 I made an argument: rules change what organizations are required
 to do, but rarely change what they are. The research I cited backs it. So does
-most of what I've seen in more than 15 years of operations.</p>
+most of what I've seen in more than 15 years in telecom operations.</p>
 
 <p>But the honest version of that argument has to survive its best
 counterexample — and I'd rather go looking for it than wait for it to find
@@ -892,29 +923,34 @@ Something in your industry I've never heard of?</p>
 
 <p>I have a candidate or two of my own, but I'm more interested in yours.</p>
 
-<p>Best counterexample gets a genuine rethink in a future post.</p>
 
-<hr />
-<p><em>No. 006 in the Threshold Effects series. First published on LinkedIn,
-August 5, 2026.</em></p>
 """,
     },
     {
         "slug": "what-the-broadband-labels-revealed",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "The FCC's broadband labels were identical for all 35 ISPs a 2025 study scored. What the mandate produced depended on what each ISP already was.",
         "employer_note": True,
+        "sources": [
+            {"name": "Obar & Chen (2025), broadband label compliance study, York University",
+             "publisher": ("TPRC conference paper (SSRN) \u2014 conference proceedings, not a peer-reviewed journal "
+                           "publication")},
+            {"name": "Ettredge et al., disclosure compliance and governance", "publisher": "Review of Accounting Studies"},
+            {"name": "Trebbi et al., economies of scale in regulatory compliance"},
+        ],
         "title": "What the Broadband Labels Revealed",
         "date": "2026-08-10",
         "tags": ["Telecom", "FCC", "Mandatory Disclosure"],
-        "summary": ("The FCC's broadband label mandate was identical for all "
-                    "35 ISPs a 2025 study scored. What it produced depended "
-                    "on what each organization already was."),
+        "summary": ("The FCC's broadband nutrition labels were identical for all "
+                    "35 ISPs a 2025 study scored. What the mandate produced depended "
+                    "entirely on what each organization already was."),
         "body": """
 <p>In 2021, Congress mandated "broadband nutrition labels" — standardized
 disclosures of pricing, fees, and speeds, modeled on FDA food labels. The FCC
 adopted the rules in November 2022. Unanimously. Full compliance was required
 by October 2024.</p>
 
-<p>I've spent more than 15 years in this industry. Here's how it played out.</p>
+<p>I've spent more than 15 years in telecom operations. Here's how it played out.</p>
 
 <p>A 2025 study by Obar and Chen (York University, presented at TPRC) assessed
 35 ISPs against ten FCC-mandated criteria — label placement, formatting,
@@ -925,11 +961,12 @@ provider received full marks.</p>
 <p>On average, compliance tracked size — larger ISPs scored 5.8, medium 5.4,
 smaller 3.75. But the averages hide the more interesting finding. Three small
 ISPs scored zero. No compliant label at all. And one of the highest scores in
-the entire study — 7.5 out of 10 — belonged to Sonic, one of the smallest
-providers in the sample, tied with Google Fiber.</p>
+the entire study — 7.5 out of 10 — belonged to a small regional ISP, one of
+the smallest providers in the sample, tied with a fiber provider.</p>
 
-<p>That's not a size effect. That's a capacity effect. And it's consistent
-with what the academic literature has been saying for years. Research on SEC
+<p>That looks more like capacity than size, though 35 labels can't separate
+the two. And it's consistent with what the academic literature has been
+saying for years. Research on SEC
 disclosure compliance (Ettredge et al., Review of Accounting Studies) found
 noncompliant firms weren't smaller than compliant ones — they had weaker
 governance. Work on regulatory cost (Trebbi et al.) documents economies of
@@ -951,13 +988,12 @@ and consumers. The asymmetry that actually determined the outcome was inside
 the firms — between organizations with the capacity to comply and
 organizations without it.</p>
 
-<hr />
-<p><em>No. 007 in the Threshold Effects series. First published on LinkedIn,
-August 10, 2026.</em></p>
 """,
     },
     {
         "slug": "the-dashboard-is-green",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Goodhart's and Campbell's Laws warned fifty years ago: a metric changes what an organization reports, not what it is. We built the dashboards anyway.",
         "employer_note": True,
         "title": "The Dashboard Is Green",
         "date": "2026-08-12",
@@ -1004,25 +1040,25 @@ will improve it. Fifty years of research says: only if the capacity and the
 culture underneath already point that way. Otherwise you get a green dashboard
 and a red reality.</p>
 
-<p>You've seen this one. What was the metric?</p>
+<p>Most organizations have a version of this.</p>
 
-<hr />
-<p><em>No. 008 in the Threshold Effects series. First published on LinkedIn,
-August 12, 2026.</em></p>
 """,
     },
     {
         "slug": "say-something-vs-build-something",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Some rules require organizations to say something; others, to build something. The second kind has the clearest track record of changing them.",
+        "employer_note": True,
         "title": "Say Something vs. Build Something",
         "date": "2026-08-17",
         "tags": ["Regulatory Policy", "SOX", "Telecom"],
         "summary": ("There are rules that require organizations to say "
                     "something and rules that require them to build "
-                    "something. Only the second kind has a track record of "
-                    "changing what organizations are."),
+                    "something. The second kind has the clearest track record "
+                    "of changing what organizations are."),
         "body": """
-<p>For five weeks I've made the same argument from different angles: rules
-change what organizations are required to do, but rarely change what they are.
+<p>Across the earlier issues in this series I've made the same argument from
+different angles: rules change what organizations are required to do, but rarely change what they are.
 Disclosure mandates get absorbed by whatever the organization already is — its
 capacity, its culture, its governance.</p>
 
@@ -1033,8 +1069,8 @@ all?</p>
 
 <p>There are two kinds of mandates. Rules that require organizations to SAY
 something — disclose the breach, post the label, file the 8-K. And rules that
-require organizations to BUILD something. The evidence from five weeks of
-posts is about the first kind. The second kind behaves differently, and my own
+require organizations to BUILD something. The evidence in the earlier issues
+in this series is about the first kind. The second kind behaves differently, and my own
 industry produced the best example I know.</p>
 
 <p>In 1996 and 1999, the FCC ordered wireless carriers to be able to locate
@@ -1063,23 +1099,27 @@ claims about Section 404: that firms satisfied it with a filing.</p>
 <p>Disclosure mandates are cheap to write, cheap to comply with, and cheap to
 verify — which is exactly why we keep writing them. A timing window costs the
 regulator a paragraph and costs the firm a template. Capacity mandates are
-expensive, slow, contested, and hard to specify. They're also the only kind
-with a track record of changing what organizations are.</p>
+expensive, slow, contested, and hard to specify. They're also the kind with
+the clearest track record of changing what organizations are.</p>
 
 <p>We regulate the announcement because the announcement is what we can afford
 to regulate. Then we're surprised the announcement is all we get.</p>
 
 <p>If the outcome is what we want, the capacity is what we have to require.
 Everything else is asking organizations to describe themselves — and they
-will, in exactly the way five weeks of evidence predicts.</p>
+will, in exactly the way the earlier issues in this series predict.</p>
 
-<hr />
-<p><em>No. 009 in the Threshold Effects series. First published on LinkedIn,
-August 17, 2026.</em></p>
 """,
     },
     {
         "slug": "a-fair-fight-with-sox-404",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Arguing against myself: SOX Section 404 is the strongest counterexample to this series' thesis. The argument survives, and comes out more precise.",
+        "sources": [
+            {"name": ("Coates, J. C., & Srinivasan, S. (2014). SOX after ten years: A multidisciplinary review. "
+                      "Accounting Horizons, 28(3), 627\u2013671."),
+             "url": "https://doi.org/10.2308/acch-50759"},
+        ],
         "title": "A Fair Fight with SOX 404",
         "date": "2026-08-19",
         "tags": ["SOX", "Regulatory Policy", "Compliance"],
@@ -1087,8 +1127,8 @@ August 17, 2026.</em></p>
                     "counterexample to this series' thesis. The argument "
                     "survives — but comes out more precise than it went in."),
         "body": """
-<p>I've spent six weeks arguing that rules change what organizations are
-required to do — but rarely change what they are. Today I'm arguing against
+<p>Since the start of this series I've been arguing that rules change what
+organizations are required to do — but rarely change what they are. Today I'm arguing against
 myself, because every argument deserves a fair fight against its best
 counterexample.</p>
 
@@ -1118,7 +1158,7 @@ to be changed by it.</p>
 <p>And the part of SOX that worked was precisely the part that couldn't be
 satisfied with paperwork. The certification and disclosure provisions — the
 say-something parts — produced exactly the boilerplate this series has been
-documenting for six weeks.</p>
+documenting from the start.</p>
 
 <p>So the honest scorecard: regulation can change what organizations are —
 when it mandates capability, verifies it independently, and the regulated
@@ -1129,28 +1169,32 @@ step.</p>
 <p>My argument survives — but it comes out more precise than it went in.
 That's what counterexamples are for.</p>
 
-<hr />
-<p><em>No. 010 in the Threshold Effects series. First published on LinkedIn,
-August 19, 2026.</em></p>
 """,
     },
     {
         "slug": "gulf-coast-who-the-money-moves-through",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "BEAD is about to start putting fiber in the ground around northwest Florida and south Alabama. Five years of process decided who gets to build.",
         "employer_note": True,
+        "sources": [
+            {"name": "BEAD program and award announcements", "publisher": "NTIA"},
+            {"name": "Provisional award list", "publisher": "ADECA (Alabama Department of Economic and Community Affairs)"},
+            {"name": "Office of Broadband", "publisher": "FloridaCommerce"},
+        ],
         "title": "Gulf Coast: Who the Money Moves Through",
         "date": "2026-08-24",
         "tags": ["BEAD", "Broadband", "Gulf Coast", "Telecom"],
-        "summary": ("BEAD is finally putting fiber in the ground around "
+        "summary": ("BEAD is about to start putting fiber in the ground around "
                     "northwest Florida and south Alabama. Five years of "
                     "process decided who gets to build — and it wasn't "
                     "construction capability that decided."),
         "body": """
-<p>The largest broadband investment in American history is about to start
+<p>One of the largest federal broadband programs is about to start
 putting fiber in the ground in the counties around us. Florida was allocated
 $1.16 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
-counties between Pensacola and Montgomery. I've spent more than 15 years in this
-industry, in this region. So I've been watching this one closely.</p>
+counties between Pensacola and Montgomery. I've spent more than 15 years in
+telecom operations, in this region. So I've been watching this one closely.</p>
 
 <p>Here's the timeline that should get more attention than it does.</p>
 
@@ -1159,18 +1203,16 @@ industry, in this region. So I've been watching this one closely.</p>
 wasn't approved until April 2025. Then in June 2025, the federal government
 rewrote the program rules mid-stream, rescinding prior guidance and giving
 every state 90 days to redo its work. Florida's final proposal went in that
-October. NTIA approved it in January 2026. Construction: spring 2026.</p>
+October. NTIA approved it in January 2026. Construction was scheduled to start in spring 2026.</p>
 
-<p>Five years from law to shovels. The first half-decade of the largest
-infrastructure investment in broadband history produced, almost exclusively,
-compliance documents.</p>
+<p>Five years from law to shovels. The program's first half-decade produced,
+almost exclusively, compliance documents.</p>
 
 <p>Now look at who came through the process. Alabama's provisional award list
-is instructive. The largest single award went to Comcast — $157 million.
-AT&amp;T took $93 million. That part surprises no one. But keep reading the
-list: Millry Telephone, $9.4 million. Farmers Telecommunications, $8.3
-million. Ardmore Telephone, $3.2 million. Small rural Alabama telcos,
-competing and winning.</p>
+is instructive. The largest awards went to national providers. That part
+surprises no one. But keep reading the list: smaller rural telephone
+companies also won awards of $3.2 million to $9.4 million. Small rural Alabama
+telcos, competing and winning.</p>
 
 <p>What separated the small providers who won from the ones who never made
 the list wasn't size — it was the capacity to survive the process. Federal
@@ -1180,7 +1222,7 @@ compliance muscle got through a five-year gauntlet. The ones without it aren't
 on the list — and their absence doesn't show up in any official record. The
 communities they might have served just wait for someone bigger.</p>
 
-<p>Here's the honest tension. BEAD is the kind of program I've argued FOR in
+<p>Here's the honest tension. BEAD is the kind of program I've argued for in
 this series — it mandates building something real, not describing something.
 You can't paper-comply with fiber in the ground. Some of that process is the
 legitimate price of spending $42 billion carefully. But a build-something
@@ -1195,9 +1237,6 @@ phone.</p>
 
 <p>The money is finally moving. Worth watching who it moves through.</p>
 
-<hr />
-<p><em>No. 011 in the Threshold Effects series. First published on LinkedIn,
-August 24, 2026.</em></p>
 """,
     },
 ]
@@ -1243,8 +1282,7 @@ def person_json_ld():
         "alumniOf": alumni,
         "memberOf": org("ISACA", "Organization"),
         "knowsAbout": ["Business analytics", "Cybersecurity governance",
-                       "Mandatory breach disclosure", "Broadband markets",
-                       "Customer retention analytics"],
+                       "Mandatory breach disclosure", "Broadband markets"],
         "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
                                ORCID_URL, GITHUB_URL) if u],
     }
@@ -1308,7 +1346,8 @@ GA_HEAD = r"""{% if site.ga_measurement_id %}
   </script>
 {% endif %}"""
 
-HEAD_COMMON = r"""  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+HEAD_COMMON = r"""  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="{{ site.theme_color }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1514,10 +1553,11 @@ def render_threshold():
 
 
 # The Threshold Effects series now has its canonical home on the firm site.
-# These posts stay readable here, but each carries a rel=canonical link to
-# its numbered counterpart so search engines treat the new site as the
-# record. Numbers match the "No. 0XX" footers in the posts themselves.
-SERIES_CANONICAL = {
+# These posts stay readable here, but each one published there carries a
+# rel=canonical link (and og:url) to its numbered counterpart so search engines
+# treat the firm site as the record. The template writes each post's source line
+# ("No. 0XX ... First published on LinkedIn ...") from these numbers.
+SERIES_NUMBER = {
     "the-faster-is-better-assumption": 1,
     "cover-yourself-8-ks": 2,
     "paper-trails-and-shadow-ai": 3,
@@ -1530,6 +1570,9 @@ SERIES_CANONICAL = {
     "a-fair-fight-with-sox-404": 10,
     "gulf-coast-who-the-money-moves-through": 11,
 }
+# No. 001 is a draft on the firm site (not published there as of 15 Dec 2026), so this copy is its canonical one.
+NOT_ON_FIRM_SITE = {"the-faster-is-better-assumption"}
+SERIES_CANONICAL = {slug: n for slug, n in SERIES_NUMBER.items() if slug not in NOT_ON_FIRM_SITE}
 
 
 def _published_posts():
@@ -1550,6 +1593,9 @@ def _post_view(post):
     view["canonical"] = (
         f"https://thresholddatasciences.com/threshold-effects/no-{n:03d}/"
         if n else view["url"])
+    view["number"] = SERIES_NUMBER.get(post["slug"])
+    view["maintained_elsewhere"] = bool(n)
+    view["sources"] = post.get("sources") or []
     return view
 
 
@@ -1561,10 +1607,24 @@ def render_blog():
         nav_css=NAV_CSS,
         blog=BLOG,
         posts=[_post_view(p) for p in _published_posts()],
+        og_type="website",
         page_title=f"{BLOG['name']} | {SITE['name']}",
         page_desc=BLOG["meta_description"],
         page_url=f"{SITE['base_url']}/blog/",
     )
+
+
+def post_json_ld(view):
+    """schema.org BlogPosting for a post whose canonical URL is on this site (the firm site describes the others)."""
+    if view["canonical"] != view["url"]:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": view["title"],
+            "description": view.get("description") or view["summary"], "url": view["url"],
+            "mainEntityOfPage": view["url"], "datePublished": view["date"],
+            "dateModified": view.get("updated") or view["date"],
+            "author": {"@type": "Person", "@id": PERSON_ID, "name": SITE["name"], "url": SITE["base_url"]},
+            "isPartOf": {"@type": "Blog", "name": BLOG["name"], "url": f"{SITE['base_url']}/blog/"}}
+    return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def render_post(post):
@@ -1577,9 +1637,10 @@ def render_post(post):
         blog=BLOG,
         post=view,
         page_title=f"{view['title']} | {BLOG['name']}",
-        page_desc=view["summary"],
+        page_desc=view.get("description") or view["summary"],
         page_url=view["url"],
         canonical=view["canonical"],
+        post_json_ld=post_json_ld(view),
     )
 
 
@@ -1655,8 +1716,8 @@ def render_portfolio():
         og_image="static/portfolio-card.png",
         og_image_alt=f"Data portfolio: public data, honest tests. {SITE['name']}",
         page_title=f"Data portfolio | {SITE['name']}",
-        page_desc=("Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with "
-                   "a small interactive preview and links to the full analysis, code and data."),
+        page_desc=("Data projects by Timothy D. Spivey: public data and honest tests, each with a small interactive "
+                   "preview and links to the analysis, code or data where public."),
         page_url=f"{SITE['base_url']}/portfolio",
     )
 
@@ -1689,14 +1750,7 @@ def blog_feed_xml():
 
 
 # Sitemap lastmod for the home page. Set by hand when its content changes (keeps the build byte-stable).
-HOME_UPDATED = "2026-12-10"
-
-
-def _playbook_modified():
-    """dateModified from the playbook page's own JSON-LD (written by scripts/build_playbook_page.py)."""
-    with open(os.path.join(HERE, "retention-playbook.html"), encoding="utf-8") as fh:
-        m = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', fh.read())
-    return m.group(1) if m else ""
+HOME_UPDATED = "2026-12-15"
 
 
 def _portfolio_built():
@@ -1707,12 +1761,12 @@ def _portfolio_built():
 
 def sitemap_xml():
     """Pages whose canonical URL is on this site. Leaves out /threshold/ (a
-    redirect stub) and the series posts whose canonical is the firm site.
+    redirect stub), the archived playbook pages (noindex) and the series posts whose canonical is the firm site.
     No lastmod on undated pages, so the build stays byte-for-byte stable."""
     base = SITE["base_url"]
     posts = _published_posts()
+    # The retention playbook is an archive (noindex since 15 Dec 2026) and is left out.
     urls = [(f"{base}/", HOME_UPDATED),
-            (f"{base}/retention-playbook", _playbook_modified()),
             (f"{base}/portfolio", _portfolio_built()),
             (f"{base}/privacy", PRIVACY_UPDATED_ISO),
             (f"{base}/blog/", max(p.get("updated") or p["date"] for p in posts))]
@@ -1765,6 +1819,11 @@ def blog_post(slug):
 @app.route("/blog/feed.xml")
 def blog_feed():
     return app.response_class(blog_feed_xml(), mimetype="application/rss+xml")
+
+
+@app.route("/favicon.ico")
+def favicon_ico():
+    return send_from_directory(HERE, "favicon.ico", mimetype="image/vnd.microsoft.icon")
 
 
 @app.route("/headshot.jpg")
@@ -1959,12 +2018,13 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ site.name }} | {{ site.title }}</title>
+  <title>{{ site.name }} | {{ site.head_title }}</title>
   <meta name="description" content="{{ site.meta_description }}" />
   <link rel="canonical" href="{{ site.base_url }}/" />
   <meta property="og:title" content="{{ site.name }} — {{ site.title }}" />
   <meta property="og:description" content="{{ site.meta_description }}" />
   <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="{{ site.name }}" />
   <meta property="og:url" content="{{ site.base_url }}/" />
   <meta property="og:image" content="{{ site.base_url }}/static/home-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -2071,6 +2131,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     .about-role { font-size: .85rem; color: var(--accent-text); font-weight: 600; margin-bottom: .2rem; }
     .about-school { font-size: .82rem; color: var(--muted); }
     .about-second-role { font-size: .78rem; color: var(--muted); font-style: italic; margin: .3rem 0 .75rem; padding-top: .3rem; border-top: 1px solid var(--border); }
+    /* School logos: official files, resized only. No filter, opacity or recolouring; the card behind them is white. */
+    .school-logos {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 1.25rem; margin: 1rem 0 .25rem;
+    }
+    .school-logo-link { display: block; max-width: 46%; }
+    .school-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
     .about-stat-row {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .9rem;
       margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
@@ -2338,6 +2405,11 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% if about_card.role %}<div class="about-role">{{ about_card.role }}</div>{% endif %}
           {% if about_card.school %}<div class="about-school">{{ about_card.school }}</div>{% endif %}
           {% if about_card.secondary_role %}<div class="about-second-role">{{ about_card.secondary_role }}</div>{% endif %}
+          {% if about_card.school_logos %}
+          <div class="school-logos">
+            {% for l in about_card.school_logos %}<a href="{{ l.href }}" class="school-logo-link"><img src="{{ l.src }}" srcset="{{ l.src2x }} 2x" width="{{ l.width }}" height="{{ l.height }}" alt="{{ l.alt }}" class="school-logo" loading="lazy" decoding="async" /></a>{% endfor %}
+          </div>
+          {% endif %}
           {% if stats %}
           <div class="about-stat-row">
             {% for s in stats %}
@@ -2694,7 +2766,7 @@ TEMPLATE = r"""<!DOCTYPE html>
             <textarea id="f-message" name="message" placeholder="Your message&hellip;" required></textarea>
           </div>
           <button class="btn-submit" type="submit">Send Message</button>
-          <p class="form-note">{{ site.form_note }} <a href="privacy">Privacy</a></p>
+          <p class="form-note"><a href="privacy">How form messages are handled</a></p>
         </form>
       </div>
     </div>
@@ -2737,14 +2809,18 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
   <meta property="og:title" content="{{ page_title }}" />
   <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:type" content="{{ og_type or 'article' }}" />
-  <meta property="og:url" content="{{ page_url }}" />
-{% if og_image %}  <meta property="og:image" content="{{ site.base_url }}/{{ og_image }}" />
+  <meta property="og:url" content="{{ canonical or page_url }}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:image" content="{{ site.base_url }}/{{ og_image or 'static/home-card.png' }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{ og_image_alt }}" />
+  <meta property="og:image:alt" content="{{ og_image_alt if og_image else site.name ~ ', ' ~ site.title }}" />
   <meta name="twitter:card" content="summary_large_image" />
-{% endif %}  <link rel="canonical" href="{{ canonical or page_url }}" />
 {% if noindex %}  <meta name="robots" content="noindex" />
+{% else %}  <link rel="canonical" href="{{ canonical or page_url }}" />
+{% endif %}{% if post_json_ld %}  <script type="application/ld+json">
+{{ post_json_ld | safe }}
+  </script>
 {% endif %}  <link rel="alternate" type="application/rss+xml" title="{{ blog.name }}" href="/blog/feed.xml" />
 """ + HEAD_COMMON + r"""
   <style>
@@ -2954,6 +3030,16 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
   <div class="post-body">
 {% if post.note %}<aside class="editor-note" role="note"><strong>Editor's note</strong>{{ post.note }}</aside>{% endif %}
 {{ post.body | safe }}
+{% if post.sources %}
+<h2>Sources</h2>
+<ul class="sources">
+{% for s in post.sources %}  <li>{% if s.url %}<a href="{{ s.url }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.publisher %} — {{ s.publisher }}{% endif %}{% if s.date %}, {{ s.date }}{% endif %}</li>
+{% endfor %}</ul>
+{% endif %}
+{% if post.number %}
+<hr />
+<p class="source-line"><em>No. {{ '%03d' % post.number }} in the Threshold Effects series. First published on LinkedIn, {{ post.display_date }}{% if post.maintained_elsewhere %}; the maintained version is at <a href="{{ post.canonical }}">Threshold Data Sciences</a>{% endif %}.</em></p>
+{% endif %}
   </div>
   {% if post.employer_note %}<p class="employer-note">{{ site.employer_note }}</p>{% endif %}
   <div class="post-end">
@@ -3226,7 +3312,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
     <h1>Public data, honest tests, decisions people can use</h1>
-    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Each card links to more where it can be shared: the full analysis, code or data.</p>
+    <p class="pf-intro">Each project starts from messy public records and reports what it found, including when the answer was no. Where a project was pre-registered, the card says so. Each card links to the analysis, code or data where they are public.</p>
     <ul class="pf-skills" aria-label="Skills">
       <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
     </ul>
@@ -3291,15 +3377,16 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {% set c = cards.retention %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
 {{ head(c) }}
+    {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
     <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
       {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
     </div>
     <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
       {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
     </div>
-    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">Value of a save</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
     <table class="pf-table" data-pf-nojs>
-      <caption>Value of a save, by monthly margin and monthly churn</caption>
+      <caption>{{ c.table_caption }}</caption>
       <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
       <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table>
@@ -3326,6 +3413,8 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <p class="pf-readout" aria-live="polite">{{ med.default_readout }}</p>
     <p class="pf-small">{{ c.chart_note }}</p>
     <p class="pf-text"><strong>{{ c.takeaway_label or "Takeaway" }}:</strong> {{ c.takeaway }}</p>
+    {% if c.design %}<p class="pf-small">{{ c.design }}</p>{% endif %}
+    {% if c.data_note %}<p class="pf-small">{{ c.data_note }}</p>{% endif %}
 {{ foot(c) }}
   </article>
 
@@ -3336,7 +3425,6 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <div class="pf-panel" role="img" aria-label="{{ c.aria }}">
       {% for o in c.outcomes %}<div class="pf-row"><span class="pf-row-label">{{ o.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format(o.share) }}%"></div></div><span class="pf-row-value"><span data-pf-show="count">{{ o.n }}</span><span data-pf-show="share" hidden>{{ o.share_display }}</span></span></div>{% endfor %}
     </div>
-    <p class="pf-small"><span data-pf-show="count">{{ c.chart_note.count }}</span><span data-pf-show="share" hidden>{{ c.chart_note.share }}</span></p>
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
 {{ foot(c) }}
   </article>
@@ -3354,10 +3442,9 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
 {{ head(c) }}
     <p class="pf-small">{{ c.note }}</p>
-    {% if c.disclosure %}<p class="pf-small">{{ c.disclosure }}</p>{% endif %}
   </article>
   </div>
-  <p class="pf-foot">Each project lists its sources and licences on its own page.</p>
+  <p class="pf-foot">Each project lists its sources and licences on its own page. {{ site.employer_note }}</p>
 </div>
 </main>
 
