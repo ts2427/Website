@@ -22,7 +22,8 @@ The portfolio's numbers come from `static/data/portfolio.json`, written by `tool
 `retention-playbook.html` is a standalone page: `site.py` serves it but does not generate it. Its
 analysis code and results live in a separate repository (`retention-playbook`), which prerenders the page;
 `scripts/build_playbook_page.py` fits that page into this site (nav, footer, Google Analytics, canonical link,
-share card, Article JSON-LD) and copies its charts to `static/retention-playbook/`:
+share card, Article JSON-LD, and since 15 Dec 2026 `noindex,follow` and an archive banner: the page is an archive,
+promoted only by its portfolio card) and copies its charts to `static/retention-playbook/`:
 
 ```
 python scripts/build_playbook_page.py --source ../retention-playbook/docs/review_draft/index.html \
@@ -31,7 +32,7 @@ python scripts/build_playbook_page.py --source ../retention-playbook/docs/review
 
 Version 1 (IBM sample data) is archived at `retention-playbook-v1.html`: the last live v1 (as on `main` before
 v2; frozen earlier as tag `playbook-v1`), unchanged except for an archive banner and `noindex`; its canonical
-link points to the current page, and the sitemap lists only the current page.
+link points to the current page. The sitemap lists neither page.
 
 Its share card, `static/retention-card.png` (1200×630, used by `og:image`), comes from
 `scripts/make_card.py`. Edit the title or byline there and rerun it if the page title changes:
@@ -41,6 +42,9 @@ pip install pillow
 python scripts/make_card.py               # uses Georgia from C:/Windows/Fonts
 python scripts/make_card.py --font path/to/serif.ttf   # on other systems
 ```
+
+`favicon.ico` (16, 32 and 48 px, for browsers that ask for it) is redrawn from the SVG icon's design by
+`python scripts/make_favicon.py` (Pillow; Georgia Bold from `C:/Windows/Fonts`, or `--font`).
 
 ## Before you push
 

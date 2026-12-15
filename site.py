@@ -1338,7 +1338,8 @@ GA_HEAD = r"""{% if site.ga_measurement_id %}
   </script>
 {% endif %}"""
 
-HEAD_COMMON = r"""  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+HEAD_COMMON = r"""  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="{{ site.theme_color }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1598,10 +1599,24 @@ def render_blog():
         nav_css=NAV_CSS,
         blog=BLOG,
         posts=[_post_view(p) for p in _published_posts()],
+        og_type="website",
         page_title=f"{BLOG['name']} | {SITE['name']}",
         page_desc=BLOG["meta_description"],
         page_url=f"{SITE['base_url']}/blog/",
     )
+
+
+def post_json_ld(view):
+    """schema.org BlogPosting for a post whose canonical URL is on this site (the firm site describes the others)."""
+    if view["canonical"] != view["url"]:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": view["title"],
+            "description": view.get("description") or view["summary"], "url": view["url"],
+            "mainEntityOfPage": view["url"], "datePublished": view["date"],
+            "dateModified": view.get("updated") or view["date"],
+            "author": {"@type": "Person", "@id": PERSON_ID, "name": SITE["name"], "url": SITE["base_url"]},
+            "isPartOf": {"@type": "Blog", "name": BLOG["name"], "url": f"{SITE['base_url']}/blog/"}}
+    return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def render_post(post):
@@ -1617,6 +1632,7 @@ def render_post(post):
         page_desc=view.get("description") or view["summary"],
         page_url=view["url"],
         canonical=view["canonical"],
+        post_json_ld=post_json_ld(view),
     )
 
 
@@ -1795,6 +1811,11 @@ def blog_post(slug):
 @app.route("/blog/feed.xml")
 def blog_feed():
     return app.response_class(blog_feed_xml(), mimetype="application/rss+xml")
+
+
+@app.route("/favicon.ico")
+def favicon_ico():
+    return send_from_directory(HERE, "favicon.ico", mimetype="image/vnd.microsoft.icon")
 
 
 @app.route("/headshot.jpg")
@@ -1995,6 +2016,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:title" content="{{ site.name }} — {{ site.title }}" />
   <meta property="og:description" content="{{ site.meta_description }}" />
   <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="{{ site.name }}" />
   <meta property="og:url" content="{{ site.base_url }}/" />
   <meta property="og:image" content="{{ site.base_url }}/static/home-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -2768,13 +2790,17 @@ _BLOG_HEAD = r"""<!DOCTYPE html>
   <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:type" content="{{ og_type or 'article' }}" />
   <meta property="og:url" content="{{ canonical or page_url }}" />
-{% if og_image %}  <meta property="og:image" content="{{ site.base_url }}/{{ og_image }}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:image" content="{{ site.base_url }}/{{ og_image or 'static/home-card.png' }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{ og_image_alt }}" />
+  <meta property="og:image:alt" content="{{ og_image_alt if og_image else site.name ~ ', ' ~ site.title }}" />
   <meta name="twitter:card" content="summary_large_image" />
-{% endif %}  <link rel="canonical" href="{{ canonical or page_url }}" />
 {% if noindex %}  <meta name="robots" content="noindex" />
+{% else %}  <link rel="canonical" href="{{ canonical or page_url }}" />
+{% endif %}{% if post_json_ld %}  <script type="application/ld+json">
+{{ post_json_ld | safe }}
+  </script>
 {% endif %}  <link rel="alternate" type="application/rss+xml" title="{{ blog.name }}" href="/blog/feed.xml" />
 """ + HEAD_COMMON + r"""
   <style>

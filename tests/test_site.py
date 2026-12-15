@@ -258,6 +258,38 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn("Breach disclosure is the core of that work", about)
         self.assertIn('<h3 class="stream-title">Other work: security culture and IT governance</h3>', home)
 
+    def test_shared_head(self):
+        """Review of 15 Dec 2026: every subpage shares og:site_name, a share image and a Twitter card."""
+        subpages = [r for r in PAGES if r not in ("index.html", "retention-playbook.html")] + ["404.html", "thanks.html"]
+        for rel in subpages + ["index.html"]:
+            html = read(rel)
+            self.assertIn('<meta property="og:site_name" content="Timothy D. Spivey" />', html, rel)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image" />', html, rel)
+            self.assertRegex(html, r'<meta property="og:image" content="https://timothydspivey\.com/static/[a-z-]+\.png" />')
+            self.assertIn('<link rel="icon" href="/favicon.ico" sizes="any" />', html, rel)
+        self.assertIn('<meta property="og:type" content="website" />', read("blog/index.html"))
+        for rel in ("404.html", "thanks.html"):
+            self.assertNotIn('rel="canonical"', read(rel), f"{rel} is noindex: no canonical")
+        ico = (ROOT / "favicon.ico").read_bytes()
+        self.assertEqual(ico[:4], b"\x00\x00\x01\x00", "favicon.ico is an icon file")
+        self.assertTrue((ROOT / "headshot.jpg").is_file(), "the Person JSON-LD image")
+
+    def test_blogposting_json_ld_on_self_canonical_posts(self):
+        import json
+        for p in sorted((ROOT / "blog").glob("*.html")):
+            if p.name == "index.html":
+                continue
+            html = p.read_text(encoding="utf-8")
+            canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+            ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            if canonical.startswith("https://timothydspivey.com/"):
+                data = json.loads(ld.group(1))
+                self.assertEqual(data["@type"], "BlogPosting", p.name)
+                self.assertEqual(data["author"]["@id"], "https://timothydspivey.com/#person")
+                self.assertRegex(data["datePublished"], r"^\d{4}-\d\d-\d\d$")
+            else:
+                self.assertIsNone(ld, p.name)
+
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):
