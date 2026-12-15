@@ -94,14 +94,12 @@ class Disclosure(unittest.TestCase):
         for rel in PAGES + ["blog/feed.xml", "sitemap.xml"]:
             self.assertNotRegex(read(rel), r"(?i)mediacom", rel)
 
-    def test_employer_note_on_telecom_and_workplace_posts(self):
-        flagged = {"gulf-coast-who-the-money-moves-through", "what-the-broadband-labels-revealed",
-                   "the-dashboard-is-green", "say-something-vs-build-something", "the-faster-is-better-assumption",
-                   "wanted-the-best-counterexample", "why-threshold-effects"}
-        for p in (ROOT / "blog").glob("*.html"):
-            if p.name == "index.html":
-                continue
-            self.assertEqual(self.EMPLOYER_NOTE in p.read_text(encoding="utf-8"), p.stem in flagged, p.name)
+    def test_employer_note_on_every_post(self):
+        """Owner decision R4 (15 Dec 2026): the one employer line on all 12 posts, once each."""
+        posts = [p for p in (ROOT / "blog").glob("*.html") if p.name != "index.html"]
+        self.assertEqual(len(posts), 12)
+        for p in posts:
+            self.assertEqual(p.read_text(encoding="utf-8").count(self.EMPLOYER_NOTE), 1, p.name)
         pf = read("portfolio.html")
         self.assertIn(f'<p class="pf-foot">Each project lists its sources and licences on its own page. '
                       f'{self.EMPLOYER_NOTE}</p>', pf, "page-level, not on the fiber card")
@@ -196,11 +194,26 @@ class Essays(unittest.TestCase):
         self.assertIn("The largest awards went to national providers.", gulf)
         self.assertIn("smaller rural telephone companies also won awards of $3.2 million to $9.4 million", gulf)
         self.assertNotRegex(gulf, r"157|\$93", "no per-carrier amounts (Tim, 15 Dec)")
-        self.assertIn("is about to start putting fiber in the ground", gulf)
+        self.assertIn("Construction was scheduled to start in spring 2026.", gulf)
+        self.assertIn("Florida was allocated $1.17 billion.", gulf)
+        self.assertNotRegex(gulf, r"about to start|1\.16 billion")
         labels = " ".join(read("blog/what-the-broadband-labels-revealed.html").split())
         self.assertIn("belonged to a small regional ISP, one of the smallest providers in the sample, tied with a "
                       "fiber provider.", labels)
         self.assertIn("That looks more like capacity than size, though 35 labels can't separate the two.", labels)
+        self.assertIn("In this sample, the rule seems to have revealed compliance capacity more than it created it.",
+                      labels)
+        self.assertNotIn("depended", labels)
+        self.assertNotIn("environmental regulation", labels)
+        dash = " ".join(read("blog/the-dashboard-is-green.html").split())
+        self.assertNotIn("18-week", dash)
+        self.assertIn("Goodhart's Law (1975), in the later phrasing by Marilyn Strathern (1997)", dash)
+        self.assertIn("Public Administration, 84(3), 517–538.", dash)
+        self.assertIn("SOX after ten years", read("blog/say-something-vs-build-something.html"))
+        cover = " ".join(read("blog/cover-yourself-8-ks.html").split())
+        self.assertIn("Some practitioners had a name for it", cover)
+        self.assertNotIn("SEC officials had a name", cover)
+        self.assertIn("gerding-cybersecurity-incidents-05212024", cover)
         self.assertIn("An essay series", read("blog/index.html"))
 
 

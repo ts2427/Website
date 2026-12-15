@@ -385,7 +385,7 @@ SITE = {
     # The one disclaimer, in every footer and nowhere else.
     "disclaimer": "Views are my own. Public data only; no employer data or input.",
     "copyright_year": COPYRIGHT_YEAR,
-    # Shown under telecom and workplace posts (post flag "employer_note": True).
+    # Shown under every post (owner decision R4, 15 Dec 2026).
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
                       "employer information was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
@@ -561,7 +561,6 @@ POSTS = [
         "slug": "why-threshold-effects",
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "The name comes from econometrics: a relationship that changes character once a variable crosses a critical value. It also describes what this blog is about.",
-        "employer_note": True,
         "title": "Why “Threshold Effects”",
         "date": "2026-08-25",
         "tags": ["Meta"],
@@ -607,21 +606,17 @@ something worth saying, and not otherwise. If that suits you, there is an
     # ------------------------------------------------------------------
     {
         "slug": "the-faster-is-better-assumption",
-        "employer_note": True,
         # One dated editor's note above the body (it replaces the November and 10 December notes).
-        "note": ("Updated 15 December 2026: The 1,054 figure counts public breach "
-                 "records, which resolve to 489 distinct breach events. The analysis "
-                 "has since been revised. This post first said faster disclosure "
-                 "brought costs without the regulatory payoff; it now says what the "
-                 "revised analysis found about the timing measure itself, as in the "
-                 "abstract of the dissertation's first essay. The counts and the number "
-                 "of ISACA Journal articles were corrected earlier."),
+        "note": ("Updated 15 December 2026 to match the revised analysis in Essay 1. "
+                 "The original post said faster disclosure brought costs without the "
+                 "regulatory payoff; the revised analysis shows the standard timing "
+                 "measure cannot test that."),
         "title": "The Faster-Is-Better Assumption",
         "date": "2026-07-20",
         "updated": "2026-12-15",
         "tags": ["Mandatory Disclosure", "Cybersecurity", "Research"],
         "summary": ("Breach disclosure deadlines assume faster is better. "
-                    "Rebuilding 1,054 breach records into 489 events shows the "
+                    "In 1,054 notification records (489 breach events), the "
                     "standard timing measure cannot test it."),
         "body": """
 <p>The assumption behind mandatory breach disclosure timing is that faster =
@@ -631,8 +626,8 @@ drops.</p>
 <p>I've been testing that assumption for a while now. The first thing the
 test turned up was a measurement problem.</p>
 
-<p>Public breach databases record notifications, not incidents. Rebuilt as
-events, 1,054 breach records resolve to 489 distinct breaches. Most breaches
+<p>Public breach databases record notifications, not incidents. Rebuilt at the
+event level, the data hold 1,054 notification records (489 breach events). Most breaches
 coded as "fast" carry a filing date in place of a breach date, so the standard
 timing measure cannot test whether faster disclosure matters. In the rebuilt
 data, comparing breaches at carriers under the FCC's 2007 breach rule with
@@ -644,15 +639,18 @@ is associated with the 30-day market reaction. The current results are in the
 telecom industry, where the same gap kept showing up between policy intent and
 market reality.</p>
 
-<p>Two ISACA Journal articles and more than 15 years in telecom operations
-underneath all of it.</p>
-
 <p>Still a lot of work left on this.</p>
 
 """,
     },
     {
         "slug": "cover-yourself-8-ks",
+        "sources": [
+            {"name": ("Gerding, E. (2024, May 21). Disclosure of Cybersecurity Incidents Determined To Be Material "
+                      "and Other Cybersecurity Incidents [Statement]"),
+             "publisher": "U.S. Securities and Exchange Commission, Division of Corporation Finance",
+             "url": "https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024"},
+        ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "When the SEC required four-business-day incident disclosure, firms filed “cover yourself 8-Ks.” Organizations respond to regulatory incentives, not intent.",
         "title": "Cover-Yourself 8-Ks",
@@ -671,13 +669,13 @@ will respond to transparency requirements with transparency.</p>
 <p>When the SEC required public companies to disclose material cybersecurity
 incidents within four business days, something unexpected happened. Instead of
 producing cleaner market signals, companies started filing mandatory
-disclosures for incidents that didn't even meet the materiality threshold. SEC
-officials had a name for it: "cover yourself 8-Ks." Firms were disclosing not
+disclosures for incidents that didn't even meet the materiality threshold. Some
+practitioners had a name for it: "cover yourself 8-Ks." Firms were disclosing not
 because the incident warranted it — but because they were afraid of being
 second-guessed later.</p>
 
 <p>The SEC had to issue clarifying guidance in May 2024 to correct the
-behavior. The guidance worked. But the episode reveals something worth paying
+behavior. Filings changed after the guidance. But the episode reveals something worth paying
 attention to.</p>
 
 <p>Organizations don't respond to regulatory intent. They respond to
@@ -700,7 +698,7 @@ it?</p>
     {
         "slug": "paper-trails-and-shadow-ai",
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "Only 37% of compliance leaders can measure whether their programs work, and half the U.S. workforce uses AI at work without knowing if it's allowed.",
+        "description": "Only 37% of compliance leaders are confident they can measure whether their programs work, and half the U.S. workforce uses AI without knowing if it's allowed.",
         "sources": [
             {"name": "ISACA 2026 AI Pulse Poll (3,400 digital trust professionals)", "publisher": "ISACA"},
             {"name": "Trust, Attitudes and Use of AI \u2014 Global Study 2025", "publisher": "KPMG"},
@@ -708,7 +706,7 @@ it?</p>
         "title": "Paper Trails and Shadow AI",
         "date": "2026-07-27",
         "tags": ["Technology Governance", "Shadow AI", "Compliance"],
-        "summary": ("Only 37% of compliance leaders can measure whether their "
+        "summary": ("Only 37% of compliance leaders are confident they can measure whether their "
                     "programs work — and half the U.S. workforce is using AI "
                     "at work without knowing if it's allowed. Why did we "
                     "think a document was going to govern a behavior?"),
@@ -775,7 +773,7 @@ first place.</p>
         "description": "Shadow IT persisted because unsanctioned tools solved real problems faster than approved ones. AI governance is replaying it, in months instead of years.",
         "sources": [
             {"name": ("Navigating the Shadows: A Comprehensive Framework for Anticipating, Identifying, and "
-                      "Managing Shadow IT in Organizations"),
+                      "Managing Shadow IT"),
              "publisher": "ISACA Journal, vol. 6", "date": 2024,
              "url": "https://www.isaca.org/resources/isaca-journal/issues/2024/volume-6/navigating-the-shadows"},
         ],
@@ -897,7 +895,6 @@ rule itself changes very little.</p>
     },
     {
         "slug": "wanted-the-best-counterexample",
-        "employer_note": True,
         "title": "Wanted: The Best Counterexample",
         "date": "2026-08-05",
         "tags": ["Regulatory Policy", "Organizational Behavior"],
@@ -929,8 +926,7 @@ Something in your industry I've never heard of?</p>
     {
         "slug": "what-the-broadband-labels-revealed",
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "The FCC's broadband labels were identical for all 35 ISPs a 2025 study scored. What the mandate produced depended on what each ISP already was.",
-        "employer_note": True,
+        "description": "The FCC's broadband labels were the same for all 35 ISPs in a 2025 study; the results were not. The rule seems to have revealed capacity more than created it.",
         "sources": [
             {"name": "Obar & Chen (2025), broadband label compliance study, York University",
              "publisher": ("TPRC conference paper (SSRN) \u2014 conference proceedings, not a peer-reviewed journal "
@@ -941,9 +937,9 @@ Something in your industry I've never heard of?</p>
         "title": "What the Broadband Labels Revealed",
         "date": "2026-08-10",
         "tags": ["Telecom", "FCC", "Mandatory Disclosure"],
-        "summary": ("The FCC's broadband nutrition labels were identical for all "
-                    "35 ISPs a 2025 study scored. What the mandate produced depended "
-                    "entirely on what each organization already was."),
+        "summary": ("The FCC's broadband nutrition labels were the same for all "
+                    "35 ISPs a 2025 study scored; the results were not. The rule seems "
+                    "to have revealed compliance capacity more than it created it."),
         "body": """
 <p>In 2021, Congress mandated "broadband nutrition labels" — standardized
 disclosures of pricing, fees, and speeds, modeled on FDA food labels. The FCC
@@ -970,14 +966,11 @@ saying for years. Research on SEC
 disclosure compliance (Ettredge et al., Review of Accounting Studies) found
 noncompliant firms weren't smaller than compliant ones — they had weaker
 governance. Work on regulatory cost (Trebbi et al.) documents economies of
-scale in compliance. A 2026 study of environmental regulation found the same
-thing: regulatory pressure hits firms as a common constraint, and the
-differences in outcomes come from internal capabilities — not from the
-regulation.</p>
+scale in compliance.</p>
 
-<p>The mandate was identical for all 35 providers. What it produced depended
-entirely on what each organization already was. The rule didn't create
-compliance capacity. It revealed who had it.</p>
+<p>The mandate was the same for all 35 providers; the results were not. In this
+sample, the rule seems to have revealed compliance capacity more than it
+created it.</p>
 
 <p>Meanwhile, enforcement never materialized — and at its July 2026 Open
 Meeting, the FCC scaled the label requirements back, citing compliance
@@ -992,9 +985,16 @@ organizations without it.</p>
     },
     {
         "slug": "the-dashboard-is-green",
+        "sources": [
+            {"name": ("Bevan, G., & Hood, C. (2006). What's measured is what matters: Targets and gaming in the English "
+                      "public health care system. Public Administration, 84(3), 517\u2013538."),
+             "url": "https://doi.org/10.1111/j.1467-9299.2006.00600.x"},
+            {"name": ("Strathern, M. (1997). \u2018Improving ratings\u2019: Audit in the British University system. "
+                      "European Review, 5(3), 305\u2013321."),
+             "url": "https://doi.org/10.1002/(SICI)1234-981X(199707)5:3<305::AID-EURO184>3.0.CO;2-4"},
+        ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "Goodhart's and Campbell's Laws warned fifty years ago: a metric changes what an organization reports, not what it is. We built the dashboards anyway.",
-        "employer_note": True,
         "title": "The Dashboard Is Green",
         "date": "2026-08-12",
         "tags": ["Metrics", "Goodhart's Law", "Data Governance"],
@@ -1012,8 +1012,9 @@ was supposed to measure doesn't move at all. Sometimes it gets worse.</p>
 
 <p>Everyone in the room knows. Nobody says it. The dashboard is green.</p>
 
-<p>This pattern has a name — two, actually. Goodhart's Law (1975): when a
-measure becomes a target, it ceases to be a good measure. Campbell's Law
+<p>This pattern has a name — two, actually. Goodhart's Law (1975), in the later
+phrasing by Marilyn Strathern (1997): when a measure becomes a target, it ceases
+to be a good measure. Campbell's Law
 (1976): the more a quantitative indicator is used for decision-making, the
 more it corrupts the very process it was meant to monitor. Two researchers,
 working independently, warned us fifty years ago. We built the dashboards
@@ -1022,8 +1023,8 @@ anyway.</p>
 <p>The case studies are brutal. Wells Fargo set a cross-selling target — eight
 accounts per customer — and wired incentives to it. Employees opened millions
 of unauthorized accounts. The metric hit its numbers right up until the moment
-it detonated. In the English NHS, an 18-week treatment target produced exactly
-what Bevan and Hood documented in Public Administration: delayed referrals to
+it detonated. Waiting-time targets in the English NHS, documented by Bevan and
+Hood in Public Administration, produced delayed referrals to
 keep the clock from starting, minor procedures scheduled to reset it, easy
 cases prioritized while complex ones waited. Wait-time metrics improved.
 Waiting didn't.</p>
@@ -1046,9 +1047,13 @@ and a red reality.</p>
     },
     {
         "slug": "say-something-vs-build-something",
+        "sources": [
+            {"name": ("Coates, J. C., & Srinivasan, S. (2014). SOX after ten years: A multidisciplinary review. "
+                      "Accounting Horizons, 28(3), 627\u2013671."),
+             "url": "https://doi.org/10.2308/acch-50759"},
+        ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "Some rules require organizations to say something; others, to build something. The second kind has the clearest track record of changing them.",
-        "employer_note": True,
         "title": "Say Something vs. Build Something",
         "date": "2026-08-17",
         "tags": ["Regulatory Policy", "SOX", "Telecom"],
@@ -1174,8 +1179,7 @@ That's what counterexamples are for.</p>
     {
         "slug": "gulf-coast-who-the-money-moves-through",
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "BEAD is about to start putting fiber in the ground around northwest Florida and south Alabama. Five years of process decided who gets to build.",
-        "employer_note": True,
+        "description": "BEAD money is headed for northwest Florida and south Alabama. Compliance capacity may matter as much as construction capability in who gets to build.",
         "sources": [
             {"name": "BEAD program and award announcements", "publisher": "NTIA"},
             {"name": "Provisional award list", "publisher": "ADECA (Alabama Department of Economic and Community Affairs)"},
@@ -1184,14 +1188,13 @@ That's what counterexamples are for.</p>
         "title": "Gulf Coast: Who the Money Moves Through",
         "date": "2026-08-24",
         "tags": ["BEAD", "Broadband", "Gulf Coast", "Telecom"],
-        "summary": ("BEAD is about to start putting fiber in the ground around "
-                    "northwest Florida and south Alabama. Five years of "
-                    "process decided who gets to build — and it wasn't "
-                    "construction capability that decided."),
+        "summary": ("BEAD money is headed for northwest Florida and south "
+                    "Alabama. Five years of process shaped who gets to build, and "
+                    "the compliance stack may matter as much as construction "
+                    "capability in deciding it."),
         "body": """
-<p>One of the largest federal broadband programs is about to start
-putting fiber in the ground in the counties around us. Florida was allocated
-$1.16 billion. Alabama, $1.4 billion. The unserved locations this money
+<p>One of the largest federal broadband programs is headed for the counties
+around us. Florida was allocated $1.17 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
 counties between Pensacola and Montgomery. I've spent more than 15 years in
 telecom operations, in this region. So I've been watching this one closely.</p>
@@ -1214,10 +1217,10 @@ surprises no one. But keep reading the list: smaller rural telephone
 companies also won awards of $3.2 million to $9.4 million. Small rural Alabama
 telcos, competing and winning.</p>
 
-<p>What separated the small providers who won from the ones who never made
-the list wasn't size — it was the capacity to survive the process. Federal
-grant applications, letters of credit, environmental reviews, labor
-certifications, challenge filings. The providers with grant-writing and
+<p>My read is that what separated the small providers who won from the ones
+who never made the list was less their size than their capacity to survive the
+process: federal grant applications, letters of credit, environmental reviews,
+labor certifications, challenge filings. The providers with grant-writing and
 compliance muscle got through a five-year gauntlet. The ones without it aren't
 on the list — and their absence doesn't show up in any official record. The
 communities they might have served just wait for someone bigger.</p>
@@ -1227,15 +1230,15 @@ this series — it mandates building something real, not describing something.
 You can't paper-comply with fiber in the ground. Some of that process is the
 legitimate price of spending $42 billion carefully. But a build-something
 program wrapped in five years of say-something process inherits the flaw it
-was designed to avoid: the compliance stack, not the construction capability,
-decides who gets to build.</p>
+was designed to avoid: the compliance stack may matter as much as construction
+capability in deciding who gets to build.</p>
 
 <p>For northwest Florida and south Alabama, that's not an abstraction. It
 determines which counties get fiber from a national carrier on a national
 timeline — and which ones get it from a local provider who answers the
 phone.</p>
 
-<p>The money is finally moving. Worth watching who it moves through.</p>
+<p>The money is on its way. Worth watching who it moves through.</p>
 
 """,
     },
@@ -3041,7 +3044,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 <p class="source-line"><em>No. {{ '%03d' % post.number }} in the Threshold Effects series. First published on LinkedIn, {{ post.display_date }}{% if post.maintained_elsewhere %}; the maintained version is at <a href="{{ post.canonical }}">Threshold Data Sciences</a>{% endif %}.</em></p>
 {% endif %}
   </div>
-  {% if post.employer_note %}<p class="employer-note">{{ site.employer_note }}</p>{% endif %}
+  <p class="employer-note">{{ site.employer_note }}</p>
   <div class="post-end">
     <a href="./">&larr; All posts</a>
     <a href="/#contact">Get in touch &rarr;</a>

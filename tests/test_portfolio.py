@@ -149,7 +149,7 @@ class ExpectedValues(unittest.TestCase):
     def test_breach(self):
         c = self.cards["breach"]
         self.assertEqual([f["display"] for f in c["flow"]], ["1,054", "489"])
-        self.assertEqual(c["flow"][0]["label"], "breach notices")
+        self.assertEqual([f["label"] for f in c["flow"]], ["notification records", "breach events"])
         self.assertIn("publicly reported breach notices, compiled in the licensed Privacy Rights Clearinghouse "
                       "chronology", c["question"])
         self.assertIn("terms do not allow redistribution", c["shows"])

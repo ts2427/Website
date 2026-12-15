@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:51:02Z"
+   "built_at": "2026-12-15T23:54:58Z"
   },
   {
    "id": "btngd",
@@ -238,7 +238,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:51:02Z"
+   "built_at": "2026-12-15T23:54:58Z"
   },
   {
    "id": "retention",
@@ -368,7 +368,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-15T23:51:02Z"
+   "built_at": "2026-12-15T23:54:57Z"
   },
   {
    "id": "medicaid",
@@ -511,7 +511,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:51:02Z"
+   "built_at": "2026-12-15T23:54:58Z"
   },
   {
    "id": "mlb",
@@ -563,7 +563,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-15T23:51:03Z"
+   "built_at": "2026-12-15T23:54:59Z"
   },
   {
    "id": "breach",
@@ -573,11 +573,11 @@
    "flow": [
     {
      "display": "1,054",
-     "label": "breach notices"
+     "label": "notification records"
     },
     {
      "display": "489",
-     "label": "distinct events"
+     "label": "breach events"
     }
    ],
    "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The chronology's terms do not allow redistribution, so there is no public download.",
@@ -585,13 +585,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "ac93746",
+     "ref": "a8415a9",
      "path": "content/papers.yaml",
-     "sha256": "e03728dcd8aefa740fe91fcab2568f768ecfa2594716ef7dc5f51aaf0d48feda",
-     "committed": true
+     "sha256": "cbd2b94d7371d799e7e116a081b856becd44eec61af43aba187e9fdcc2410ebf",
+     "committed": false
     }
    ],
-   "built_at": "2026-12-15T23:51:03Z"
+   "built_at": "2026-12-15T23:54:59Z"
   },
   {
    "id": "fiber",
@@ -605,7 +605,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-15T23:51:03Z"
+   "built_at": "2026-12-15T23:54:59Z"
   }
  ]
 }

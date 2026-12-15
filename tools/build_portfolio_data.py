@@ -495,7 +495,8 @@ def card_mlb() -> dict:
 def card_breach() -> dict:
     rel = "content/papers.yaml"
     text = (HERE / rel).read_text(encoding="utf-8")
-    m = re.search(r"collapsing\s+([\d,]+)\s+notification\s+records\s+into\s+([\d,]+)\s+breaches", text)
+    # one form everywhere (round 2): "1,054 notification records (489 breach events)"
+    m = re.search(r"([\d,]+)\s+notification\s+records\s+\(([\d,]+)\s+breach\s+events\)", text)
     if not m:
         raise SystemExit("build_portfolio_data: breach counts not found in the job market paper's abstract")
     return {
@@ -504,8 +505,8 @@ def card_breach() -> dict:
         "title": "Breach disclosure research pipeline",
         "question": ("Turning publicly reported breach notices, compiled in the licensed Privacy Rights "
                      "Clearinghouse chronology, into events a study can trust."),
-        "flow": [{"display": m.group(1), "label": "breach notices"},
-                 {"display": m.group(2), "label": "distinct events"}],
+        "flow": [{"display": m.group(1), "label": "notification records"},
+                 {"display": m.group(2), "label": "breach events"}],
         "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. The chronology's terms do not "
                   "allow redistribution, so there is no public download."),
         "links": [],
