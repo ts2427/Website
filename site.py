@@ -159,7 +159,7 @@ STREAM_RELATED = {
 STREAMS = [
     ("disclosure", "Mandatory disclosure and markets"),
     ("broadband", "Competition and regulation in broadband"),
-    ("security_culture", "Security culture and IT governance"),
+    ("security_culture", "Other work: security culture and IT governance"),
 ]
 
 
@@ -292,11 +292,16 @@ _pos_title = clean(POSITION["title"])
 _pos_school = clean(POSITION["school"])
 _pos_dept = clean(POSITION["department"])
 
+# The About section opens with the hero's idea (RESEARCH_STATEMENT), in the third person.
+_BIO_IDEA = ("He studies how the public data behind regulatory research is built, and how fixing it "
+             "changes what we conclude about disclosure rules and the markets they govern.")
+
 DEGREE_WORDING = {
     "candidate": {
         "name_suffix": "",
         "short_title": ("PhD candidate in Business Administration (Business Analytics), "
                         "University of South Alabama"),
+        "head_title": "PhD candidate, University of South Alabama",
         "job_title": "PhD Candidate",
         "hero_line": ("PhD candidate in Business Administration (Business Analytics), "
                       "University of South Alabama · Mitchell College of Business"),
@@ -306,8 +311,7 @@ DEGREE_WORDING = {
                    "University of South Alabama"),
         "bio_first": (
             "Timothy D. Spivey is a PhD candidate in Business Administration "
-            "(Business Analytics) at the University of South Alabama, where his dissertation examines what mandatory breach disclosure "
-            "timing actually does — to markets, to organizations, and to boards."),
+            "(Business Analytics) at the University of South Alabama. " + _BIO_IDEA),
     },
     "defended": {
         # Between the defense (January 2027) and conferral (May 2027): still a candidate. Nothing here
@@ -315,6 +319,7 @@ DEGREE_WORDING = {
         "name_suffix": "",
         "short_title": ("PhD candidate in Business Administration (Business Analytics), "
                         "University of South Alabama"),
+        "head_title": "PhD candidate, University of South Alabama",
         "job_title": "PhD Candidate",
         "hero_line": ("PhD candidate in Business Administration (Business Analytics), "
                       "University of South Alabama · Dissertation defended January 2027; "
@@ -327,13 +332,13 @@ DEGREE_WORDING = {
         "bio_first": (
             "Timothy D. Spivey is a PhD candidate in Business Administration "
             "(Business Analytics) at the University of South Alabama, where he defended "
-            "his dissertation in January 2027. It examines what mandatory breach disclosure "
-            "timing actually does — to markets, to organizations, and to boards."),
+            "his dissertation in January 2027. " + _BIO_IDEA),
     },
     "conferred": {
         "name_suffix": ", PhD",
         "short_title": ("PhD in Business Administration (Business Analytics), "
                         "University of South Alabama"),
+        "head_title": "PhD, University of South Alabama",
         "job_title": "Adjunct Instructor",
         "hero_line": ("PhD in Business Administration (Business Analytics), "
                       "University of South Alabama (2027)"),
@@ -343,13 +348,12 @@ DEGREE_WORDING = {
                    "University of South Alabama"),
         "bio_first": (
             "Timothy D. Spivey holds a PhD in Business Administration (Business "
-            "Analytics) from the University of South Alabama. His dissertation examines "
-            "what mandatory breach disclosure timing actually does — to markets, to "
-            "organizations, and to boards."),
+            "Analytics) from the University of South Alabama. " + _BIO_IDEA),
     },
     "faculty": {
         "name_suffix": ", PhD",
         "short_title": _pos_title or "PhD in Business Administration (Business Analytics)",
+        "head_title": ", ".join(x for x in (_pos_title, _pos_school) if x) or "PhD, Business Analytics",
         "job_title": _pos_title,
         "hero_line": " · ".join(x for x in (_pos_title, _pos_dept, _pos_school) if x),
         "defense_line": "",
@@ -357,9 +361,7 @@ DEGREE_WORDING = {
         "footer": ", ".join(x for x in (_pos_title, _pos_school) if x),
         "bio_first": (
             "Timothy D. Spivey holds a PhD in Business Administration (Business "
-            "Analytics) from the University of South Alabama. His dissertation examines "
-            "what mandatory breach disclosure timing actually does — to markets, to "
-            "organizations, and to boards."),
+            "Analytics) from the University of South Alabama. " + _BIO_IDEA),
     },
 }
 DEGREE = DEGREE_WORDING[DEGREE_STAGE]
@@ -373,6 +375,8 @@ SITE = {
     # Nav logo; gains ", PhD" once the degree is conferred.
     "display_name": "Timothy D. Spivey" + DEGREE["name_suffix"],
     "title": DEGREE["short_title"],
+    # The home page <title> (about 60 characters).
+    "head_title": DEGREE["head_title"],
     "hero_line": DEGREE["hero_line"],
     "defense_line": DEGREE["defense_line"],
     "research_statement": RESEARCH_STATEMENT,
@@ -385,10 +389,11 @@ SITE = {
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
                       "employer information was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
+    # From the hero sentence, 160 characters or fewer.
     "meta_description": (
-        "Timothy D. Spivey, PhD candidate in Business Administration (Business "
-        "Analytics) at the University of South Alabama, studies mandatory breach "
-        "disclosure, competition in broadband markets, and IT governance."
+        "Timothy D. Spivey (University of South Alabama) studies how public data "
+        "behind regulatory research is built, and what fixing it changes about "
+        "disclosure rules."
     ),
     "email": "tspivey@pensacolastate.edu",
     "location_lines": ["Pensacola, Florida"],
@@ -436,7 +441,9 @@ ABOUT = {
     "paragraphs": [
         DEGREE["bio_first"],
 
-        "The question is not whether disclosure matters. It is whether mandating "
+        "Breach disclosure is the core of that work: the dissertation examines what "
+        "mandatory breach disclosure timing actually does — to markets, to "
+        "organizations, and to boards. The question is not whether disclosure matters. It is whether mandating "
         "when a firm discloses produces the benefit regulators assumed it would, "
         "and whether the public data used to answer that question can support "
         "the answer. The empirical design compares breaches at carriers subject "
@@ -444,13 +451,11 @@ ABOUT = {
         "public firms, using breach notices from the Privacy Rights Clearinghouse "
         "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
 
-        "Across all of it, he studies what public disclosure rules actually "
-        "produce, and builds open datasets to test it. His broader work follows "
-        "two lines. One examines security culture: whether "
-        "fear-based policies, rigid IT controls and workplace surveillance create "
-        "the risks they are meant to prevent. The other extends into telecom "
-        "markets: how competition from fiber and fixed wireless shapes cable "
-        "incumbents’ service and networks.",
+        "The second line is broadband: how competition from fiber and fixed "
+        "wireless shapes cable incumbents’ service and networks, with an open "
+        "dataset of cell-site outages in Gulf Coast storms. Other work examines "
+        "security culture: whether fear-based policies, rigid IT controls and "
+        "workplace surveillance create the risks they are meant to prevent.",
 
         "Outside the dissertation, he supervises management information systems at "
         "a US cable operator and teaches Introduction to Entrepreneurship and "
@@ -486,9 +491,9 @@ ABOUT = {
 
 RESEARCH = {
     "intro": (
-        "Three lines of empirical work: mandatory disclosure and markets, "
-        "competition and regulation in broadband, and security culture and IT "
-        "governance."
+        "Two lines of empirical work: mandatory disclosure and markets, the core, "
+        "and competition and regulation in broadband. Other work covers security "
+        "culture and IT governance."
     ),
 }
 
@@ -545,6 +550,8 @@ BLOG = {
 POSTS = [
     {
         "slug": "why-threshold-effects",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "The name comes from econometrics: a relationship that changes character once a variable crosses a critical value. It also describes what this blog is about.",
         "employer_note": True,
         "title": "Why “Threshold Effects”",
         "date": "2026-08-25",
@@ -637,6 +644,8 @@ underneath all of it.</p>
     },
     {
         "slug": "cover-yourself-8-ks",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "When the SEC required four-business-day incident disclosure, firms filed “cover yourself 8-Ks.” Organizations respond to regulatory incentives, not intent.",
         "title": "Cover-Yourself 8-Ks",
         "date": "2026-07-22",
         "tags": ["Mandatory Disclosure", "Regulatory Policy", "Cybersecurity"],
@@ -681,6 +690,8 @@ it?</p>
     },
     {
         "slug": "paper-trails-and-shadow-ai",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Only 37% of compliance leaders can measure whether their programs work, and half the U.S. workforce uses AI at work without knowing if it's allowed.",
         "sources": [
             {"name": "ISACA 2026 AI Pulse Poll (3,400 digital trust professionals)", "publisher": "ISACA"},
             {"name": "Trust, Attitudes and Use of AI \u2014 Global Study 2025", "publisher": "KPMG"},
@@ -751,6 +762,8 @@ first place.</p>
     },
     {
         "slug": "shadow-it-was-the-rehearsal",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Shadow IT persisted because unsanctioned tools solved real problems faster than approved ones. AI governance is replaying it, in months instead of years.",
         "sources": [
             {"name": ("Navigating the Shadows: A Comprehensive Framework for Anticipating, Identifying, and "
                       "Managing Shadow IT in Organizations"),
@@ -798,6 +811,8 @@ either.</p>
     },
     {
         "slug": "three-rules-same-outcome",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "AI governance, compliance programs, mandatory disclosure: three rules, same outcome. The rule changes what organizations must do, rarely what they are.",
         "sources": [
             {"name": "Doshi, Dowell & Toffel (2013), How firms respond to mandatory information disclosure",
              "publisher": "Strategic Management Journal",
@@ -904,6 +919,8 @@ Something in your industry I've never heard of?</p>
     },
     {
         "slug": "what-the-broadband-labels-revealed",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "The FCC's broadband labels were identical for all 35 ISPs a 2025 study scored. What the mandate produced depended on what each ISP already was.",
         "employer_note": True,
         "sources": [
             {"name": "Obar & Chen (2025), broadband label compliance study, York University",
@@ -966,6 +983,8 @@ organizations without it.</p>
     },
     {
         "slug": "the-dashboard-is-green",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Goodhart's and Campbell's Laws warned fifty years ago: a metric changes what an organization reports, not what it is. We built the dashboards anyway.",
         "employer_note": True,
         "title": "The Dashboard Is Green",
         "date": "2026-08-12",
@@ -1018,6 +1037,8 @@ and a red reality.</p>
     },
     {
         "slug": "say-something-vs-build-something",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Some rules require organizations to say something; others, to build something. The second kind has the clearest track record of changing them.",
         "employer_note": True,
         "title": "Say Something vs. Build Something",
         "date": "2026-08-17",
@@ -1083,6 +1104,8 @@ will, in exactly the way the earlier issues in this series predict.</p>
     },
     {
         "slug": "a-fair-fight-with-sox-404",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "Arguing against myself: SOX Section 404 is the strongest counterexample to this series' thesis. The argument survives, and comes out more precise.",
         "sources": [
             {"name": ("Coates, J. C., & Srinivasan, S. (2014). SOX after ten years: A multidisciplinary review. "
                       "Accounting Horizons, 28(3), 627\u2013671."),
@@ -1141,6 +1164,8 @@ That's what counterexamples are for.</p>
     },
     {
         "slug": "gulf-coast-who-the-money-moves-through",
+        # Meta description (160 characters or fewer); the summary stays the teaser.
+        "description": "BEAD is about to start putting fiber in the ground around northwest Florida and south Alabama. Five years of process decided who gets to build.",
         "employer_note": True,
         "sources": [
             {"name": "BEAD program and award announcements", "publisher": "NTIA"},
@@ -1589,7 +1614,7 @@ def render_post(post):
         blog=BLOG,
         post=view,
         page_title=f"{view['title']} | {BLOG['name']}",
-        page_desc=view["summary"],
+        page_desc=view.get("description") or view["summary"],
         page_url=view["url"],
         canonical=view["canonical"],
     )
@@ -1668,7 +1693,7 @@ def render_portfolio():
         og_image_alt=f"Data portfolio: public data, honest tests. {SITE['name']}",
         page_title=f"Data portfolio | {SITE['name']}",
         page_desc=("Data projects by Timothy D. Spivey: public data and honest tests, each with a small interactive "
-                   "preview and links to the analysis, code or data where they are public."),
+                   "preview and links to the analysis, code or data where public."),
         page_url=f"{SITE['base_url']}/portfolio",
     )
 
@@ -1964,7 +1989,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ site.name }} | {{ site.title }}</title>
+  <title>{{ site.name }} | {{ site.head_title }}</title>
   <meta name="description" content="{{ site.meta_description }}" />
   <link rel="canonical" href="{{ site.base_url }}/" />
   <meta property="og:title" content="{{ site.name }} — {{ site.title }}" />

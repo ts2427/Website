@@ -237,6 +237,27 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn("https://github.com/ts2427", ld)
         self.assertNotIn("ssrn.com", ld)
 
+    def test_titles_and_descriptions_fit(self):
+        """Review of 15 Dec 2026: descriptions 160 characters or fewer; the home title about 60."""
+        for rel in PAGES:
+            if rel == "retention-playbook.html":       # the playbook repository owns its wording
+                continue
+            desc = html_lib.unescape(re.search(r'<meta name="description" content="([^"]*)"', read(rel)).group(1))
+            self.assertLessEqual(len(desc), 160, rel)
+        title = re.search(r"<title>(.*?)</title>", read("index.html")).group(1)
+        self.assertLessEqual(len(title), 62, title)
+
+    def test_one_research_identity(self):
+        home = read("index.html")
+        statement = ("I study how the public data behind regulatory research is built, and how fixing it changes what "
+                     "we conclude about disclosure rules and the markets they govern.")
+        self.assertIn(f'<p class="hero-statement">{statement}</p>', home)
+        about = home[home.index('<section id="about">'):home.index('<section id="dissertation">')]
+        first = re.search(r"<p>(.*?)</p>", about).group(1)
+        self.assertIn("He studies how the public data behind regulatory research is built", first)
+        self.assertIn("Breach disclosure is the core of that work", about)
+        self.assertIn('<h3 class="stream-title">Other work: security culture and IT governance</h3>', home)
+
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):
