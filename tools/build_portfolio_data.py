@@ -61,6 +61,7 @@ MLB_SOURCE_NOTE = "MLB postseason analysis, Dec 2026 (file not yet in a repo)"
 MLB_FILES = ("league_seasons.csv", "team_seasons.csv")
 
 MINUS = "\u2212"
+WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
 
 class Mismatch(SystemExit):
@@ -118,7 +119,7 @@ def num(x: float, places: int = 1, sign: bool = False) -> str:
 
 # --- When the Network Goes Dark -------------------------------------------------------------------------------------
 
-def card_wtngd() -> dict:
+def card_wtngd() -> tuple[dict, int]:
     rel = "data/analysis/results.json"
     res = json.loads((WTNGD / rel).read_text(encoding="utf-8"))
     pooled = res["chapter_5"]["headlines"]["pooled_all_storms"]
@@ -143,6 +144,11 @@ def card_wtngd() -> dict:
 
     days = res["chapter_4"]["headlines"]["median_time_to_50pct_restored"]["value"]
     n_days_storms = res["chapter_4"]["headlines"]["median_time_to_50pct_restored"]["n"]
+    # Why storms are left out, in the data's own words: no report after the peak (recovery times); no cause
+    # columns in the reports (causes).
+    left_out = res["chapter_4"]["headlines"]["storms_left_out_of_time_summaries"]
+    no_causes = res["chapter_5"]["headlines"]["not_collected"]
+    no_causes_years = sorted(int(s["storm_key"].rsplit("_", 1)[1][:4]) for s in no_causes)
     cause_years = sorted(int(s["storm_key"].rsplit("_", 1)[1][:4]) for s in res["chapter_5"]["storms"])
     check("WTNGD storms with cause data", len(cause_years), pooled["power"]["n"])
     check("WTNGD median days to 50% restored", days, EXPECTED["wtngd_median_days_to_50pct"])
@@ -152,6 +158,13 @@ def card_wtngd() -> dict:
     with open(WTNGD / storms_rel, encoding="utf-8", newline="") as fh:
         storms = list(csv.DictReader(fh))
     years = sorted(int(s["dirs_activation_date"][:4]) for s in storms)
+    n_storms = len(storms)
+    check("WTNGD storms with recovery times + storms left out", n_days_storms + len(left_out), n_storms)
+    check("WTNGD storms with cause data + storms without", n_cause_storms + len(no_causes), n_storms)
+    if not all("no report after its peak" in s["note"] for s in left_out):
+        raise SystemExit("build_portfolio_data: a storm is left out of the recovery times for a new reason; "
+                         "reword the takeaway")
+    left_names = " and ".join(s["storm"] for s in left_out)
 
     return {
         "id": "wtngd",
@@ -162,25 +175,29 @@ def card_wtngd() -> dict:
         "views": [{"id": "causes", "label": "Causes"}, {"id": "zones", "label": "By wind zone"}],
         "causes": causes,
         "causes_total": total,
-        "causes_note": (f"Share of cell sites out, by the cause the FCC reports give: the {n_cause_storms} storms "
-                        f"whose reports print cause columns ({cause_years[0]}\u2013{cause_years[-1]}), pooled. "
+        "causes_note": (f"Share of cell sites out, by the cause the FCC reports give: {n_cause_storms} of the "
+                        f"{n_storms} storms ({cause_years[0]}\u2013{cause_years[-1]}), pooled; the reports for the "
+                        f"other {len(no_causes)} ({no_causes_years[0]}\u2013{no_causes_years[-1]}) print no cause "
+                        f"columns. "
                         f"Shares add to {num(total)}%: some sites are reported under more than one cause "
                         f"({num(over)}%)."),
         "zones": zones,
         "zones_note": "Peak share of cell sites out, by county wind zone.",
         "takeaway": ("Towers mostly stand; they go quiet when they lose power or their network link. "
-                     f"Across {n_days_storms} storms, the median time "
-                     f"for half of a storm's peak outages to clear was {int(days)} days."),
+                     f"Across {n_days_storms} of the {n_storms} storms, the median time "
+                     f"for half of a storm's peak outages to clear was {int(days)} days ({left_names} had no "
+                     "report after their peak, so no recovery could be observed)."),
         "shows": f"Building a checked, versioned dataset from {n_reports} FCC reports; survival analysis.",
         "links": [
             {"label": "Full report", "href": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/"},
             {"label": "Code", "href": "https://github.com/ts2427/when-the-network-goes-dark-data"},
-            {"label": "Data (DOI)", "href": "https://doi.org/10.5281/zenodo.24757924"},
+            # the concept DOI (always resolves to the latest version), as on the CV
+            {"label": "Data (DOI)", "href": "https://doi.org/10.5281/zenodo.24477809"},
         ],
         "source": [source("when-the-network-goes-dark-data", WTNGD, rel),
                    source("when-the-network-goes-dark-data", WTNGD, storms_rel)],
         "built_at": now(),
-    }
+    }, n_storms
 
 
 # --- Before the Network Goes Dark -----------------------------------------------------------------------------------
@@ -189,7 +206,8 @@ def tally(values):
     return (sum(v > 0 for v in values), sum(v == 0 for v in values), sum(v < 0 for v in values))
 
 
-def card_btngd() -> dict:
+def card_btngd(n_dataset: int) -> dict:
+    """n_dataset: storms in When the Network Goes Dark v4.0.1, the panel this test is scored on (its plan says 22)."""
     rel = "results/scores_by_storm.csv"
     with open(BTNGD / rel, encoding="utf-8", newline="") as fh:
         rows_48 = [r for r in csv.DictReader(fh) if r["lead_h"] == "48"]
@@ -217,6 +235,13 @@ def card_btngd() -> dict:
     top = re.search(r"top (\d+)% of counties", (BTNGD / metrics_rel).read_text(encoding="utf-8"))
     if not top:
         raise SystemExit("build_portfolio_data: could not read the top-share rule from metrics.py")
+    rule_rel = "src/observed_checks.py"
+    rule = re.search(r"^MIN_COUNTIES, MIN_EARLIER = (\d+), (\d+)$", (BTNGD / rule_rel).read_text(encoding="utf-8"), re.M)
+    if not rule:
+        raise SystemExit("build_portfolio_data: could not read the eligibility rule from observed_checks.py")
+    arrival_years = [int(r["advisory_issue_utc"][:4]) for r in rows]
+    if arrival_years != sorted(arrival_years):
+        raise SystemExit("build_portfolio_data: scored storms are not in order of arrival")
 
     return {
         "id": "btngd",
@@ -234,18 +259,22 @@ def card_btngd() -> dict:
                          + (f", {l_ob} losses" if l_ob else "")),
         },
         "axis_note": (f"Percentage points gained over ranking counties by size: the share of all outages in the top "
-                      f"{top.group(1)}% of counties. Blue: the rule did better; gold: worse. Scored: the {n} storms "
-                      f"with a National Hurricane Center advisory 48 hours before arrival, of {len(rows_48)} "
-                      f"eligible ({', '.join(unscored)} had none)."),
-        "result": (f"With actual winds the rule wins {w_ob} of {n} storms; with the 48-hour forecast, {w_fc}. "
-                   "The forecast\u2019s track error, not the rule, is the limit."),
+                      f"{top.group(1)}% of counties. Blue: the rule did better; gold: worse. Storms in order of "
+                      f"arrival, {rows[0]['storm']} ({arrival_years[0]}) to {rows[-1]['storm']} "
+                      f"({arrival_years[-1]}). Of the {n_dataset} storms, {len(rows_48)} are eligible "
+                      f"({rule.group(1)} or more counties and at least {rule.group(2)} earlier storms); scored: "
+                      f"{n} of the {len(rows_48)}, those with a National Hurricane Center advisory 48 hours before "
+                      f"arrival ({', '.join(unscored)} had none)."),
+        "result": (f"With the 48-hour forecast the rule won {w_fc} of the {n} storms, tied {t_fc} and lost {l_fc}; "
+                   f"with actual winds it won {w_ob}, tied {t_ob} and lost {l_ob}."),
         "verdict": "NO-GO",
         "verdict_plain": "the rule failed the pass/fail test set before scoring",
         "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
         "links": [],
-        "links_note": "Write-up and code coming.",
+        "links_note": "Status: write-up and code in progress (December 2026).",
         "source": [source("before-the-network-goes-dark", BTNGD, rel),
-                   source("before-the-network-goes-dark", BTNGD, metrics_rel)],
+                   source("before-the-network-goes-dark", BTNGD, metrics_rel),
+                   source("before-the-network-goes-dark", BTNGD, rule_rel)],
         "built_at": now(),
     }
 
@@ -350,6 +379,11 @@ def card_retention() -> dict:
 
 # --- Medicaid expansion ---------------------------------------------------------------------------------------------
 
+MEDICAID_RESULT = re.compile(
+    r"In expansion states, the uninsured rate among low-income adults fell\s+(?P<pp>\d+\.\d) percentage points more "
+    r"than in comparison states \(\u2212(?P=pp) points, 95% interval \u2212(?P<far>\d+\.\d) to \u2212(?P<near>\d+\.\d)\)\.")
+
+
 def card_medicaid() -> dict:
     rel = "content/data/medicaid-event-study.csv"
     with open(TDS / rel, encoding="utf-8", newline="") as fh:
@@ -368,20 +402,41 @@ def card_medicaid() -> dict:
     m = re.search(r"## Result\s+\*\*(.+?)\*\*", text, re.S)
     if not m:
         raise SystemExit("build_portfolio_data: no bold result line under '## Result' in the Medicaid page")
-    takeaway = " ".join(m.group(1).split())
+    r = MEDICAID_RESULT.fullmatch(" ".join(m.group(1).split()))
+    if not r:
+        raise SystemExit("build_portfolio_data: the Medicaid page's result line changed; update the card")
+    post = [p["t"] for p in points if p["t"] >= 0]
+    if post != list(range(0, max(post) + 1)) or any(p["estimate"] >= 0 for p in points if p["t"] >= 0):
+        raise SystemExit("build_portfolio_data: post-expansion estimates are not all below zero; reword the card")
+    years = re.search(r"Public Use Microdata Sample, (\d{4})\u2013(\d{4})", text)
+    if not years or "KFF" not in text or not re.search(r"states not yet treated\s+and never treated", text):
+        raise SystemExit("build_portfolio_data: the Medicaid page's data or comparison wording changed")
     low = min(p["lo"] for p in points)
     ticks = list(range(0, int(low) - 5, -5))           # 0, -5, -10, ... below the lowest interval
     return {
         "id": "medicaid",
         "eyebrow": "Program evaluation \u00b7 \u201cDid it work?\u201d",
         "title": "Medicaid expansion and uninsured rates",
-        "question": "Did states that expanded Medicaid see fewer uninsured residents?",
+        "question": ("Did the uninsured rate among low-income adults fall more in states that expanded Medicaid "
+                     "than in states that did not?"),
         "points": points,
         "y_ticks": [{"value": v, "display": num(v, 0)} for v in ticks],
-        "chart_note": ("Change in the uninsured rate among low-income adults, in percentage points (pp), by year "
-                       "relative to expansion, with 95% intervals. Select a year for its estimate."),
-        "takeaway_label": "Takeaway, average over the years after expansion",
-        "takeaway": takeaway,
+        "chart_note": ("Change in the uninsured rate among low-income adults (19\u201364, under 138% of the poverty "
+                       "line), expansion states compared with comparison states, in percentage points (pp), by year "
+                       "relative to expansion, with 95% intervals. Below zero: fewer uninsured. Select a year for "
+                       "its estimate."),
+        "takeaway_label": "Takeaway",
+        # Same sign as the chart: a fall is negative.
+        "takeaway": (f"Uninsured rates among low-income adults fell by {r['pp']} percentage points more in "
+                     f"expansion states than in comparison states (\u2212{r['pp']} points, 95% interval "
+                     f"\u2212{r['far']} to \u2212{r['near']}), averaged over the expansion year and the "
+                     f"{WORDS[max(post)]} years after."),
+        "design": ("Comparison group: states that had not yet expanded, or never did, over the same years. The "
+                   "estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the "
+                   "years before expansion are consistent with that overall, but the states that expanded in 2015 "
+                   "were already drifting, and dropping them leaves the result unchanged."),
+        "data_note": (f"Data: U.S. Census Bureau, American Community Survey 1-year microdata, "
+                      f"{years.group(1)}\u2013{years.group(2)}; expansion dates from KFF."),
         "shows": "Difference-in-differences with staggered adoption.",
         "links": [{"label": "Full analysis",
                    "href": "https://thresholddatasciences.com/analysis/medicaid-expansion-uninsured/"}],
@@ -421,11 +476,11 @@ def card_mlb() -> dict:
         "of": of,
         "views": [{"id": "count", "label": "League-seasons"}, {"id": "share", "label": "Share"}],
         "outcomes": outcomes,
-        "chart_note": {"count": f"League-seasons out of {of} where the proposed rules change the outcome.",
-                       "share": f"Share of the {of} league-seasons where the proposed rules change the outcome."},
         "aria": (f"Of {of} league-seasons: playoff field changes in {e['field']}, byes move in {e['byes']}, "
                  f"seeds change in {e['seeds']}"),
-        "takeaway": "The .500 rule rarely binds; dropping automatic division berths changes far more.",
+        # The rows count the two rules together, so the takeaway attributes no outcome to either rule.
+        "takeaway": (f"With the two rules together, the playoff field changes in {e['field']} of the {of} "
+                     f"league-seasons; seeding changes far more often, in {e['seeds']}."),
         "takeaway_label": "So far",
         "shows": "Policy simulation on historical data (Lahman database).",
         "links": [],
@@ -446,12 +501,12 @@ def card_breach() -> dict:
         "id": "breach",
         "eyebrow": "Data engineering \u00b7 dissertation",
         "title": "Breach disclosure research pipeline",
-        "question": "Turning public breach records into events a study can trust.",
+        "question": ("Turning publicly reported breach notices, compiled in the licensed Privacy Rights "
+                     "Clearinghouse chronology, into events a study can trust."),
         "flow": [{"display": m.group(1), "label": "breach notices"},
                  {"display": m.group(2), "label": "distinct events"}],
-        "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. Breach notices from the Privacy "
-                  "Rights Clearinghouse chronology (licensed); its terms do not allow redistribution, so there is no "
-                  "public download."),
+        "shows": ("Deduplication, entity linking, a Python and Snowflake pipeline. The chronology's terms do not "
+                  "allow redistribution, so there is no public download."),
         "links": [],
         "source": [source("Website", HERE, rel)],
         "built_at": now(),
@@ -465,10 +520,8 @@ def card_fiber() -> dict:
         "title": "Competition Without Discipline?",
         "question": ("Does fiber entry push cable incumbents to improve service? Pre-registered staggered "
                      "difference-in-differences on FCC complaint and broadband data."),
-        "note": "Results appear here once the paper is submitted.",
-        # Same sentence as site.py's SITE["employer_note"] (tests check they match).
-        "disclosure": ("The author works for a US cable operator. Views are his own; no employer information "
-                       "was used."),
+        "note": "Status: in progress (December 2026).",
+        # The employer disclosure is page-level now (site.py SITE["employer_note"], at the foot of the page).
         "links": [],
         "source": [{"note": "Text only; no results are shown."}],
         "built_at": now(),
@@ -477,7 +530,8 @@ def card_fiber() -> dict:
 
 def build() -> dict:
     retention, sim_js = card_retention()
-    cards = [card_wtngd(), card_btngd(), retention, card_medicaid(), card_mlb(), card_breach(), card_fiber()]
+    wtngd, n_storms = card_wtngd()
+    cards = [wtngd, card_btngd(n_storms), retention, card_medicaid(), card_mlb(), card_breach(), card_fiber()]
     data = {"version": 1, "generated_by": "tools/build_portfolio_data.py", "cards": cards}
     body = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if len(body.encode("utf-8")) > MAX_BYTES:

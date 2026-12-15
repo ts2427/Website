@@ -95,10 +95,14 @@ class ExpectedValues(unittest.TestCase):
                          {"power": 58.0, "transport": 30.1, "damage": 6.4, "unattributed": 5.9})
         self.assertEqual([s["label"] for s in c["causes"]], ["Power", "Transport", "Damage", "Unattributed"])
         self.assertEqual({z["key"]: z["value"] for z in c["zones"]}, {"inside 64 kt": 32.4, "outside 34 kt": 0.7})
-        self.assertIn("Across 20 storms, the median time for half of a storm's peak outages to clear was 2 days",
+        # every count is tied to the 22, with the data's own reason (review, 15 Dec 2026)
+        self.assertIn("Across 20 of the 22 storms, the median time for half of a storm's peak outages to clear was "
+                      "2 days (Nate and Nicole had no report after their peak, so no recovery could be observed)",
                       c["takeaway"])
         self.assertIn("22 hurricanes and tropical storms, 2017\u20132026", c["eyebrow"])
-        self.assertIn("the 17 storms whose reports print cause columns (2019\u20132026)", c["causes_note"])
+        self.assertIn("17 of the 22 storms (2019\u20132026), pooled; the reports for the other 5 (2017\u20132018) "
+                      "print no cause columns", c["causes_note"])
+        self.assertIn({"label": "Data (DOI)", "href": "https://doi.org/10.5281/zenodo.24477809"}, c["links"])
         self.assertIn("Shares add to 100.4%", c["causes_note"])
 
     def test_btngd(self):
@@ -114,16 +118,27 @@ class ExpectedValues(unittest.TestCase):
         for s in c["storms"]:
             for key in ("forecast", "observed"):
                 self.assertEqual(s[key], round(s[key], 1), "gains are points to 1 decimal")
-        self.assertIn("wins 12 of 13 storms", c["result"])
-        self.assertIn("forecast, 7.", c["result"])
+        self.assertEqual(c["result"], "With the 48-hour forecast the rule won 7 of the 13 storms, tied 1 and lost 5; "
+                                      "with actual winds it won 12, tied 1 and lost 0.")
+        self.assertNotIn("track error", json.dumps(c))
+        # Milton's forecast and observed gains are equal in scores_by_storm.csv (checked 15 Dec 2026), not a copy error
+        milton = next(s for s in c["storms"] if s["name"] == "Milton")
+        self.assertEqual((milton["forecast"], milton["observed"]), (16.9, 16.9))
+        self.assertEqual(c["storms"][-1]["name"], "Isaias", "in order of arrival: Isaias is the 2026 storm")
 
     def test_medicaid(self):
         c = self.cards["medicaid"]
         self.assertEqual([p["t"] for p in c["points"]], list(range(-5, 6)))
         ref = next(p for p in c["points"] if p["t"] == -1)
         self.assertEqual((ref["estimate"], ref["lo"], ref["hi"]), (0.0, 0.0, 0.0))
-        self.assertEqual(c["takeaway"], "Expansion lowered the uninsured rate among low-income adults by "
-                                        "7.2 percentage points (95% interval 4.6 to 9.7).")
+        self.assertEqual(c["takeaway"], "Uninsured rates among low-income adults fell by 7.2 percentage points more "
+                                        "in expansion states than in comparison states (\u22127.2 points, 95% interval "
+                                        "\u22129.7 to \u22124.6), averaged over the expansion year and the five years "
+                                        "after.")
+        self.assertTrue(all(p["estimate"] < 0 for p in c["points"] if p["t"] >= 0), "chart and takeaway agree in sign")
+        self.assertIn("low-income adults", c["question"])
+        self.assertIn("parallel", c["design"])
+        self.assertTrue(c["data_note"].startswith("Data: U.S. Census Bureau, American Community Survey"))
 
     def test_mlb(self):
         c = self.cards["mlb"]
@@ -135,19 +150,21 @@ class ExpectedValues(unittest.TestCase):
         c = self.cards["breach"]
         self.assertEqual([f["display"] for f in c["flow"]], ["1,054", "489"])
         self.assertEqual(c["flow"][0]["label"], "breach notices")
-        self.assertIn("Breach notices from the Privacy Rights Clearinghouse chronology (licensed)", c["shows"])
+        self.assertIn("publicly reported breach notices, compiled in the licensed Privacy Rights Clearinghouse "
+                      "chronology", c["question"])
         self.assertIn("terms do not allow redistribution", c["shows"])
 
     def test_phase1_wording(self):
         self.assertEqual(self.cards["fiber"]["eyebrow"], "Working paper \u00b7 2026")
-        self.assertEqual(self.cards["fiber"]["disclosure"],
-                         "The author works for a US cable operator. Views are his own; no employer information "
-                         "was used.")
+        self.assertNotIn("disclosure", self.cards["fiber"], "the employer disclosure is page-level")
+        self.assertEqual(self.cards["fiber"]["note"], "Status: in progress (December 2026).")
         b = self.cards["btngd"]
         self.assertEqual(b["verdict_plain"], "the rule failed the pass/fail test set before scoring")
-        self.assertIn("Scored: the 13 storms with a National Hurricane Center advisory 48 hours before arrival, "
-                      "of 16 eligible (Barry, Nicole, Debby had none)", b["axis_note"])
-        self.assertEqual(self.cards["medicaid"]["takeaway_label"], "Takeaway, average over the years after expansion")
+        self.assertIn("Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); "
+                      "scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival "
+                      "(Barry, Nicole, Debby had none)", b["axis_note"])
+        self.assertEqual(b["links_note"], "Status: write-up and code in progress (December 2026).")
+        self.assertEqual(self.cards["medicaid"]["takeaway_label"], "Takeaway")
         r = self.cards["retention"]
         self.assertEqual(r["headline"]["value"], 1660)
         self.assertTrue(r["note"].startswith("Steady-churn scenario"))

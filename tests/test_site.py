@@ -69,6 +69,17 @@ class Structure(unittest.TestCase):
         self.assertEqual(body.count("scholar.google.com"), 1, "one Google Scholar link in the body")
         self.assertEqual(body.count('href="https://orcid.org'), 1, "one ORCID link in the body")
 
+    def test_home_facts(self):
+        """Review of 15 Dec 2026: location, degree wording, one FormSubmit sentence, APA author lists."""
+        html = read("index.html")
+        self.assertIn('<div class="contact-label">Location</div>\n            <div class="contact-value">Pensacola, Florida</div>',
+                      html)
+        self.assertIn("BAS, Business and Management (Organizational Administration)", html)
+        self.assertNotIn("BAS in Organizational Administration", html)
+        self.assertEqual(html.count("relayed by FormSubmit"), 1, "the footer's copy only")
+        self.assertIn("Spivey, T. D., &amp; McIlveene, T.", html)
+        self.assertIn("Batchelor, J. H., Spivey, T. D., &amp; McIlveene, T.", html)
+
     def test_blog_index_one_link_per_card(self):
         html = read("blog/index.html")
         for card in re.findall(r'<div class="post-card">(.*?)\n    </div>\n  ', html, re.S):
@@ -90,7 +101,10 @@ class Disclosure(unittest.TestCase):
             if p.name == "index.html":
                 continue
             self.assertEqual(self.EMPLOYER_NOTE in p.read_text(encoding="utf-8"), p.stem in flagged, p.name)
-        self.assertIn(self.EMPLOYER_NOTE, read("portfolio.html"), "fiber paper card")
+        pf = read("portfolio.html")
+        self.assertIn(f'<p class="pf-foot">Each project lists its sources and licences on its own page. '
+                      f'{self.EMPLOYER_NOTE}</p>', pf, "page-level, not on the fiber card")
+        self.assertEqual(pf.count(self.EMPLOYER_NOTE), 1)
 
     def test_privacy_link_in_every_footer(self):
         for rel in PAGES:

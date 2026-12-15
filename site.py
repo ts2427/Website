@@ -171,7 +171,7 @@ def _authors_line(authors):
         return "Sole author"
     if len(authors) <= 1:
         return "".join(authors)
-    return ", ".join(authors[:-1]) + (", & " if len(authors) > 2 else " & ") + authors[-1]
+    return ", ".join(authors[:-1]) + ", & " + authors[-1]
 
 
 def _paper_view(p):
@@ -391,7 +391,7 @@ SITE = {
         "disclosure, competition in broadband markets, and IT governance."
     ),
     "email": "tspivey@pensacolastate.edu",
-    "location_lines": ["Pensacola State College", "Pensacola, Florida"],
+    "location_lines": ["Pensacola, Florida"],
     "cv_url": "timothy-spivey-cv.pdf",
     "links": {
         "linkedin": "https://www.linkedin.com/in/tispivey/",
@@ -462,8 +462,8 @@ ABOUT = {
         "the ones practitioners recognize.",
 
         "He holds an MBA in Business Analytics from the University of West Florida "
-        "and a BAS in Organizational Administration from Pensacola State College — "
-        "where he now teaches.",
+        "and a BAS, Business and Management (Organizational Administration), from "
+        "Pensacola State College — where he now teaches.",
     ],
     # Fallback if headshot.jpg is ever removed — the local file wins when present.
     "portrait": ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
@@ -1649,8 +1649,8 @@ def render_portfolio():
         og_image="static/portfolio-card.png",
         og_image_alt=f"Data portfolio: public data, honest tests. {SITE['name']}",
         page_title=f"Data portfolio | {SITE['name']}",
-        page_desc=("Data projects by Timothy D. Spivey: public data, pre-set rules and honest tests, each with "
-                   "a small interactive preview and links to the full analysis, code and data."),
+        page_desc=("Data projects by Timothy D. Spivey: public data and honest tests, each with a small interactive "
+                   "preview and links to the analysis, code or data where they are public."),
         page_url=f"{SITE['base_url']}/portfolio",
     )
 
@@ -2681,7 +2681,7 @@ TEMPLATE = r"""<!DOCTYPE html>
             <textarea id="f-message" name="message" placeholder="Your message&hellip;" required></textarea>
           </div>
           <button class="btn-submit" type="submit">Send Message</button>
-          <p class="form-note">{{ site.form_note }} <a href="privacy">Privacy</a></p>
+          <p class="form-note"><a href="privacy">How form messages are handled</a></p>
         </form>
       </div>
     </div>
@@ -3213,7 +3213,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <div class="pf-hero-inner">
     <div class="blog-kicker">Data portfolio</div>
     <h1>Public data, honest tests, decisions people can use</h1>
-    <p class="pf-intro">Each project starts from messy public records, sets its rules before looking at results, and reports what it found, including when the answer was no. Each card links to more where it can be shared: the full analysis, code or data.</p>
+    <p class="pf-intro">Each project starts from messy public records and reports what it found, including when the answer was no. Where a project was pre-registered, the card says so. Each card links to the analysis, code or data where they are public.</p>
     <ul class="pf-skills" aria-label="Skills">
       <li>Data engineering</li><li>Survival analysis</li><li>Forecast evaluation</li><li>Causal inference</li><li>Decision analytics</li>
     </ul>
@@ -3314,6 +3314,8 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <p class="pf-readout" aria-live="polite">{{ med.default_readout }}</p>
     <p class="pf-small">{{ c.chart_note }}</p>
     <p class="pf-text"><strong>{{ c.takeaway_label or "Takeaway" }}:</strong> {{ c.takeaway }}</p>
+    {% if c.design %}<p class="pf-small">{{ c.design }}</p>{% endif %}
+    {% if c.data_note %}<p class="pf-small">{{ c.data_note }}</p>{% endif %}
 {{ foot(c) }}
   </article>
 
@@ -3324,7 +3326,6 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <div class="pf-panel" role="img" aria-label="{{ c.aria }}">
       {% for o in c.outcomes %}<div class="pf-row"><span class="pf-row-label">{{ o.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format(o.share) }}%"></div></div><span class="pf-row-value"><span data-pf-show="count">{{ o.n }}</span><span data-pf-show="share" hidden>{{ o.share_display }}</span></span></div>{% endfor %}
     </div>
-    <p class="pf-small"><span data-pf-show="count">{{ c.chart_note.count }}</span><span data-pf-show="share" hidden>{{ c.chart_note.share }}</span></p>
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
 {{ foot(c) }}
   </article>
@@ -3342,10 +3343,9 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
 {{ head(c) }}
     <p class="pf-small">{{ c.note }}</p>
-    {% if c.disclosure %}<p class="pf-small">{{ c.disclosure }}</p>{% endif %}
   </article>
   </div>
-  <p class="pf-foot">Each project lists its sources and licences on its own page.</p>
+  <p class="pf-foot">Each project lists its sources and licences on its own page. {{ site.employer_note }}</p>
 </div>
 </main>
 
