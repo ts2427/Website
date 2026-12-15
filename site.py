@@ -292,9 +292,9 @@ _pos_title = clean(POSITION["title"])
 _pos_school = clean(POSITION["school"])
 _pos_dept = clean(POSITION["department"])
 
-# The About section opens with the hero's idea (RESEARCH_STATEMENT), in the third person.
-_BIO_IDEA = ("He studies how the public data behind regulatory research is built, and how fixing it "
-             "changes what we conclude about disclosure rules and the markets they govern.")
+# The About section's second sentence (round 2: it no longer repeats the hero).
+_BIO_IDEA = ("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
+             "when it is measured correctly.")
 
 DEGREE_WORDING = {
     "candidate": {
@@ -450,12 +450,10 @@ ABOUT = {
     "paragraphs": [
         DEGREE["bio_first"],
 
-        "Breach disclosure is the core of that work: the dissertation examines what "
-        "mandatory breach disclosure timing actually does — to markets, to "
-        "organizations, and to boards. The question is not whether disclosure matters. It is whether mandating "
-        "when a firm discloses produces the benefit regulators assumed it would, "
-        "and whether the public data used to answer that question can support "
-        "the answer. The empirical design compares breaches at carriers subject "
+        "Breach disclosure is the core: the dissertation asks whether the public "
+        "data used to judge mandatory breach disclosure can support the conclusions "
+        "drawn from it, and what changes when breaches are counted as events and "
+        "regulatory status is taken from the FCC's records. The empirical design compares breaches at carriers subject "
         "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
         "public firms, using breach notices from the Privacy Rights Clearinghouse "
         "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
@@ -472,8 +470,7 @@ ABOUT = {
         "Pensacola State College. More than 15 years in telecom operations lie "
         "beneath the research: he has built reporting pipelines, executive "
         "scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get "
-        "made under real pressure. That is why the empirical questions he chases are "
-        "the ones practitioners recognize.",
+        "made under real pressure. That experience shapes which questions he asks.",
 
         "He holds an MBA in Business Analytics from the University of West Florida "
         "and a BAS, Business and Management (Organizational Administration), from "
@@ -500,7 +497,7 @@ ABOUT = {
 
 RESEARCH = {
     "intro": (
-        "Two lines of empirical work: mandatory disclosure and markets, the core, "
+        "Two lines of empirical work: mandatory disclosure and markets (the core), "
         "and competition and regulation in broadband. Other work covers security "
         "culture and IT governance."
     ),
@@ -509,8 +506,8 @@ RESEARCH = {
 TEACHING = {
     "intro": (
         "Courses taught at Pensacola State College and the University of West "
-        "Florida, the business courses I am credentialed to teach, and the "
-        "information systems and analytics courses my research prepares me for."
+        "Florida, the business courses he is credentialed to teach, and the "
+        "information systems and analytics courses his research prepares him for."
     ),
     # rendered only if the file exists (the build also fails on any missing image)
     "photo": "clocktower.jpg" if os.path.exists(os.path.join(HERE, "clocktower.jpg")) else "",
@@ -2681,7 +2678,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <h2>Download Full Curriculum Vitae</h2>
   <p>Academic history, complete publication list, applied work, and service record.</p>
   <div class="cv-buttons">
-    <a href="{{ site.cv_url }}" target="_blank" class="btn btn-primary">
+    <a href="{{ site.cv_url }}" class="btn btn-primary">
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
       Download CV (PDF)
     </a>

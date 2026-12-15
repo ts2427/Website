@@ -269,8 +269,18 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn(f'<p class="hero-statement">{statement}</p>', home)
         about = home[home.index('<section id="about">'):home.index('<section id="dissertation">')]
         first = re.search(r"<p>(.*?)</p>", about).group(1)
-        self.assertIn("He studies how the public data behind regulatory research is built", first)
-        self.assertIn("Breach disclosure is the core of that work", about)
+        self.assertIn("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
+                      "when it is measured correctly.", first)
+        self.assertNotIn("He studies how the public data", about, "the About section no longer repeats the hero")
+        self.assertIn("Breach disclosure is the core: the dissertation asks whether the public data", about)
+        self.assertIn("That experience shapes which questions he asks.", about)
+        teaching = home[home.index('<section id="teaching">'):home.index('<section id="service">')]
+        self.assertIn("the business courses he is credentialed to teach", teaching)
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", about + teaching), r"\b(I|my|me)\b")
+        self.assertIn("<span>Entrepreneurship Marketing and Sales</span>", teaching)
+        self.assertNotIn("Spring 2027", teaching)
+        self.assertIn("mandatory disclosure and markets (the core), and competition", home)
+        self.assertNotRegex(home, r'href="timothy-spivey-cv\.pdf"[^>]*target=')
         self.assertIn('<h3 class="stream-title">Other work: security culture and IT governance</h3>', home)
 
     def test_shared_head(self):
