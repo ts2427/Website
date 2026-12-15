@@ -292,6 +292,15 @@ class SearchAndSharing(unittest.TestCase):
             else:
                 self.assertIsNone(ld, p.name)
 
+    def test_pages_excludes_sources(self):
+        """Pages builds with Jekyll; _config.yml keeps the sources out of the published site (15 Dec 2026)."""
+        import yaml
+        cfg = yaml.safe_load(read("_config.yml"))
+        for path in ("content", "docs", "tools", "scripts", "site.py"):
+            self.assertIn(path, cfg["exclude"])
+        for rel in PAGES + ["404.html", "thanks.html"]:
+            self.assertNotRegex(read(rel), r'(href|src)="/?(content|docs|tools|scripts|tests)/|(href|src)="/?site\.py"', rel)
+
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):

@@ -1,0 +1,14 @@
+# GitHub Pages builds this repository with Jekyll. Keep the site's sources out of the published site
+# (decision of 15 Dec 2026: /content/papers.yaml, /site.py and /docs/ were being served).
+exclude:
+  - content
+  - docs
+  - tools
+  - scripts
+  - tests
+  - site.py
+  - requirements.txt
+  - README.md
+  - "*.docx"
+  - __pycache__
+  - desktop.ini
