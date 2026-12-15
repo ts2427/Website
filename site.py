@@ -3336,6 +3336,15 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     {% if c.links %}<p class="pf-links">{% for l in c.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}</p>{% elif c.links_note %}<p class="pf-small">{{ c.links_note }}</p>{% endif %}
 {%- endmacro %}
 
+{% set c = cards.breach %}
+  <article class="pf-card" id="pf-{{ c.id }}">
+{{ head(c) }}
+    <div class="pf-flow">
+      {% for f in c.flow %}<div class="pf-flow-box"><strong>{{ f.display }}</strong><span>{{ f.label }}</span></div>{% if not loop.last %}<svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg>{% endif %}{% endfor %}
+    </div>
+{{ foot(c) }}
+  </article>
+
 {% set c = cards.wtngd %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
@@ -3356,9 +3365,16 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ foot(c) }}
   </article>
 
+{% set c = cards.fiber %}
+  <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
+{{ head(c) }}
+    <p class="pf-small">{{ c.note }}</p>
+  </article>
+
 {% set c = cards.btngd %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
+    <p class="pf-text">{{ c.rule }}</p>
 {{ toggle(c, "Choose which winds") }}
     {% for v in c.views %}
     <div class="pf-panel" data-pf-panel="{{ v.id }}"{% if not loop.first %} hidden{% endif %}>
@@ -3370,27 +3386,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     </div>
     {% endfor %}
     <p class="pf-small">{{ c.axis_note }}</p>
-    <p class="pf-text"><strong>Result: {{ c.verdict }}</strong> ({{ c.verdict_plain }}). {{ c.result }}</p>
-{{ foot(c) }}
-  </article>
-
-{% set c = cards.retention %}
-  <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
-{{ head(c) }}
-    {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
-    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
-      {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
-    </div>
-    <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
-      {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
-    </div>
-    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
-    <table class="pf-table" data-pf-nojs>
-      <caption>{{ c.table_caption }}</caption>
-      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
-      <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
-    </table>
-    <p class="pf-small">{{ c.note }}</p>
+    <p class="pf-text"><strong>Result ({{ c.verdict }}):</strong> {{ c.result }}</p>
 {{ foot(c) }}
   </article>
 
@@ -3418,6 +3414,26 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ foot(c) }}
   </article>
 
+{% set c = cards.retention %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
+{{ head(c) }}
+    {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
+    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
+      {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
+    </div>
+    <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
+      {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
+    </div>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
+    <table class="pf-table" data-pf-nojs>
+      <caption>{{ c.table_caption }}</caption>
+      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
+      <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    <p class="pf-small">{{ c.note }}</p>
+{{ foot(c) }}
+  </article>
+
 {% set c = cards.mlb %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
@@ -3428,23 +3444,8 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
 {{ foot(c) }}
   </article>
-
-{% set c = cards.breach %}
-  <article class="pf-card" id="pf-{{ c.id }}">
-{{ head(c) }}
-    <div class="pf-flow">
-      {% for f in c.flow %}<div class="pf-flow-box"><strong>{{ f.display }}</strong><span>{{ f.label }}</span></div>{% if not loop.last %}<svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg>{% endif %}{% endfor %}
-    </div>
-{{ foot(c) }}
-  </article>
-
-{% set c = cards.fiber %}
-  <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
-{{ head(c) }}
-    <p class="pf-small">{{ c.note }}</p>
-  </article>
   </div>
-  <p class="pf-foot">Each project lists its sources and licences on its own page. {{ site.employer_note }}</p>
+  <p class="pf-foot">Each card names its data source; linked projects give full sources and licences.</p>
 </div>
 </main>
 

@@ -140,7 +140,10 @@ def card_wtngd() -> tuple[dict, int]:
     for key, label in (("inside 64 kt", "Inside 64-kt winds"), ("outside 34 kt", "Outside 34-kt winds")):
         v = round(zones_raw[key]["value"], 1)
         check(f"WTNGD peak share '{key}'", v, EXPECTED["wtngd_zones"][key])
-        zones.append({"key": key, "label": label, "value": v, "display": f"{num(v)}%"})
+        zones.append({"key": key, "label": label, "value": v, "display": f"{num(v)}%",
+                      "n_storms": zones_raw[key]["n_storms"]})
+        if not zones_raw[key]["method"].startswith("sum of county peak sites out / sum of sites served"):
+            raise SystemExit("build_portfolio_data: the wind-zone shares are no longer pooled; reword the caption")
 
     days = res["chapter_4"]["headlines"]["median_time_to_50pct_restored"]["value"]
     n_days_storms = res["chapter_4"]["headlines"]["median_time_to_50pct_restored"]["n"]
@@ -179,10 +182,13 @@ def card_wtngd() -> tuple[dict, int]:
                         f"{n_storms} storms ({cause_years[0]}\u2013{cause_years[-1]}), pooled; the reports for the "
                         f"other {len(no_causes)} ({no_causes_years[0]}\u2013{no_causes_years[-1]}) print no cause "
                         f"columns. "
-                        f"Shares add to {num(total)}%: some sites are reported under more than one cause "
+                        f"Shares sum to {num(total)}% because some sites are reported under more than one cause "
                         f"({num(over)}%)."),
         "zones": zones,
-        "zones_note": "Peak share of cell sites out, by county wind zone.",
+        "zones_note": (f"Peak share of cell sites out, pooled across storms (all sites out over all sites served): "
+                       f"counties inside hurricane-force winds (64 kt+), {zones[0]['n_storms']} storms, vs. outside "
+                       f"tropical-storm-force winds (under 34 kt), the {zones[1]['n_storms']} storms with such "
+                       f"counties."),
         "takeaway": ("Towers mostly stand; they go quiet when they lose power or their network link. "
                      f"Across {n_days_storms} of the {n_storms} storms, the median time "
                      f"for half of a storm's peak outages to clear was {int(days)} days ({left_names} had no "
@@ -235,6 +241,17 @@ def card_btngd(n_dataset: int) -> dict:
     top = re.search(r"top (\d+)% of counties", (BTNGD / metrics_rel).read_text(encoding="utf-8"))
     if not top:
         raise SystemExit("build_portfolio_data: could not read the top-share rule from metrics.py")
+    verdict_rel = "results/verdict.json"
+    verdict = json.loads((BTNGD / verdict_rel).read_text(encoding="utf-8"))
+    check("Before: verdict wins/ties/losses", (verdict["wins"], verdict["ties"], verdict["losses"]), tally(fc))
+    check("Before: verdict storms", verdict["n_storms"], len(rows))
+    check("Before: verdict", verdict["verdict"], "NO-GO")
+    held = [verdict["a_median_gain_ge_5pts"], verdict["b_sign_test"], verdict["c_ci90_above_zero"]]
+    plan = (BTNGD / "docs" / "analysis_plan.md").read_text(encoding="utf-8")
+    for clause in ("median storm-by-storm gain in capture (zone rule minus size ranking) of at least 5 percentage "
+                   "points", "ties counted as losses", "90% interval for the mean gain"):
+        if clause not in " ".join(plan.split()):
+            raise SystemExit(f"build_portfolio_data: the plan's go rule changed ({clause!r}); reword the card")
     rule_rel = "src/observed_checks.py"
     rule = re.search(r"^MIN_COUNTIES, MIN_EARLIER = (\d+), (\d+)$", (BTNGD / rule_rel).read_text(encoding="utf-8"), re.M)
     if not rule:
@@ -258,15 +275,23 @@ def card_btngd(n_dataset: int) -> dict:
             "observed": (f"Gain by storm with actual winds: {w_ob} wins, {t_ob} tie"
                          + (f", {l_ob} losses" if l_ob else "")),
         },
-        "axis_note": (f"Percentage points gained over ranking counties by size: the share of all outages in the top "
-                      f"{top.group(1)}% of counties. Blue: the rule did better; gold: worse. Storms in order of "
+        # The rule and the pass test, from the pre-registered plan (docs/analysis_plan.md) and src/backtest.py.
+        "rule": ("The rule ranks counties by expected outages: the share of cell sites out in earlier storms in the "
+                 "wind zone the forecast puts the county in, times its number of cell sites. Pass test, set before "
+                 f"scoring: a median gain of at least 5 points, at least {verdict['wins_needed']} wins of {n} storms "
+                 "(ties count as losses), and a 90% interval for the mean gain above zero."),
+        "axis_note": (f"Bars show how much more of a storm's outages its top {top.group(1)}% of counties caught under "
+                      f"the rule than under a ranking by number of cell sites did, in percentage points. Blue: the "
+                      f"rule did better; gold: worse. Storms in order of "
                       f"arrival, {rows[0]['storm']} ({arrival_years[0]}) to {rows[-1]['storm']} "
                       f"({arrival_years[-1]}). Of the {n_dataset} storms, {len(rows_48)} are eligible "
                       f"({rule.group(1)} or more counties and at least {rule.group(2)} earlier storms); scored: "
                       f"{n} of the {len(rows_48)}, those with a National Hurricane Center advisory 48 hours before "
                       f"arrival ({', '.join(unscored)} had none)."),
-        "result": (f"With the 48-hour forecast the rule won {w_fc} of the {n} storms, tied {t_fc} and lost {l_fc}; "
-                   f"with actual winds it won {w_ob}, tied {t_ob} and lost {l_ob}."),
+        "result": (f"Failed the pass/fail test set before scoring (it needed {verdict['wins_needed']} of {n}); it won "
+                   f"{w_fc}, tied {t_fc} and lost {l_fc}"
+                   + ("; none of the three conditions held" if not any(held) else "") + ". "
+                   f"With actual winds in place of the forecast, it won {w_ob}, tied {t_ob} and lost {l_ob}."),
         "verdict": "NO-GO",
         "verdict_plain": "the rule failed the pass/fail test set before scoring",
         "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
@@ -274,7 +299,9 @@ def card_btngd(n_dataset: int) -> dict:
         "links_note": "Status: write-up and code in progress (December 2026).",
         "source": [source("before-the-network-goes-dark", BTNGD, rel),
                    source("before-the-network-goes-dark", BTNGD, metrics_rel),
-                   source("before-the-network-goes-dark", BTNGD, rule_rel)],
+                   source("before-the-network-goes-dark", BTNGD, rule_rel),
+                   source("before-the-network-goes-dark", BTNGD, verdict_rel),
+                   source("before-the-network-goes-dark", BTNGD, "docs/analysis_plan.md")],
         "built_at": now(),
     }
 
@@ -410,6 +437,11 @@ def card_medicaid() -> dict:
     if post != list(range(0, max(post) + 1)) or any(p["estimate"] >= 0 for p in points if p["t"] >= 0):
         raise SystemExit("build_portfolio_data: post-expansion estimates are not all below zero; reword the card")
     years = re.search(r"Public Use Microdata Sample, (\d{4})\u2013(\d{4})", text)
+    # the 2015 states' pre-period estimates are negative (already falling): e = -6: -4.3 points; e = -5: -3.3 points
+    drift = re.search(r"2015 states \(Indiana, New Hampshire, Pennsylvania\) were\s+already drifting \(e = \u22126: "
+                      r"\u2212(\d\.\d) points", text)
+    if not drift:
+        raise SystemExit("build_portfolio_data: the Medicaid page's pre-trend wording changed; reword the card")
     if not years or "KFF" not in text or not re.search(r"states not yet treated\s+and never treated", text):
         raise SystemExit("build_portfolio_data: the Medicaid page's data or comparison wording changed")
     low = min(p["lo"] for p in points)
@@ -429,13 +461,13 @@ def card_medicaid() -> dict:
         "takeaway_label": "Takeaway",
         # Same sign as the chart: a fall is negative.
         "takeaway": (f"Uninsured rates among low-income adults fell by {r['pp']} percentage points more in "
-                     f"expansion states than in comparison states (\u2212{r['pp']} points, 95% interval "
-                     f"\u2212{r['far']} to \u2212{r['near']}), averaged over the expansion year and the "
-                     f"{WORDS[max(post)]} years after."),
+                     f"expansion states than in comparison states (95% interval {r['near']} to {r['far']} points), "
+                     f"averaged over the expansion year and the {WORDS[max(post)]} years after."),
         "design": ("Comparison group: states that had not yet expanded, or never did, over the same years. The "
                    "estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the "
-                   "years before expansion are consistent with that overall, but the states that expanded in 2015 "
-                   "were already drifting, and dropping them leaves the result unchanged."),
+                   "years before expansion are consistent with that overall. In the states that expanded in 2015, "
+                   "though, the uninsured rate was already falling relative to the comparison states before "
+                   "expansion; dropping them leaves the result unchanged."),
         "data_note": (f"Data: U.S. Census Bureau, American Community Survey 1-year microdata, "
                       f"{years.group(1)}\u2013{years.group(2)}; expansion dates from KFF."),
         "shows": "Difference-in-differences with staggered adoption.",
@@ -533,7 +565,8 @@ def card_fiber() -> dict:
 def build() -> dict:
     retention, sim_js = card_retention()
     wtngd, n_storms = card_wtngd()
-    cards = [wtngd, card_btngd(n_storms), retention, card_medicaid(), card_mlb(), card_breach(), card_fiber()]
+    # Card order: owner decision R3 (15 Dec 2026).
+    cards = [card_breach(), wtngd, card_fiber(), card_btngd(n_storms), card_medicaid(), retention, card_mlb()]
     data = {"version": 1, "generated_by": "tools/build_portfolio_data.py", "cards": cards}
     body = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if len(body.encode("utf-8")) > MAX_BYTES:

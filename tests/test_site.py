@@ -101,9 +101,9 @@ class Disclosure(unittest.TestCase):
         for p in posts:
             self.assertEqual(p.read_text(encoding="utf-8").count(self.EMPLOYER_NOTE), 1, p.name)
         pf = read("portfolio.html")
-        self.assertIn(f'<p class="pf-foot">Each project lists its sources and licences on its own page. '
-                      f'{self.EMPLOYER_NOTE}</p>', pf, "page-level, not on the fiber card")
-        self.assertEqual(pf.count(self.EMPLOYER_NOTE), 1)
+        self.assertIn('<p class="pf-foot">Each card names its data source; linked projects give full sources and '
+                      'licences.</p>', pf)
+        self.assertNotIn(self.EMPLOYER_NOTE, pf, "the footer disclaimer covers the portfolio (round 2)")
 
     def test_privacy_link_in_every_footer(self):
         for rel in PAGES:

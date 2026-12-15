@@ -103,7 +103,10 @@ class ExpectedValues(unittest.TestCase):
         self.assertIn("17 of the 22 storms (2019\u20132026), pooled; the reports for the other 5 (2017\u20132018) "
                       "print no cause columns", c["causes_note"])
         self.assertIn({"label": "Data (DOI)", "href": "https://doi.org/10.5281/zenodo.24477809"}, c["links"])
-        self.assertIn("Shares add to 100.4%", c["causes_note"])
+        self.assertIn("Shares sum to 100.4% because some sites are reported under more than one cause", c["causes_note"])
+        self.assertIn("pooled across storms", c["zones_note"])
+        self.assertIn("(64 kt+), 22 storms", c["zones_note"])
+        self.assertIn("(under 34 kt), the 18 storms with such counties", c["zones_note"])
 
     def test_btngd(self):
         c = self.cards["btngd"]
@@ -118,8 +121,11 @@ class ExpectedValues(unittest.TestCase):
         for s in c["storms"]:
             for key in ("forecast", "observed"):
                 self.assertEqual(s[key], round(s[key], 1), "gains are points to 1 decimal")
-        self.assertEqual(c["result"], "With the 48-hour forecast the rule won 7 of the 13 storms, tied 1 and lost 5; "
-                                      "with actual winds it won 12, tied 1 and lost 0.")
+        self.assertEqual(c["result"], "Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, "
+                                      "tied 1 and lost 5; none of the three conditions held. With actual winds in "
+                                      "place of the forecast, it won 12, tied 1 and lost 0.")
+        self.assertIn("at least 10 wins of 13 storms (ties count as losses)", c["rule"])
+        self.assertIn("ranks counties by expected outages", c["rule"])
         self.assertNotIn("track error", json.dumps(c))
         # Milton's forecast and observed gains are equal in scores_by_storm.csv (checked 15 Dec 2026), not a copy error
         milton = next(s for s in c["storms"] if s["name"] == "Milton")
@@ -132,9 +138,10 @@ class ExpectedValues(unittest.TestCase):
         ref = next(p for p in c["points"] if p["t"] == -1)
         self.assertEqual((ref["estimate"], ref["lo"], ref["hi"]), (0.0, 0.0, 0.0))
         self.assertEqual(c["takeaway"], "Uninsured rates among low-income adults fell by 7.2 percentage points more "
-                                        "in expansion states than in comparison states (\u22127.2 points, 95% interval "
-                                        "\u22129.7 to \u22124.6), averaged over the expansion year and the five years "
-                                        "after.")
+                                        "in expansion states than in comparison states (95% interval 4.6 to 9.7 "
+                                        "points), averaged over the expansion year and the five years after.")
+        self.assertEqual(c["takeaway"].count("7.2"), 1, "the figure once")
+        self.assertIn("already falling relative to the comparison states", c["design"])
         self.assertTrue(all(p["estimate"] < 0 for p in c["points"] if p["t"] >= 0), "chart and takeaway agree in sign")
         self.assertIn("low-income adults", c["question"])
         self.assertIn("parallel", c["design"])
@@ -222,8 +229,10 @@ class PageAndFile(unittest.TestCase):
             self.assertIn(s, text)
 
     def test_cards_and_sources(self):
-        self.assertEqual([c["id"] for c in self.data["cards"]],
-                         ["wtngd", "btngd", "retention", "medicaid", "mlb", "breach", "fiber"])
+        order = ["breach", "wtngd", "fiber", "btngd", "medicaid", "retention", "mlb"]     # owner decision R3
+        self.assertEqual([c["id"] for c in self.data["cards"]], order)
+        page = PAGE.read_text(encoding="utf-8")
+        self.assertEqual(sorted(order, key=lambda k: page.index(f'id="pf-{k}"')), order, "page order")
         for c in self.data["cards"]:
             self.assertTrue(c["source"], c["id"])
             self.assertRegex(c["built_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
