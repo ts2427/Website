@@ -301,6 +301,31 @@ class SearchAndSharing(unittest.TestCase):
         for rel in PAGES + ["404.html", "thanks.html"]:
             self.assertNotRegex(read(rel), r'(href|src)="/?(content|docs|tools|scripts|tests)/|(href|src)="/?site\.py"', rel)
 
+    def test_school_logos(self):
+        """About card: USA and PSC logos from the official brand files, served locally (15 Dec 2026)."""
+        for name in ("usa-logo-56h.png", "usa-logo-112h.png", "psc-logo-56h.png", "psc-logo-112h.png"):
+            data = (ROOT / "static" / "img" / name).read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", name)
+            self.assertEqual(int.from_bytes(data[20:24], "big"), 112 if "112h" in name else 56, f"{name} height")
+        home = read("index.html")
+        for key, alt in (("usa", "University of South Alabama"), ("psc", "Pensacola State College")):
+            img = re.search(rf'<img src="/?static/img/{key}-logo-56h\.png"[^>]*>', home)
+            self.assertIsNotNone(img, key)
+            tag = img.group(0)
+            self.assertIn(f'srcset="static/img/{key}-logo-112h.png 2x"', tag)
+            self.assertIn(f'alt="{alt}"', tag)
+            self.assertRegex(tag, r'width="\d+" height="56"')
+            self.assertNotIn("target=", home[home.rindex("<a ", 0, img.start()):img.start()])
+        css = home[home.index("<style>"):home.index("</style>")]
+        rules = re.findall(r"\.school-logo[^{]*\{([^}]*)\}", css)
+        self.assertTrue(rules)
+        for r in rules:
+            self.assertNotRegex(r, r"filter|opacity", "brand rules: no effects on the logos")
+
+    def test_no_hotlinked_wikimedia_images(self):
+        for rel in PAGES + ["404.html", "thanks.html", "threshold/index.html"]:
+            self.assertNotRegex(read(rel), r'(?i)(src|srcset|content)="[^"]*(wikipedia|wikimedia)\.org', rel)
+
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):

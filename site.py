@@ -434,6 +434,15 @@ ABOUT_CARD = {
                else _pos_school),
     "secondary_role": ("Adjunct Instructor · Pensacola State College"
                        if DEGREE_STAGE != "faculty" else ""),
+    # Official brand files, served from this site (never hotlinked), resized only: scripts/make_logo_copies.py makes
+    # the 1x (56 px) and 2x (112 px) copies from static/img/*-logo-horizontal.png. Shown on the card's white
+    # background with no CSS filter or opacity (both schools' brand rules).
+    "school_logos": [
+        {"src": "static/img/usa-logo-56h.png", "src2x": "static/img/usa-logo-112h.png", "width": 271, "height": 56,
+         "alt": "University of South Alabama", "href": "https://www.southalabama.edu/colleges/mcob/"},
+        {"src": "static/img/psc-logo-56h.png", "src2x": "static/img/psc-logo-112h.png", "width": 231, "height": 56,
+         "alt": "Pensacola State College", "href": "https://www.pensacolastate.edu/"},
+    ],
 }
 
 ABOUT = {
@@ -2122,6 +2131,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     .about-role { font-size: .85rem; color: var(--accent-text); font-weight: 600; margin-bottom: .2rem; }
     .about-school { font-size: .82rem; color: var(--muted); }
     .about-second-role { font-size: .78rem; color: var(--muted); font-style: italic; margin: .3rem 0 .75rem; padding-top: .3rem; border-top: 1px solid var(--border); }
+    /* School logos: official files, resized only. No filter, opacity or recolouring; the card behind them is white. */
+    .school-logos {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 1.25rem; margin: 1rem 0 .25rem;
+    }
+    .school-logo-link { display: block; max-width: 46%; }
+    .school-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
     .about-stat-row {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .9rem;
       margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
@@ -2389,6 +2405,11 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% if about_card.role %}<div class="about-role">{{ about_card.role }}</div>{% endif %}
           {% if about_card.school %}<div class="about-school">{{ about_card.school }}</div>{% endif %}
           {% if about_card.secondary_role %}<div class="about-second-role">{{ about_card.secondary_role }}</div>{% endif %}
+          {% if about_card.school_logos %}
+          <div class="school-logos">
+            {% for l in about_card.school_logos %}<a href="{{ l.href }}" class="school-logo-link"><img src="{{ l.src }}" srcset="{{ l.src2x }} 2x" width="{{ l.width }}" height="{{ l.height }}" alt="{{ l.alt }}" class="school-logo" loading="lazy" decoding="async" /></a>{% endfor %}
+          </div>
+          {% endif %}
           {% if stats %}
           <div class="about-stat-row">
             {% for s in stats %}
