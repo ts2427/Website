@@ -48,8 +48,13 @@ EXPECTED = {
     "btngd_forecast": (7, 1, 5),    # wins, ties, losses
     "btngd_observed": (12, 1, 0),
     "mlb": {"field": 5, "byes": 13, "seeds": 34, "of": 54},
-    "retention_default": 2410,     # value of a save at $50 margin, 1.25% monthly churn, nearest $10
+    "retention_default": 2410,     # value of a kept customer at $50 margin, 1.25% monthly churn, nearest $10
     "retention_headline": 1660,    # playbook headline: sBG cohort model's customer value at a $50 margin, nearest $10
+    # methods card (15 Dec 2026): the registered campaign effect (pp, 95% interval) and its decision, and the
+    # holdout needed to see a 0.25-point change in monthly churn (customers per group, 12 and 3 months)
+    "retention_effect_pp": (-0.25, -1.67, 1.12),
+    "retention_decision": "inconclusive",
+    "retention_holdout": (2557, 9720),
 }
 
 MLB_SOURCE_NOTE = "MLB postseason analysis, Dec 2026 (file not yet in a repo)"
@@ -275,6 +280,8 @@ def committed_json(repo_name: str, repo: Path, rel: str) -> tuple[dict, dict]:
 
 
 def card_retention() -> dict:
+    """A methods card (owner decision P1, 15 Dec 2026): how to test a retention campaign before scaling it. The full
+    page is an archive; the card names no carrier and gives operators no advice."""
     sim_rel = "docs/simulator/sim.js"
     sim_src = source("retention-playbook", RETENTION, sim_rel)
     if not sim_src["committed"]:
@@ -287,27 +294,54 @@ def card_retention() -> dict:
         for c in churns:
             v = round10(customer_value(m, c, annual))
             grid[f"{m}|{c}"] = {"margin": m, "churn": c, "value": v, "display": f"${v:,}"}
-    check("Retention value of a save at $50 and 1.25%", grid["50|0.0125"]["value"], EXPECTED["retention_default"])
+    check("Retention value of a kept customer at $50 and 1.25%", grid["50|0.0125"]["value"],
+          EXPECTED["retention_default"])
     results, results_src = committed_json("retention-playbook", RETENTION, "results/results.json")
     headline = round10(results["synthesis"]["clv"]["clv_sbg"]["value"])
     check("Retention playbook headline value of a save", headline, EXPECTED["retention_headline"])
+
+    # The registered campaign test (AIPW, test set): estimate and 95% interval, in percentage points.
+    ate = results["ch7_orange"]["ate"]["aipw"]
+    effect = tuple(round(100 * ate[k] + 0.0, 2) for k in ("est", "lo", "hi"))
+    check("Retention campaign effect (pp)", effect, EXPECTED["retention_effect_pp"])
+    decision = results["ch7_orange"]["hypotheses"]["H7a"]["decision"]
+    check("Retention campaign decision", decision, EXPECTED["retention_decision"])
+    if not effect[1] < 0 < effect[2]:
+        raise SystemExit("build_portfolio_data: the campaign interval no longer includes zero; rewrite the card")
+    det = results["x_detectability"]
+    power = det["inputs"]["power"]
+    n12, n3 = det["table"]["0.25pp"]["12m"]["pilot"], det["table"]["0.25pp"]["3m"]["pilot"]
+    check("Retention holdout per group, 0.25 pp (12 and 3 months)", (n12, n3), EXPECTED["retention_holdout"])
+    base = det["inputs"]["baseline_monthly_churn"]
     return {
         "id": "retention",
-        "eyebrow": "Customer retention \u00b7 industry playbook",
-        "title": "The Retention Playbook",
-        "question": "When is a save offer worth what it costs?",
+        "eyebrow": "Experiment design \u00b7 customer retention",
+        "title": "Testing a retention campaign before scaling it",
+        "question": "How do you test a retention campaign before rolling it out to every customer?",
+        "findings": [
+            ("The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention "
+             f"campaign, the campaign\u2019s estimated effect on churn was {num(effect[0], 2)} percentage points "
+             f"(95% interval {num(effect[1], 2)} to {num(effect[2], 2)}). The interval includes zero, so the "
+             f"result is {decision}."),
+            (f"How large a holdout would need to be: to see a 0.25-point change in a {100 * base:g}% monthly churn "
+             f"rate with {100 * power:.0f}% power takes about {n12:,} customers per group over a year, or "
+             f"{n3:,} over three months."),
+        ],
         "margins": [{"value": m, "display": f"${m}"} for m in margins],
         "churns": [{"value": c, "display": pct_label(c)} for c in churns],
         "annual_discount": annual,
         "default": default,
         "grid": grid,
+        # The page's value is rounded to the nearest $10 ($2,410 at the default; the write-up's exact value is $2,412).
+        "value_label": "Lifetime value of a kept customer (rounded)",
+        "table_caption": "Lifetime value of a kept customer (rounded), by monthly margin and monthly churn",
         "headline": {"value": headline, "display": f"${headline:,}"},
         "note": ("Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a "
                  "10% annual discount, using the playbook's formula. The playbook's headline value of a save, from "
                  f"its cohort model at a $50 margin, is ${headline:,}. Exploratory; the full analysis adds save "
                  "rates, contact costs and backfire."),
-        "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
-        "links": [{"label": "Full playbook", "href": "/retention-playbook"}],
+        "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
+        "links": [{"label": "Archived write-up", "href": "/retention-playbook"}],
         "script": {"path": SIM_JS.relative_to(HERE).as_posix(), "copied_from": sim_rel},
         "source": [sim_src, results_src],
         "built_at": now(),

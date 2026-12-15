@@ -150,10 +150,6 @@ KIND_LABELS = {
 # Optional "Related" link under a research stream.
 STREAM_RELATED = {
     "broadband": [
-        {"text": ("Related: a pre-registered retention playbook for broadband operators, "
-                  "built on real public churn data."),
-         "label": "Open the playbook",
-         "href": "retention-playbook"},
         {"text": ("Related: an open, versioned dataset of cell-site outages in Gulf Coast "
                   "hurricanes and tropical storms, 2017\u20132026."),
          "label": "See it in the portfolio",
@@ -454,8 +450,7 @@ ABOUT = {
         "fear-based policies, rigid IT controls and workplace surveillance create "
         "the risks they are meant to prevent. The other extends into telecom "
         "markets: how competition from fiber and fixed wireless shapes cable "
-        "incumbents’ service and networks, and how operators should decide which "
-        "customers to retain.",
+        "incumbents’ service and networks.",
 
         "Outside the dissertation, he supervises management information systems at "
         "a US cable operator and teaches Introduction to Entrepreneurship and "
@@ -1243,8 +1238,7 @@ def person_json_ld():
         "alumniOf": alumni,
         "memberOf": org("ISACA", "Organization"),
         "knowsAbout": ["Business analytics", "Cybersecurity governance",
-                       "Mandatory breach disclosure", "Broadband markets",
-                       "Customer retention analytics"],
+                       "Mandatory breach disclosure", "Broadband markets"],
         "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
                                ORCID_URL, GITHUB_URL) if u],
     }
@@ -1689,14 +1683,7 @@ def blog_feed_xml():
 
 
 # Sitemap lastmod for the home page. Set by hand when its content changes (keeps the build byte-stable).
-HOME_UPDATED = "2026-12-10"
-
-
-def _playbook_modified():
-    """dateModified from the playbook page's own JSON-LD (written by scripts/build_playbook_page.py)."""
-    with open(os.path.join(HERE, "retention-playbook.html"), encoding="utf-8") as fh:
-        m = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', fh.read())
-    return m.group(1) if m else ""
+HOME_UPDATED = "2026-12-15"
 
 
 def _portfolio_built():
@@ -1707,12 +1694,12 @@ def _portfolio_built():
 
 def sitemap_xml():
     """Pages whose canonical URL is on this site. Leaves out /threshold/ (a
-    redirect stub) and the series posts whose canonical is the firm site.
+    redirect stub), the archived playbook pages (noindex) and the series posts whose canonical is the firm site.
     No lastmod on undated pages, so the build stays byte-for-byte stable."""
     base = SITE["base_url"]
     posts = _published_posts()
+    # The retention playbook is an archive (noindex since 15 Dec 2026) and is left out.
     urls = [(f"{base}/", HOME_UPDATED),
-            (f"{base}/retention-playbook", _playbook_modified()),
             (f"{base}/portfolio", _portfolio_built()),
             (f"{base}/privacy", PRIVACY_UPDATED_ISO),
             (f"{base}/blog/", max(p.get("updated") or p["date"] for p in posts))]
@@ -3291,15 +3278,16 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {% set c = cards.retention %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
 {{ head(c) }}
+    {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
     <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
       {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
     </div>
     <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
       {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
     </div>
-    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">Value of a save</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
     <table class="pf-table" data-pf-nojs>
-      <caption>Value of a save, by monthly margin and monthly churn</caption>
+      <caption>{{ c.table_caption }}</caption>
       <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
       <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table>

@@ -235,9 +235,13 @@
   },
   {
    "id": "retention",
-   "eyebrow": "Customer retention · industry playbook",
-   "title": "The Retention Playbook",
-   "question": "When is a save offer worth what it costs?",
+   "eyebrow": "Experiment design · customer retention",
+   "title": "Testing a retention campaign before scaling it",
+   "question": "How do you test a retention campaign before rolling it out to every customer?",
+   "findings": [
+    "The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
+    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
+   ],
    "margins": [
     {
      "value": 35,
@@ -327,15 +331,17 @@
      "display": "$2,790"
     }
    },
+   "value_label": "Lifetime value of a kept customer (rounded)",
+   "table_caption": "Lifetime value of a kept customer (rounded), by monthly margin and monthly churn",
    "headline": {
     "value": 1660,
     "display": "$1,660"
    },
    "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
-   "shows": "Churn models, lifetime value, uplift targeting, fairness checks.",
+   "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
    "links": [
     {
-     "label": "Full playbook",
+     "label": "Archived write-up",
      "href": "/retention-playbook"
     }
    ],
@@ -360,7 +366,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-10T20:30:40Z"
+   "built_at": "2026-12-15T22:53:23Z"
   },
   {
    "id": "medicaid",

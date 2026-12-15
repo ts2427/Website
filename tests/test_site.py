@@ -141,11 +141,12 @@ class SearchAndSharing(unittest.TestCase):
     def test_sitemap_has_lastmod_everywhere(self):
         sm = read("sitemap.xml")
         urls = re.findall(r"<url>(.*?)</url>", sm)
-        self.assertGreaterEqual(len(urls), 6)
+        self.assertGreaterEqual(len(urls), 5)
         for u in urls:
             self.assertRegex(u, r"<lastmod>\d{4}-\d\d-\d\d</lastmod>", u)
-        for path in ("/", "/retention-playbook", "/portfolio", "/privacy", "/blog/"):
+        for path in ("/", "/portfolio", "/privacy", "/blog/"):
             self.assertIn(f"<loc>https://timothydspivey.com{path}</loc>", sm)
+        self.assertNotIn("retention-playbook", sm, "the archived playbook pages are not in the sitemap")
 
     def test_share_cards(self):
         home, pf = read("index.html"), read("portfolio.html")
@@ -161,7 +162,9 @@ class SearchAndSharing(unittest.TestCase):
 
     def test_home_links_and_identity(self):
         home = read("index.html")
-        self.assertNotIn('href="retention-playbook.html"', home)
+        self.assertNotIn("retention-playbook", home, "the archived playbook is promoted only by its portfolio card")
+        self.assertNotIn("which customers to retain", home)
+        self.assertNotIn("Customer retention analytics", home)
         self.assertIn("University of South Alabama", re.search(r"<title>(.*?)</title>", home).group(1))
         self.assertIn("University of South Alabama", re.search(r'<meta name="description" content="([^"]*)"', home).group(1))
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
@@ -173,7 +176,21 @@ class SearchAndSharing(unittest.TestCase):
         pb = read("retention-playbook.html")
         for name in ("citation_title", "citation_author", "citation_publication_date", "citation_pdf_url"):
             self.assertIn(f'<meta name="{name}"', pb)
-        self.assertEqual(pb.count('"@id": "https://timothydspivey.com/#person"'), 2, "article author and dataset creator")
+        self.assertEqual(pb.count('"@id": "https://timothydspivey.com/#person"'), 1, "article author")
+
+    def test_playbook_is_an_archive(self):
+        """Owner decision P1 (15 Dec 2026): noindex,follow, an archive banner, no Dataset node, one version line."""
+        for rel in ("retention-playbook.html", "retention-playbook-v1.html"):
+            self.assertIn('<meta name="robots" content="noindex,follow">', read(rel), rel)
+        pb = read("retention-playbook.html")
+        self.assertIn("Archived research demonstration (December 2026). Kept for reference; not maintained.", pb)
+        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', pb, re.S).group(1)
+        self.assertNotIn('"Dataset"', ld)
+        self.assertIn('"ScholarlyArticle"', ld)
+        self.assertNotIn('class="draft"', pb)
+        self.assertEqual(pb.count('data-r="config.release.current"'), 1, "the version bar is gone (byline and closing keep it)")
+        pf = read("portfolio.html")
+        self.assertIn('<a href="/retention-playbook">Archived write-up</a>', pf)
 
 
 

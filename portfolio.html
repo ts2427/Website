@@ -546,25 +546,26 @@
 
   <article class="pf-card" id="pf-retention" data-pf-sim data-pf-annual="0.1">
 
-    <p class="pf-eyebrow">Customer retention · industry playbook</p>
-    <h2>The Retention Playbook</h2>
-    <p class="pf-question">When is a save offer worth what it costs?</p>
+    <p class="pf-eyebrow">Experiment design · customer retention</p>
+    <h2>Testing a retention campaign before scaling it</h2>
+    <p class="pf-question">How do you test a retention campaign before rolling it out to every customer?</p>
+    <p class="pf-text">The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.</p><p class="pf-text">How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months.</p>
     <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
       <button type="button" class="pf-btn" data-pf-margin="35" aria-pressed="false">$35</button><button type="button" class="pf-btn" data-pf-margin="50" aria-pressed="true">$50</button><button type="button" class="pf-btn" data-pf-margin="65" aria-pressed="false">$65</button>
     </div>
     <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
       <button type="button" class="pf-btn" data-pf-churn="0.01" aria-pressed="false">1.0%</button><button type="button" class="pf-btn" data-pf-churn="0.0125" aria-pressed="true">1.25%</button><button type="button" class="pf-btn" data-pf-churn="0.015" aria-pressed="false">1.5%</button>
     </div>
-    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">Value of a save</span><output aria-labelledby="pf-save-label" aria-live="polite">$2,410</output></div>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">Lifetime value of a kept customer (rounded)</span><output aria-labelledby="pf-save-label" aria-live="polite">$2,410</output></div>
     <table class="pf-table" data-pf-nojs>
-      <caption>Value of a save, by monthly margin and monthly churn</caption>
+      <caption>Lifetime value of a kept customer (rounded), by monthly margin and monthly churn</caption>
       <thead><tr><th scope="col">Margin</th><th scope="col">1.0% churn</th><th scope="col">1.25% churn</th><th scope="col">1.5% churn</th></tr></thead>
       <tbody><tr><th scope="row">$35</th><td>$1,930</td><td>$1,690</td><td>$1,500</td></tr><tr><th scope="row">$50</th><td>$2,750</td><td>$2,410</td><td>$2,140</td></tr><tr><th scope="row">$65</th><td>$3,580</td><td>$3,140</td><td>$2,790</td></tr></tbody>
     </table>
     <p class="pf-small">Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook&#39;s formula. The playbook&#39;s headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.</p>
 
-    <p class="pf-small">Shows: Churn models, lifetime value, uplift targeting, fairness checks.</p>
-    <p class="pf-links"><a href="/retention-playbook">Full playbook</a></p>
+    <p class="pf-small">Shows: A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.</p>
+    <p class="pf-links"><a href="/retention-playbook">Archived write-up</a></p>
   </article>
 
 

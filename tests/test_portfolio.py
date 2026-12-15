@@ -153,6 +153,19 @@ class ExpectedValues(unittest.TestCase):
         self.assertTrue(r["note"].startswith("Steady-churn scenario"))
         self.assertIn("$1,660", r["note"])
 
+    def test_retention_is_a_methods_card(self):
+        """Owner decision P1 (15 Dec 2026): how to test a campaign before scaling it; no carrier, no advice."""
+        c = self.cards["retention"]
+        self.assertEqual(c["question"], "How do you test a retention campaign before rolling it out to every customer?")
+        text = " ".join(c["findings"])
+        for s in ("pre-registered", "\u22120.25 percentage points", "(95% interval \u22121.67 to 1.12)",
+                  "includes zero", "inconclusive", "2,557 customers per group", "9,720 over three months"):
+            self.assertIn(s, text)
+        self.assertEqual(c["value_label"], "Lifetime value of a kept customer (rounded)")
+        self.assertEqual(c["links"], [{"label": "Archived write-up", "href": "/retention-playbook"}])
+        blob = json.dumps(c, ensure_ascii=False) + PAGE.read_text(encoding="utf-8")
+        self.assertNotRegex(blob, r"(?i)so what|charter|comcast|optimum|cable one|frontier|verizon")
+
     def test_retention_values(self):
         """Nine values of a save from the playbook's formula (sim.js customerValue), nearest $10."""
         c = self.cards["retention"]
