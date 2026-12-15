@@ -343,8 +343,27 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn('"ScholarlyArticle"', ld)
         self.assertNotIn('class="draft"', pb)
         self.assertEqual(pb.count('data-r="config.release.current"'), 1, "the version bar is gone (byline and closing keep it)")
-        pf = read("portfolio.html")
-        self.assertIn('<a href="/retention-playbook">Archived write-up</a>', pf)
+        # promoted nowhere (R1, round 2): no built page but the playbook pages links to it
+        for rel in PAGES + ["404.html", "thanks.html", "blog/feed.xml", "sitemap.xml"]:
+            if rel.startswith("retention-playbook"):
+                continue
+            self.assertNotRegex(read(rel), r'href="[^"]*/?retention-playbook', rel)
+        self.assertEqual(pb.count('rel="preconnect" href="https://fonts.googleapis.com"'), 1, "one preconnect")
+        self.assertIn('<meta property="og:site_name" content="Timothy D. Spivey">', pb)
+        self.assertNotIn("Analysis built in Python", pb)
+        footer = pb[pb.rindex("<footer"):]
+        self.assertEqual(pb[:pb.rindex("<footer")].count("© 2026 Timothy D. Spivey"), 0, "copyright once, in the footer")
+        self.assertIn(DISCLAIMER, footer)
+
+    def test_robots_keeps_crawlers_off_the_archive(self):
+        robots = read("robots.txt")
+        lines = [l.strip() for l in robots.splitlines()]
+        self.assertIn("Allow: /", lines)
+        for path in ("/retention-playbook", "/retention-playbook-v1", "/static/retention-playbook/"):
+            self.assertIn(f"Disallow: {path}", lines)
+        disallowed = [l.split(":", 1)[1].strip() for l in lines if l.startswith("Disallow:")]
+        for public in ("/", "/portfolio", "/blog/", "/static/home-card.png"):
+            self.assertFalse(any(public.startswith(d) for d in disallowed), public)
 
 
 

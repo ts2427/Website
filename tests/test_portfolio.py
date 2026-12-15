@@ -179,7 +179,7 @@ class ExpectedValues(unittest.TestCase):
                   "includes zero", "inconclusive", "2,557 customers per group", "9,720 over three months"):
             self.assertIn(s, text)
         self.assertEqual(c["value_label"], "Lifetime value of a kept customer (rounded)")
-        self.assertEqual(c["links"], [{"label": "Archived write-up", "href": "/retention-playbook"}])
+        self.assertEqual(c["links"], [], "R1: the archive is promoted nowhere")
         blob = json.dumps(c, ensure_ascii=False) + PAGE.read_text(encoding="utf-8")
         self.assertNotRegex(blob, r"(?i)so what|charter|comcast|optimum|cable one|frontier|verizon")
 

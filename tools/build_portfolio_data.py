@@ -370,7 +370,8 @@ def card_retention() -> dict:
                  f"its cohort model at a $50 margin, is ${headline:,}. Exploratory; the full analysis adds save "
                  "rates, contact costs and backfire."),
         "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
-        "links": [{"label": "Archived write-up", "href": "/retention-playbook"}],
+        # No link (owner decision R1, 15 Dec 2026): the archive stays reachable at its URL but is promoted nowhere.
+        "links": [],
         "script": {"path": SIM_JS.relative_to(HERE).as_posix(), "copied_from": sim_rel},
         "source": [sim_src, results_src],
         "built_at": now(),

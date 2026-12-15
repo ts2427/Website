@@ -151,6 +151,7 @@ def head_extras(site: dict, page: str, common: str) -> str:
     return (f'<link rel="canonical" href="{url}">\n'
             f'{ARCHIVE_ROBOTS}\n'
             '<meta name="author" content="Timothy D. Spivey">\n'
+            f'<meta property="og:site_name" content="{site["name"]}">\n'
             f'<meta property="og:image" content="{base}/static/retention-card.png">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="Who leaves, who to save, and what it costs, by Timothy D. Spivey">\n'
@@ -196,7 +197,11 @@ def build(source: Path, charts: Path) -> dict:
                       "data only; no employer data or input. The author's employer is excluded from every comparison.</li>",
                 "  <li>Disclosure: The author works for a US cable operator, and the author's employer is excluded "
                 f"from every comparison. {disclaimer}</li>")
-    page = once(page, "Analysis built in Python from public data; no employer data. © ", f"{disclaimer} © ")
+    # The page's closing line repeated the site footer's disclaimer and copyright; the footer keeps them (round 2).
+    page = once(page, ' <p style="color:var(--mute);font-size:14px">Analysis built in Python from public data; no employer '
+                      'data. © 2026 Timothy D. Spivey.</p>\n', "")
+    # HEAD_COMMON already preconnects to Google Fonts; drop the page's own copy.
+    page = once(page, '<link rel="preconnect" href="https://fonts.googleapis.com">\n', "")
     page = once(page, " </table></div>\n <h3 style=\"font-size:18px;margin:26px 0 6px\">The confirmatory family",
                 " </table></div>\n"
                 " <p style=\"font-size:14.5px;color:var(--mute);margin:10px 0 0\">This page is non-commercial research; "

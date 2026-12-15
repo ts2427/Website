@@ -92,7 +92,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:51:02Z"
   },
   {
    "id": "btngd",
@@ -238,7 +238,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:51:02Z"
   },
   {
    "id": "retention",
@@ -346,12 +346,7 @@
    },
    "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
    "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
-   "links": [
-    {
-     "label": "Archived write-up",
-     "href": "/retention-playbook"
-    }
-   ],
+   "links": [],
    "script": {
     "path": "static/js/retention-sim.js",
     "copied_from": "docs/simulator/sim.js"
@@ -373,7 +368,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:51:02Z"
   },
   {
    "id": "medicaid",
@@ -503,20 +498,20 @@
    "source": [
     {
      "repository": "ThresholdDataSciences",
-     "ref": "7cc9fbc",
+     "ref": "0857b32",
      "path": "content/data/medicaid-event-study.csv",
      "sha256": "14bb5f97507175fcbca9aeb650f9f4903a3208a22f7cf67b04a1c9119099dd65",
      "committed": true
     },
     {
      "repository": "ThresholdDataSciences",
-     "ref": "7cc9fbc",
+     "ref": "0857b32",
      "path": "content/analysis/medicaid-expansion-uninsured.md",
      "sha256": "efd2115817d60aa2696f23b4f1c57b15b70676a0009fbcb7d63c8ecc2f6ea915",
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:51:02Z"
   },
   {
    "id": "mlb",
@@ -568,7 +563,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-15T23:00:29Z"
+   "built_at": "2026-12-15T23:51:03Z"
   },
   {
    "id": "breach",
@@ -590,13 +585,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "e1dc54d",
+     "ref": "ac93746",
      "path": "content/papers.yaml",
-     "sha256": "63d30ad62e343ae14ad389b1cd971f284f6b20b2a533075879330b114ab64521",
+     "sha256": "e03728dcd8aefa740fe91fcab2568f768ecfa2594716ef7dc5f51aaf0d48feda",
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:29Z"
+   "built_at": "2026-12-15T23:51:03Z"
   },
   {
    "id": "fiber",
@@ -610,7 +605,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-15T23:00:29Z"
+   "built_at": "2026-12-15T23:51:03Z"
   }
  ]
 }
