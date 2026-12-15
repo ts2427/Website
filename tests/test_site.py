@@ -193,7 +193,9 @@ class Essays(unittest.TestCase):
         self.assertIn('rel="noopener"', read("blog/why-threshold-effects.html"))
         self.assertNotRegex(read("blog/why-threshold-effects.html"), r'target="_blank"(?! rel="noopener")')
         gulf = " ".join(read("blog/gulf-coast-who-the-money-moves-through.html").split())
-        self.assertIn("a national cable operator ($157 million); a national telecom carrier took $93 million", gulf)
+        self.assertIn("The largest awards went to national providers.", gulf)
+        self.assertIn("smaller rural telephone companies also won awards of $3.2 million to $9.4 million", gulf)
+        self.assertNotRegex(gulf, r"157|\$93", "no per-carrier amounts (Tim, 15 Dec)")
         self.assertIn("is about to start putting fiber in the ground", gulf)
         labels = " ".join(read("blog/what-the-broadband-labels-revealed.html").split())
         self.assertIn("belonged to a small regional ISP, one of the smallest providers in the sample, tied with a "
