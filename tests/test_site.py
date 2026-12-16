@@ -288,6 +288,24 @@ class SearchAndSharing(unittest.TestCase):
         self.assertNotIn('"https://github.com/ts2427"', ld)
         self.assertNotIn("ssrn.com", ld)
 
+    def test_home_round3(self):
+        """Round 3, Step 7: job market paper line, no stat strip, teaching wording, JSON-LD, CV in the sitemap."""
+        import json
+        home = read("index.html")
+        self.assertIn('<p class="hero-jmp">Job market paper: <a href="#essay-1"><em>Records Are Not Events</em></a></p>', home)
+        self.assertNotIn("about-stat-row", home.split("</style>")[-1])
+        self.assertIn("Prepared to teach (graduate coursework through the MBA):", home)
+        self.assertIn("He teaches face-to-face, live online and asynchronous online", home)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1).replace("<\\/", "</"))
+        graph = {g["@type"]: g for g in ld["@graph"]}
+        self.assertEqual(graph["WebSite"]["@id"], "https://timothydspivey.com/#website")
+        person = graph["ProfilePage"]["mainEntity"]
+        self.assertIn("Tim Spivey", person["alternateName"])
+        self.assertEqual(person["affiliation"]["url"], "https://www.southalabama.edu/")
+        desc = re.search(r'<meta name="description" content="([^"]*)"', home).group(1)
+        self.assertIn("data breach disclosure", desc)
+        self.assertIn("<loc>https://timothydspivey.com/timothy-spivey-cv.pdf</loc>", read("sitemap.xml"))
+
     def test_titles_and_descriptions_fit(self):
         """Review of 15 Dec 2026: descriptions 160 characters or fewer; the home title about 60."""
         for rel in PAGES:

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timothy D. Spivey | PhD candidate, University of South Alabama</title>
-  <meta name="description" content="Timothy D. Spivey (University of South Alabama) studies how public data behind regulatory research is built, and what fixing it changes about disclosure rules." />
+  <meta name="description" content="Timothy D. Spivey (University of South Alabama) studies data breach disclosure and how fixing the public data behind it changes what we conclude." />
   <link rel="canonical" href="https://timothydspivey.com/" />
   <meta property="og:title" content="Timothy D. Spivey — PhD candidate in Business Administration (Business Analytics), University of South Alabama" />
-  <meta property="og:description" content="Timothy D. Spivey (University of South Alabama) studies how public data behind regulatory research is built, and what fixing it changes about disclosure rules." />
+  <meta property="og:description" content="Timothy D. Spivey (University of South Alabama) studies data breach disclosure and how fixing the public data behind it changes what we conclude." />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Timothy D. Spivey" />
   <meta property="og:url" content="https://timothydspivey.com/" />
@@ -19,48 +19,67 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://timothydspivey.com/#person",
-    "name": "Timothy D. Spivey",
-    "alternateName": [
-      "Timothy Spivey",
-      "T. D. Spivey"
-    ],
-    "url": "https://timothydspivey.com",
-    "image": "https://timothydspivey.com/headshot.jpg",
-    "jobTitle": "PhD Candidate",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "University of South Alabama"
-    },
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "University of West Florida"
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "url": "https://timothydspivey.com/",
+      "isPartOf": {
+        "@id": "https://timothydspivey.com/#website"
       },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Pensacola State College"
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://timothydspivey.com/#person",
+        "name": "Timothy D. Spivey",
+        "alternateName": [
+          "Timothy Spivey",
+          "Tim Spivey",
+          "T. D. Spivey"
+        ],
+        "url": "https://timothydspivey.com",
+        "image": "https://timothydspivey.com/headshot.jpg",
+        "jobTitle": "PhD Candidate",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of South Alabama",
+          "url": "https://www.southalabama.edu/"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "University of West Florida"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Pensacola State College"
+          }
+        ],
+        "memberOf": {
+          "@type": "Organization",
+          "name": "ISACA"
+        },
+        "knowsAbout": [
+          "Business analytics",
+          "Cybersecurity governance",
+          "Mandatory breach disclosure",
+          "Broadband markets"
+        ],
+        "sameAs": [
+          "https://scholar.google.com/citations?user=S9sSV1EAAAAJ&hl=en",
+          "https://www.linkedin.com/in/tispivey/",
+          "https://orcid.org/0009-0009-8990-4308"
+        ]
       }
-    ],
-    "memberOf": {
-      "@type": "Organization",
-      "name": "ISACA"
     },
-    "knowsAbout": [
-      "Business analytics",
-      "Cybersecurity governance",
-      "Mandatory breach disclosure",
-      "Broadband markets"
-    ],
-    "sameAs": [
-      "https://scholar.google.com/citations?user=S9sSV1EAAAAJ&hl=en",
-      "https://www.linkedin.com/in/tispivey/",
-      "https://orcid.org/0009-0009-8990-4308"
-    ]
-  }
+    {
+      "@type": "WebSite",
+      "@id": "https://timothydspivey.com/#website",
+      "url": "https://timothydspivey.com/",
+      "name": "Timothy D. Spivey",
+      "publisher": {
+        "@id": "https://timothydspivey.com/#person"
+      }
+    }
+  ]
 }
   </script>
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -204,6 +223,8 @@
       color: var(--accent-lit); border: 1px solid rgba(226,200,75,.45);
       padding: .4rem 1rem; border-radius: 999px;
     }
+    .hero-jmp { margin: -1rem 0 1.75rem; font-size: .95rem; color: rgba(255,255,255,.82); }
+    .hero-jmp a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .hero-statement {
       font-size: 1.12rem; line-height: 1.6; color: rgba(255,255,255,.88);
       max-width: 620px; margin: 0 auto 2.25rem;
@@ -277,12 +298,6 @@
     }
     .school-logo-link { display: block; max-width: 46%; }
     .school-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
-    .about-stat-row {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .9rem;
-      margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
-    }
-    .about-stat strong { display: block; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
-    .about-stat span { display: block; font-size: .75rem; color: var(--muted); line-height: 1.4; }
     .about-links { display: flex; flex-direction: column; gap: .6rem; }
     .about-link {
       display: flex; align-items: center; gap: .6rem;
@@ -535,6 +550,7 @@
     
     <p class="hero-statement">I study how the public data behind regulatory research is built, and how fixing it changes what we conclude about disclosure rules and the markets they govern.</p>
     <p class="hero-market">On the 2026–27 academic job market</p>
+    <p class="hero-jmp">Job market paper: <a href="#essay-1"><em>Records Are Not Events</em></a></p>
     <div class="hero-ctas">
       <a href="timothy-spivey-cv.pdf" class="btn btn-primary">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
@@ -562,17 +578,6 @@
           
           <div class="school-logos">
             <a href="https://www.southalabama.edu/colleges/mcob/" class="school-logo-link"><img src="static/img/usa-logo-56h.png" srcset="static/img/usa-logo-112h.png 2x" width="271" height="56" alt="University of South Alabama" class="school-logo" loading="lazy" decoding="async" /></a><a href="https://www.pensacolastate.edu/" class="school-logo-link"><img src="static/img/psc-logo-56h.png" srcset="static/img/psc-logo-112h.png 2x" width="231" height="56" alt="Pensacola State College" class="school-logo" loading="lazy" decoding="async" /></a>
-          </div>
-          
-          
-          <div class="about-stat-row">
-            
-            <div class="about-stat"><strong>3</strong><span>dissertation essays</span></div>
-            
-            <div class="about-stat"><strong>2</strong><span>further working papers</span></div>
-            
-            <div class="about-stat"><strong>2</strong><span>ISACA Journal articles</span></div>
-            
           </div>
           
           <div class="about-links">
@@ -816,7 +821,7 @@
       <div>
         <div class="section-label">Classroom</div>
         <h2 class="section-title">Teaching</h2>
-        <p class="section-desc" style="margin-bottom:0">Courses taught at Pensacola State College and the University of West Florida, the business courses he is credentialed to teach, and the information systems and analytics courses his research prepares him for.</p>
+        <p class="section-desc" style="margin-bottom:0">Courses taught at Pensacola State College and the University of West Florida, the business courses he is credentialed to teach, and the information systems and analytics courses his research prepares him for. He teaches face-to-face, live online and asynchronous online; earlier, he led corporate training and development from 2006 to 2011.</p>
         <div class="divider" style="margin-bottom:0"></div>
       </div>
       
@@ -852,7 +857,7 @@
     
     <div class="course-list" id="teaching-qualified">
       <h3 class="sub-title">Qualified to teach</h3>
-      <p class="list-intro">Credentialed through the MBA, Business Analytics:</p>
+      <p class="list-intro">Prepared to teach (graduate coursework through the MBA):</p>
       <ul class="ready-list">
         
         <li>

@@ -263,26 +263,7 @@ for _e in load_yaml("education"):
     _e["school"] = clean(_e.get("school"))
     EDUCATION.append(_e)
 
-# Headline numbers in the About card. Methodological, not results.
-# Counted from papers.yaml. Essays are counted once: "further" working papers exclude them.
-N_FURTHER_WP = sum(1 for p in PAPERS_RAW
-                   if p.get("kind") == "research" and p.get("status") == "working_paper"
-                   and shown(p.get("title")))
-N_ISACA = sum(1 for p in PAPERS_RAW
-              if p.get("kind") == "practitioner" and p.get("status") == "published"
-              and "ISACA Journal" in (p.get("venue") or ""))
-
-
-def _plural(n, one, many):
-    return one if n == 1 else many
-
-
-STATS = [
-    {"value": str(N_ESSAYS), "label": _plural(N_ESSAYS, "dissertation essay", "dissertation essays")},
-    {"value": str(N_FURTHER_WP), "label": _plural(N_FURTHER_WP, "further working paper", "further working papers")},
-    {"value": str(N_ISACA), "label": _plural(N_ISACA, "ISACA Journal article", "ISACA Journal articles")},
-]
-STATS = [s for s in STATS if shown(s["value"]) and s["value"] != "0"]
+# The About card's stat strip (essays / papers / ISACA articles) was removed in round 3 (15 Dec 2026).
 
 # =============================================================================
 # SITE COPY
@@ -391,9 +372,8 @@ SITE = {
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
     # From the hero sentence, 160 characters or fewer.
     "meta_description": (
-        "Timothy D. Spivey (University of South Alabama) studies how public data "
-        "behind regulatory research is built, and what fixing it changes about "
-        "disclosure rules."
+        "Timothy D. Spivey (University of South Alabama) studies data breach "
+        "disclosure and how fixing the public data behind it changes what we conclude."
     ),
     "email": "tspivey@pensacolastate.edu",
     "location_lines": ["Pensacola, Florida"],
@@ -507,7 +487,9 @@ TEACHING = {
     "intro": (
         "Courses taught at Pensacola State College and the University of West "
         "Florida, the business courses he is credentialed to teach, and the "
-        "information systems and analytics courses his research prepares him for."
+        "information systems and analytics courses his research prepares him for. "
+        "He teaches face-to-face, live online and asynchronous online; earlier, he "
+        "led corporate training and development from 2006 to 2011."
     ),
     # rendered only if the file exists (the build also fails on any missing image)
     "photo": "clocktower.jpg" if os.path.exists(os.path.join(HERE, "clocktower.jpg")) else "",
@@ -1285,11 +1267,11 @@ def person_json_ld():
         "@type": "Person",
         "@id": PERSON_ID,
         "name": "Timothy D. Spivey",
-        "alternateName": ["Timothy Spivey", "T. D. Spivey"],
+        "alternateName": ["Timothy Spivey", "Tim Spivey", "T. D. Spivey"],
         "url": SITE["base_url"],
         "image": headshot_abs_url(),
         "jobTitle": DEGREE["job_title"],
-        "affiliation": org("University of South Alabama"),
+        "affiliation": dict(org("University of South Alabama"), url="https://www.southalabama.edu/"),
         "alumniOf": alumni,
         "memberOf": org("ISACA", "Organization"),
         "knowsAbout": ["Business analytics", "Cybersecurity governance",
@@ -1304,8 +1286,12 @@ def person_json_ld():
         person["worksFor"] = org(_pos_school)
     if DEGREE_STAGE in ("conferred", "faculty"):
         person["honorificSuffix"] = "PhD"
-    data = {"@context": "https://schema.org", "@type": "ProfilePage",
-            "mainEntity": person}
+    website = {"@type": "WebSite", "@id": f"{SITE['base_url']}/#website", "url": f"{SITE['base_url']}/",
+               "name": SITE["name"], "publisher": {"@id": PERSON_ID}}
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "url": f"{SITE['base_url']}/", "isPartOf": {"@id": f"{SITE['base_url']}/#website"},
+         "mainEntity": person},
+        website]}
     return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
@@ -1574,7 +1560,6 @@ def render(building=False):
         essays=ESSAYS,
         dissertation_title=clean(DISSERTATION_TITLE),
         dissertation_chair=clean(DISSERTATION_CHAIR),
-        stats=STATS,
         talks=TALKS,
         awards=AWARDS,
         contact_rows=contact_rows(),
@@ -1582,6 +1567,8 @@ def render(building=False):
         teaching_statement=teaching_statement_url(),
         research_statement_pdf=existing_file(RESEARCH_STATEMENT_PDF),
         job_market=clean(JOB_MARKET),
+        # The featured essay, by the part of its title before the colon (no PDF while the link stays empty).
+        jmp=next(({"number": e["number"], "short_title": e["title"].split(":")[0]} for e in ESSAYS if e["featured"]), None),
         education=EDUCATION,
         references=REFERENCES,
         last_updated=date.today().strftime("%B %Y"),
@@ -1816,6 +1803,8 @@ def blog_feed_xml():
 
 # Sitemap lastmod for the home page. Set by hand when its content changes (keeps the build byte-stable).
 HOME_UPDATED = "2026-12-15"
+# Sitemap lastmod for the CV PDF: the date of its last commit (3fefacd). Set by hand when the PDF changes.
+CV_UPDATED = "2026-12-10"
 
 
 def _portfolio_built():
@@ -1834,6 +1823,7 @@ def sitemap_xml():
     urls = [(f"{base}/", HOME_UPDATED),
             (f"{base}/portfolio", _portfolio_built()),
             (f"{base}/privacy", PRIVACY_UPDATED_ISO),
+            (f"{base}/{SITE['cv_url']}", CV_UPDATED),
             (f"{base}/blog/", max(p.get("updated") or p["date"] for p in posts))]
     for p in _published_posts():
         v = _post_view(p)
@@ -2130,6 +2120,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       color: var(--accent-lit); border: 1px solid rgba(226,200,75,.45);
       padding: .4rem 1rem; border-radius: 999px;
     }
+    .hero-jmp { margin: -1rem 0 1.75rem; font-size: .95rem; color: rgba(255,255,255,.82); }
+    .hero-jmp a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .hero-statement {
       font-size: 1.12rem; line-height: 1.6; color: rgba(255,255,255,.88);
       max-width: 620px; margin: 0 auto 2.25rem;
@@ -2203,12 +2195,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     .school-logo-link { display: block; max-width: 46%; }
     .school-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
-    .about-stat-row {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .9rem;
-      margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
-    }
-    .about-stat strong { display: block; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
-    .about-stat span { display: block; font-size: .75rem; color: var(--muted); line-height: 1.4; }
     .about-links { display: flex; flex-direction: column; gap: .6rem; }
     .about-link {
       display: flex; align-items: center; gap: .6rem;
@@ -2447,6 +2433,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     {% endif %}
     {% if site.research_statement %}<p class="hero-statement">{{ site.research_statement }}</p>{% endif %}
     {% if job_market %}<p class="hero-market">{{ job_market }}</p>{% endif %}
+    {% if jmp %}<p class="hero-jmp">Job market paper: <a href="#essay-{{ jmp.number }}"><em>{{ jmp.short_title }}</em></a></p>{% endif %}
     <div class="hero-ctas">
       <a href="{{ site.cv_url }}" class="btn btn-primary">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
@@ -2474,13 +2461,6 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% if about_card.school_logos %}
           <div class="school-logos">
             {% for l in about_card.school_logos %}<a href="{{ l.href }}" class="school-logo-link"><img src="{{ l.src }}" srcset="{{ l.src2x }} 2x" width="{{ l.width }}" height="{{ l.height }}" alt="{{ l.alt }}" class="school-logo" loading="lazy" decoding="async" /></a>{% endfor %}
-          </div>
-          {% endif %}
-          {% if stats %}
-          <div class="about-stat-row">
-            {% for s in stats %}
-            <div class="about-stat"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>
-            {% endfor %}
           </div>
           {% endif %}
           <div class="about-links">
