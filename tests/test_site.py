@@ -94,18 +94,16 @@ class Disclosure(unittest.TestCase):
         for rel in PAGES + ["blog/feed.xml", "sitemap.xml"]:
             self.assertNotRegex(read(rel), r"(?i)mediacom", rel)
 
-    def test_employer_note_on_telecom_and_workplace_posts(self):
-        flagged = {"gulf-coast-who-the-money-moves-through", "what-the-broadband-labels-revealed",
-                   "the-dashboard-is-green", "say-something-vs-build-something", "the-faster-is-better-assumption",
-                   "wanted-the-best-counterexample", "why-threshold-effects"}
-        for p in (ROOT / "blog").glob("*.html"):
-            if p.name == "index.html":
-                continue
-            self.assertEqual(self.EMPLOYER_NOTE in p.read_text(encoding="utf-8"), p.stem in flagged, p.name)
+    def test_employer_note_on_every_post(self):
+        """Owner decision R4 (15 Dec 2026): the one employer line on all 12 posts, once each."""
+        posts = [p for p in (ROOT / "blog").glob("*.html") if p.name != "index.html"]
+        self.assertEqual(len(posts), 12)
+        for p in posts:
+            self.assertEqual(p.read_text(encoding="utf-8").count(self.EMPLOYER_NOTE), 1, p.name)
         pf = read("portfolio.html")
-        self.assertIn(f'<p class="pf-foot">Each project lists its sources and licences on its own page. '
-                      f'{self.EMPLOYER_NOTE}</p>', pf, "page-level, not on the fiber card")
-        self.assertEqual(pf.count(self.EMPLOYER_NOTE), 1)
+        self.assertIn('<p class="pf-foot">Each card names its data source; linked projects give full sources and '
+                      'licences.</p>', pf)
+        self.assertNotIn(self.EMPLOYER_NOTE, pf, "the footer disclaimer covers the portfolio (round 2)")
 
     def test_privacy_link_in_every_footer(self):
         for rel in PAGES:
@@ -196,11 +194,34 @@ class Essays(unittest.TestCase):
         self.assertIn("The largest awards went to national providers.", gulf)
         self.assertIn("smaller rural telephone companies also won awards of $3.2 million to $9.4 million", gulf)
         self.assertNotRegex(gulf, r"157|\$93", "no per-carrier amounts (Tim, 15 Dec)")
-        self.assertIn("is about to start putting fiber in the ground", gulf)
+        self.assertIn("Construction was scheduled to start in spring 2026.", gulf)
+        self.assertIn("Florida was allocated $1.17 billion.", gulf)
+        self.assertNotRegex(gulf, r"about to start|1\.16 billion")
         labels = " ".join(read("blog/what-the-broadband-labels-revealed.html").split())
         self.assertIn("belonged to a small regional ISP, one of the smallest providers in the sample, tied with a "
                       "fiber provider.", labels)
         self.assertIn("That looks more like capacity than size, though 35 labels can't separate the two.", labels)
+        self.assertIn("In this sample, the rule seems to have revealed compliance capacity more than it created it.",
+                      labels)
+        self.assertNotIn("depended", labels)
+        self.assertNotIn("environmental regulation", labels)
+        dash = " ".join(read("blog/the-dashboard-is-green.html").split())
+        self.assertNotIn("18-week", dash)
+        self.assertIn("Goodhart's Law (1975), in the later phrasing by Marilyn Strathern (1997)", dash)
+        self.assertIn("Public Administration, 84(3), 517–538.", dash)
+        self.assertIn("SOX after ten years", read("blog/say-something-vs-build-something.html"))
+        # round 2 finish: Goodhart (1975) and Campbell (1976) cited, so the body keeps their years
+        self.assertIn("Problems of monetary management: The U.K. experience", dash)
+        self.assertIn("ERIC ED303512", dash)
+        self.assertIn("Campbell's Law (1976)", dash)
+        e911 = " ".join(read("blog/say-something-vs-build-something.html").split())
+        self.assertIn("Federal Register, 61, 40348.", e911)
+        self.assertIn("Federal Register, 64, 60126.", e911)
+        self.assertNotRegex(e911, r"href=\"https?://(www|transition)\.fcc\.gov")
+        cover = " ".join(read("blog/cover-yourself-8-ks.html").split())
+        self.assertIn("Some practitioners had a name for it", cover)
+        self.assertNotIn("SEC officials had a name", cover)
+        self.assertIn("gerding-cybersecurity-incidents-05212024", cover)
         self.assertIn("An essay series", read("blog/index.html"))
 
 
@@ -256,8 +277,18 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn(f'<p class="hero-statement">{statement}</p>', home)
         about = home[home.index('<section id="about">'):home.index('<section id="dissertation">')]
         first = re.search(r"<p>(.*?)</p>", about).group(1)
-        self.assertIn("He studies how the public data behind regulatory research is built", first)
-        self.assertIn("Breach disclosure is the core of that work", about)
+        self.assertIn("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
+                      "when it is measured correctly.", first)
+        self.assertNotIn("He studies how the public data", about, "the About section no longer repeats the hero")
+        self.assertIn("Breach disclosure is the core: the dissertation asks whether the public data", about)
+        self.assertIn("That experience shapes which questions he asks.", about)
+        teaching = home[home.index('<section id="teaching">'):home.index('<section id="service">')]
+        self.assertIn("the business courses he is credentialed to teach", teaching)
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", about + teaching), r"\b(I|my|me)\b")
+        self.assertIn("<span>Entrepreneurship Marketing and Sales</span>", teaching)
+        self.assertNotIn("Spring 2027", teaching)
+        self.assertIn("mandatory disclosure and markets (the core), and competition", home)
+        self.assertNotRegex(home, r'href="timothy-spivey-cv\.pdf"[^>]*target=')
         self.assertIn('<h3 class="stream-title">Other work: security culture and IT governance</h3>', home)
 
     def test_shared_head(self):
@@ -343,8 +374,27 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn('"ScholarlyArticle"', ld)
         self.assertNotIn('class="draft"', pb)
         self.assertEqual(pb.count('data-r="config.release.current"'), 1, "the version bar is gone (byline and closing keep it)")
-        pf = read("portfolio.html")
-        self.assertIn('<a href="/retention-playbook">Archived write-up</a>', pf)
+        # promoted nowhere (R1, round 2): no built page but the playbook pages links to it
+        for rel in PAGES + ["404.html", "thanks.html", "blog/feed.xml", "sitemap.xml"]:
+            if rel.startswith("retention-playbook"):
+                continue
+            self.assertNotRegex(read(rel), r'href="[^"]*/?retention-playbook', rel)
+        self.assertEqual(pb.count('rel="preconnect" href="https://fonts.googleapis.com"'), 1, "one preconnect")
+        self.assertIn('<meta property="og:site_name" content="Timothy D. Spivey">', pb)
+        self.assertNotIn("Analysis built in Python", pb)
+        footer = pb[pb.rindex("<footer"):]
+        self.assertEqual(pb[:pb.rindex("<footer")].count("© 2026 Timothy D. Spivey"), 0, "copyright once, in the footer")
+        self.assertIn(DISCLAIMER, footer)
+
+    def test_robots_keeps_crawlers_off_the_archive(self):
+        robots = read("robots.txt")
+        lines = [l.strip() for l in robots.splitlines()]
+        self.assertIn("Allow: /", lines)
+        for path in ("/retention-playbook", "/retention-playbook-v1", "/static/retention-playbook/"):
+            self.assertIn(f"Disallow: {path}", lines)
+        disallowed = [l.split(":", 1)[1].strip() for l in lines if l.startswith("Disallow:")]
+        for public in ("/", "/portfolio", "/blog/", "/static/home-card.png"):
+            self.assertFalse(any(public.startswith(d) for d in disallowed), public)
 
 
 

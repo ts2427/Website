@@ -23,7 +23,8 @@ The portfolio's numbers come from `static/data/portfolio.json`, written by `tool
 analysis code and results live in a separate repository (`retention-playbook`), which prerenders the page;
 `scripts/build_playbook_page.py` fits that page into this site (nav, footer, Google Analytics, canonical link,
 share card, Article JSON-LD, and since 15 Dec 2026 `noindex,follow` and an archive banner: the page is an archive,
-promoted only by its portfolio card) and copies its charts to `static/retention-playbook/`:
+linked from no other page; `robots.txt` disallows it and `static/retention-playbook/`) and copies its charts to
+`static/retention-playbook/`:
 
 ```
 python scripts/build_playbook_page.py --source ../retention-playbook/docs/review_draft/index.html \

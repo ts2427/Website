@@ -3,6 +3,34 @@
  "generated_by": "tools/build_portfolio_data.py",
  "cards": [
   {
+   "id": "breach",
+   "eyebrow": "Data engineering · dissertation",
+   "title": "Breach disclosure research pipeline",
+   "question": "Turning publicly reported breach notices, compiled in the licensed Privacy Rights Clearinghouse chronology, into events a study can trust.",
+   "flow": [
+    {
+     "display": "1,054",
+     "label": "notification records"
+    },
+    {
+     "display": "489",
+     "label": "breach events"
+    }
+   ],
+   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The chronology's terms do not allow redistribution, so there is no public download.",
+   "links": [],
+   "source": [
+    {
+     "repository": "Website",
+     "ref": "6f45f21",
+     "path": "content/papers.yaml",
+     "sha256": "cbd2b94d7371d799e7e116a081b856becd44eec61af43aba187e9fdcc2410ebf",
+     "committed": true
+    }
+   ],
+   "built_at": "2026-12-15T23:58:06Z"
+  },
+  {
    "id": "wtngd",
    "eyebrow": "Open dataset · 22 hurricanes and tropical storms, 2017–2026",
    "title": "When the Network Goes Dark",
@@ -44,22 +72,24 @@
     }
    ],
    "causes_total": 100.4,
-   "causes_note": "Share of cell sites out, by the cause the FCC reports give: 17 of the 22 storms (2019–2026), pooled; the reports for the other 5 (2017–2018) print no cause columns. Shares add to 100.4%: some sites are reported under more than one cause (0.4%).",
+   "causes_note": "Share of cell sites out, by the cause the FCC reports give: 17 of the 22 storms (2019–2026), pooled; the reports for the other 5 (2017–2018) print no cause columns. Shares sum to 100.4% because some sites are reported under more than one cause (0.4%).",
    "zones": [
     {
      "key": "inside 64 kt",
      "label": "Inside 64-kt winds",
      "value": 32.4,
-     "display": "32.4%"
+     "display": "32.4%",
+     "n_storms": 22
     },
     {
      "key": "outside 34 kt",
      "label": "Outside 34-kt winds",
      "value": 0.7,
-     "display": "0.7%"
+     "display": "0.7%",
+     "n_storms": 18
     }
    ],
-   "zones_note": "Peak share of cell sites out, by county wind zone.",
+   "zones_note": "Peak share of cell sites out, pooled across storms (all sites out over all sites served): counties inside hurricane-force winds (64 kt+), 22 storms, vs. outside tropical-storm-force winds (under 34 kt), the 18 storms with such counties.",
    "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Across 20 of the 22 storms, the median time for half of a storm's peak outages to clear was 2 days (Nate and Nicole had no report after their peak, so no recovery could be observed).",
    "shows": "Building a checked, versioned dataset from 178 FCC reports; survival analysis.",
    "links": [
@@ -92,7 +122,21 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:58:06Z"
+  },
+  {
+   "id": "fiber",
+   "eyebrow": "Working paper · 2026",
+   "title": "Competition Without Discipline?",
+   "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
+   "note": "Status: in progress (December 2026).",
+   "links": [],
+   "source": [
+    {
+     "note": "Text only; no results are shown."
+    }
+   ],
+   "built_at": "2026-12-15T23:58:06Z"
   },
   {
    "id": "btngd",
@@ -208,8 +252,9 @@
     "forecast": "Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses",
     "observed": "Gain by storm with actual winds: 12 wins, 1 tie"
    },
-   "axis_note": "Percentage points gained over ranking counties by size: the share of all outages in the top 10% of counties. Blue: the rule did better; gold: worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).",
-   "result": "With the 48-hour forecast the rule won 7 of the 13 storms, tied 1 and lost 5; with actual winds it won 12, tied 1 and lost 0.",
+   "rule": "The rule ranks counties by expected outages: the share of cell sites out in earlier storms in the wind zone the forecast puts the county in, times its number of cell sites. Pass test, set before scoring: a median gain of at least 5 points, at least 10 wins of 13 storms (ties count as losses), and a 90% interval for the mean gain above zero.",
+   "axis_note": "Bars show how much more of a storm's outages its top 10% of counties caught under the rule than under a ranking by number of cell sites did, in percentage points. Blue: the rule did better; gold: worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).",
+   "result": "Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, tied 1 and lost 5; none of the three conditions held. With actual winds in place of the forecast, it won 12, tied 1 and lost 0.",
    "verdict": "NO-GO",
    "verdict_plain": "the rule failed the pass/fail test set before scoring",
    "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
@@ -236,144 +281,23 @@
      "path": "src/observed_checks.py",
      "sha256": "16d598b80d07e9e518cc20f980ece15e9e48b3592eeadd112e382e172a275ab9",
      "committed": true
-    }
-   ],
-   "built_at": "2026-12-15T23:00:28Z"
-  },
-  {
-   "id": "retention",
-   "eyebrow": "Experiment design · customer retention",
-   "title": "Testing a retention campaign before scaling it",
-   "question": "How do you test a retention campaign before rolling it out to every customer?",
-   "findings": [
-    "The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
-    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
-   ],
-   "margins": [
-    {
-     "value": 35,
-     "display": "$35"
     },
     {
-     "value": 50,
-     "display": "$50"
-    },
-    {
-     "value": 65,
-     "display": "$65"
-    }
-   ],
-   "churns": [
-    {
-     "value": 0.01,
-     "display": "1.0%"
-    },
-    {
-     "value": 0.0125,
-     "display": "1.25%"
-    },
-    {
-     "value": 0.015,
-     "display": "1.5%"
-    }
-   ],
-   "annual_discount": 0.1,
-   "default": {
-    "margin": 50,
-    "churn": 0.0125
-   },
-   "grid": {
-    "35|0.01": {
-     "margin": 35,
-     "churn": 0.01,
-     "value": 1930,
-     "display": "$1,930"
-    },
-    "35|0.0125": {
-     "margin": 35,
-     "churn": 0.0125,
-     "value": 1690,
-     "display": "$1,690"
-    },
-    "35|0.015": {
-     "margin": 35,
-     "churn": 0.015,
-     "value": 1500,
-     "display": "$1,500"
-    },
-    "50|0.01": {
-     "margin": 50,
-     "churn": 0.01,
-     "value": 2750,
-     "display": "$2,750"
-    },
-    "50|0.0125": {
-     "margin": 50,
-     "churn": 0.0125,
-     "value": 2410,
-     "display": "$2,410"
-    },
-    "50|0.015": {
-     "margin": 50,
-     "churn": 0.015,
-     "value": 2140,
-     "display": "$2,140"
-    },
-    "65|0.01": {
-     "margin": 65,
-     "churn": 0.01,
-     "value": 3580,
-     "display": "$3,580"
-    },
-    "65|0.0125": {
-     "margin": 65,
-     "churn": 0.0125,
-     "value": 3140,
-     "display": "$3,140"
-    },
-    "65|0.015": {
-     "margin": 65,
-     "churn": 0.015,
-     "value": 2790,
-     "display": "$2,790"
-    }
-   },
-   "value_label": "Lifetime value of a kept customer (rounded)",
-   "table_caption": "Lifetime value of a kept customer (rounded), by monthly margin and monthly churn",
-   "headline": {
-    "value": 1660,
-    "display": "$1,660"
-   },
-   "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
-   "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
-   "links": [
-    {
-     "label": "Archived write-up",
-     "href": "/retention-playbook"
-    }
-   ],
-   "script": {
-    "path": "static/js/retention-sim.js",
-    "copied_from": "docs/simulator/sim.js"
-   },
-   "source": [
-    {
-     "repository": "retention-playbook",
-     "ref": "e5d52bc",
-     "path": "docs/simulator/sim.js",
-     "sha256": "31aaa1012211c16db33d89b1966485371efacebca751545446fad5e9ecd4b1a0",
+     "repository": "before-the-network-goes-dark",
+     "ref": "87d73ac",
+     "path": "results/verdict.json",
+     "sha256": "477af181d78c1a8adbb4086822af9044f0eecb285e476c82307fff5ac7b0c9e7",
      "committed": true
     },
     {
-     "repository": "retention-playbook",
-     "ref": "e5d52bc",
-     "path": "results/results.json",
-     "sha256": "ba6793d860a6a61603cb94bbbd7aec6eaad227b9685d741a5344179e96d9b6fd",
-     "committed": true,
-     "read_from": "HEAD"
+     "repository": "before-the-network-goes-dark",
+     "ref": "87d73ac",
+     "path": "docs/analysis_plan.md",
+     "sha256": "50091892cecf503f782777a2fb9cf4e8bb6b6a7de8826e916d2381cc031bb197",
+     "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:58:06Z"
   },
   {
    "id": "medicaid",
@@ -490,8 +414,8 @@
    ],
    "chart_note": "Change in the uninsured rate among low-income adults (19–64, under 138% of the poverty line), expansion states compared with comparison states, in percentage points (pp), by year relative to expansion, with 95% intervals. Below zero: fewer uninsured. Select a year for its estimate.",
    "takeaway_label": "Takeaway",
-   "takeaway": "Uninsured rates among low-income adults fell by 7.2 percentage points more in expansion states than in comparison states (−7.2 points, 95% interval −9.7 to −4.6), averaged over the expansion year and the five years after.",
-   "design": "Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall, but the states that expanded in 2015 were already drifting, and dropping them leaves the result unchanged.",
+   "takeaway": "Uninsured rates among low-income adults fell by 7.2 percentage points more in expansion states than in comparison states (95% interval 4.6 to 9.7 points), averaged over the expansion year and the five years after.",
+   "design": "Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall. In the states that expanded in 2015, though, the uninsured rate was already falling relative to the comparison states before expansion; dropping them leaves the result unchanged.",
    "data_note": "Data: U.S. Census Bureau, American Community Survey 1-year microdata, 2009–2019; expansion dates from KFF.",
    "shows": "Difference-in-differences with staggered adoption.",
    "links": [
@@ -503,20 +427,150 @@
    "source": [
     {
      "repository": "ThresholdDataSciences",
-     "ref": "7cc9fbc",
+     "ref": "0857b32",
      "path": "content/data/medicaid-event-study.csv",
      "sha256": "14bb5f97507175fcbca9aeb650f9f4903a3208a22f7cf67b04a1c9119099dd65",
      "committed": true
     },
     {
      "repository": "ThresholdDataSciences",
-     "ref": "7cc9fbc",
+     "ref": "0857b32",
      "path": "content/analysis/medicaid-expansion-uninsured.md",
      "sha256": "efd2115817d60aa2696f23b4f1c57b15b70676a0009fbcb7d63c8ecc2f6ea915",
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:00:28Z"
+   "built_at": "2026-12-15T23:58:06Z"
+  },
+  {
+   "id": "retention",
+   "eyebrow": "Experiment design · customer retention",
+   "title": "Testing a retention campaign before scaling it",
+   "question": "How do you test a retention campaign before rolling it out to every customer?",
+   "findings": [
+    "The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
+    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
+   ],
+   "margins": [
+    {
+     "value": 35,
+     "display": "$35"
+    },
+    {
+     "value": 50,
+     "display": "$50"
+    },
+    {
+     "value": 65,
+     "display": "$65"
+    }
+   ],
+   "churns": [
+    {
+     "value": 0.01,
+     "display": "1.0%"
+    },
+    {
+     "value": 0.0125,
+     "display": "1.25%"
+    },
+    {
+     "value": 0.015,
+     "display": "1.5%"
+    }
+   ],
+   "annual_discount": 0.1,
+   "default": {
+    "margin": 50,
+    "churn": 0.0125
+   },
+   "grid": {
+    "35|0.01": {
+     "margin": 35,
+     "churn": 0.01,
+     "value": 1930,
+     "display": "$1,930"
+    },
+    "35|0.0125": {
+     "margin": 35,
+     "churn": 0.0125,
+     "value": 1690,
+     "display": "$1,690"
+    },
+    "35|0.015": {
+     "margin": 35,
+     "churn": 0.015,
+     "value": 1500,
+     "display": "$1,500"
+    },
+    "50|0.01": {
+     "margin": 50,
+     "churn": 0.01,
+     "value": 2750,
+     "display": "$2,750"
+    },
+    "50|0.0125": {
+     "margin": 50,
+     "churn": 0.0125,
+     "value": 2410,
+     "display": "$2,410"
+    },
+    "50|0.015": {
+     "margin": 50,
+     "churn": 0.015,
+     "value": 2140,
+     "display": "$2,140"
+    },
+    "65|0.01": {
+     "margin": 65,
+     "churn": 0.01,
+     "value": 3580,
+     "display": "$3,580"
+    },
+    "65|0.0125": {
+     "margin": 65,
+     "churn": 0.0125,
+     "value": 3140,
+     "display": "$3,140"
+    },
+    "65|0.015": {
+     "margin": 65,
+     "churn": 0.015,
+     "value": 2790,
+     "display": "$2,790"
+    }
+   },
+   "value_label": "Lifetime value of a kept customer (rounded)",
+   "table_caption": "Lifetime value of a kept customer (rounded), by monthly margin and monthly churn",
+   "headline": {
+    "value": 1660,
+    "display": "$1,660"
+   },
+   "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
+   "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
+   "links": [],
+   "script": {
+    "path": "static/js/retention-sim.js",
+    "copied_from": "docs/simulator/sim.js"
+   },
+   "source": [
+    {
+     "repository": "retention-playbook",
+     "ref": "e5d52bc",
+     "path": "docs/simulator/sim.js",
+     "sha256": "31aaa1012211c16db33d89b1966485371efacebca751545446fad5e9ecd4b1a0",
+     "committed": true
+    },
+    {
+     "repository": "retention-playbook",
+     "ref": "e5d52bc",
+     "path": "results/results.json",
+     "sha256": "ba6793d860a6a61603cb94bbbd7aec6eaad227b9685d741a5344179e96d9b6fd",
+     "committed": true,
+     "read_from": "HEAD"
+    }
+   ],
+   "built_at": "2026-12-15T23:58:05Z"
   },
   {
    "id": "mlb",
@@ -568,49 +622,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-15T23:00:29Z"
-  },
-  {
-   "id": "breach",
-   "eyebrow": "Data engineering · dissertation",
-   "title": "Breach disclosure research pipeline",
-   "question": "Turning publicly reported breach notices, compiled in the licensed Privacy Rights Clearinghouse chronology, into events a study can trust.",
-   "flow": [
-    {
-     "display": "1,054",
-     "label": "breach notices"
-    },
-    {
-     "display": "489",
-     "label": "distinct events"
-    }
-   ],
-   "shows": "Deduplication, entity linking, a Python and Snowflake pipeline. The chronology's terms do not allow redistribution, so there is no public download.",
-   "links": [],
-   "source": [
-    {
-     "repository": "Website",
-     "ref": "e1dc54d",
-     "path": "content/papers.yaml",
-     "sha256": "63d30ad62e343ae14ad389b1cd971f284f6b20b2a533075879330b114ab64521",
-     "committed": true
-    }
-   ],
-   "built_at": "2026-12-15T23:00:29Z"
-  },
-  {
-   "id": "fiber",
-   "eyebrow": "Working paper · 2026",
-   "title": "Competition Without Discipline?",
-   "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
-   "note": "Status: in progress (December 2026).",
-   "links": [],
-   "source": [
-    {
-     "note": "Text only; no results are shown."
-    }
-   ],
-   "built_at": "2026-12-15T23:00:29Z"
+   "built_at": "2026-12-15T23:58:07Z"
   }
  ]
 }

@@ -292,9 +292,9 @@ _pos_title = clean(POSITION["title"])
 _pos_school = clean(POSITION["school"])
 _pos_dept = clean(POSITION["department"])
 
-# The About section opens with the hero's idea (RESEARCH_STATEMENT), in the third person.
-_BIO_IDEA = ("He studies how the public data behind regulatory research is built, and how fixing it "
-             "changes what we conclude about disclosure rules and the markets they govern.")
+# The About section's second sentence (round 2: it no longer repeats the hero).
+_BIO_IDEA = ("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
+             "when it is measured correctly.")
 
 DEGREE_WORDING = {
     "candidate": {
@@ -385,7 +385,7 @@ SITE = {
     # The one disclaimer, in every footer and nowhere else.
     "disclaimer": "Views are my own. Public data only; no employer data or input.",
     "copyright_year": COPYRIGHT_YEAR,
-    # Shown under telecom and workplace posts (post flag "employer_note": True).
+    # Shown under every post (owner decision R4, 15 Dec 2026).
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
                       "employer information was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
@@ -450,12 +450,10 @@ ABOUT = {
     "paragraphs": [
         DEGREE["bio_first"],
 
-        "Breach disclosure is the core of that work: the dissertation examines what "
-        "mandatory breach disclosure timing actually does — to markets, to "
-        "organizations, and to boards. The question is not whether disclosure matters. It is whether mandating "
-        "when a firm discloses produces the benefit regulators assumed it would, "
-        "and whether the public data used to answer that question can support "
-        "the answer. The empirical design compares breaches at carriers subject "
+        "Breach disclosure is the core: the dissertation asks whether the public "
+        "data used to judge mandatory breach disclosure can support the conclusions "
+        "drawn from it, and what changes when breaches are counted as events and "
+        "regulatory status is taken from the FCC's records. The empirical design compares breaches at carriers subject "
         "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
         "public firms, using breach notices from the Privacy Rights Clearinghouse "
         "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
@@ -472,8 +470,7 @@ ABOUT = {
         "Pensacola State College. More than 15 years in telecom operations lie "
         "beneath the research: he has built reporting pipelines, executive "
         "scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get "
-        "made under real pressure. That is why the empirical questions he chases are "
-        "the ones practitioners recognize.",
+        "made under real pressure. That experience shapes which questions he asks.",
 
         "He holds an MBA in Business Analytics from the University of West Florida "
         "and a BAS, Business and Management (Organizational Administration), from "
@@ -500,7 +497,7 @@ ABOUT = {
 
 RESEARCH = {
     "intro": (
-        "Two lines of empirical work: mandatory disclosure and markets, the core, "
+        "Two lines of empirical work: mandatory disclosure and markets (the core), "
         "and competition and regulation in broadband. Other work covers security "
         "culture and IT governance."
     ),
@@ -509,8 +506,8 @@ RESEARCH = {
 TEACHING = {
     "intro": (
         "Courses taught at Pensacola State College and the University of West "
-        "Florida, the business courses I am credentialed to teach, and the "
-        "information systems and analytics courses my research prepares me for."
+        "Florida, the business courses he is credentialed to teach, and the "
+        "information systems and analytics courses his research prepares him for."
     ),
     # rendered only if the file exists (the build also fails on any missing image)
     "photo": "clocktower.jpg" if os.path.exists(os.path.join(HERE, "clocktower.jpg")) else "",
@@ -561,7 +558,6 @@ POSTS = [
         "slug": "why-threshold-effects",
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "The name comes from econometrics: a relationship that changes character once a variable crosses a critical value. It also describes what this blog is about.",
-        "employer_note": True,
         "title": "Why “Threshold Effects”",
         "date": "2026-08-25",
         "tags": ["Meta"],
@@ -607,21 +603,17 @@ something worth saying, and not otherwise. If that suits you, there is an
     # ------------------------------------------------------------------
     {
         "slug": "the-faster-is-better-assumption",
-        "employer_note": True,
         # One dated editor's note above the body (it replaces the November and 10 December notes).
-        "note": ("Updated 15 December 2026: The 1,054 figure counts public breach "
-                 "records, which resolve to 489 distinct breach events. The analysis "
-                 "has since been revised. This post first said faster disclosure "
-                 "brought costs without the regulatory payoff; it now says what the "
-                 "revised analysis found about the timing measure itself, as in the "
-                 "abstract of the dissertation's first essay. The counts and the number "
-                 "of ISACA Journal articles were corrected earlier."),
+        "note": ("Updated 15 December 2026 to match the revised analysis in Essay 1. "
+                 "The original post said faster disclosure brought costs without the "
+                 "regulatory payoff; the revised analysis shows the standard timing "
+                 "measure cannot test that."),
         "title": "The Faster-Is-Better Assumption",
         "date": "2026-07-20",
         "updated": "2026-12-15",
         "tags": ["Mandatory Disclosure", "Cybersecurity", "Research"],
         "summary": ("Breach disclosure deadlines assume faster is better. "
-                    "Rebuilding 1,054 breach records into 489 events shows the "
+                    "In 1,054 notification records (489 breach events), the "
                     "standard timing measure cannot test it."),
         "body": """
 <p>The assumption behind mandatory breach disclosure timing is that faster =
@@ -631,8 +623,8 @@ drops.</p>
 <p>I've been testing that assumption for a while now. The first thing the
 test turned up was a measurement problem.</p>
 
-<p>Public breach databases record notifications, not incidents. Rebuilt as
-events, 1,054 breach records resolve to 489 distinct breaches. Most breaches
+<p>Public breach databases record notifications, not incidents. Rebuilt at the
+event level, the data hold 1,054 notification records (489 breach events). Most breaches
 coded as "fast" carry a filing date in place of a breach date, so the standard
 timing measure cannot test whether faster disclosure matters. In the rebuilt
 data, comparing breaches at carriers under the FCC's 2007 breach rule with
@@ -644,15 +636,18 @@ is associated with the 30-day market reaction. The current results are in the
 telecom industry, where the same gap kept showing up between policy intent and
 market reality.</p>
 
-<p>Two ISACA Journal articles and more than 15 years in telecom operations
-underneath all of it.</p>
-
 <p>Still a lot of work left on this.</p>
 
 """,
     },
     {
         "slug": "cover-yourself-8-ks",
+        "sources": [
+            {"name": ("Gerding, E. (2024, May 21). Disclosure of Cybersecurity Incidents Determined To Be Material "
+                      "and Other Cybersecurity Incidents [Statement]"),
+             "publisher": "U.S. Securities and Exchange Commission, Division of Corporation Finance",
+             "url": "https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024"},
+        ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "When the SEC required four-business-day incident disclosure, firms filed “cover yourself 8-Ks.” Organizations respond to regulatory incentives, not intent.",
         "title": "Cover-Yourself 8-Ks",
@@ -671,13 +666,13 @@ will respond to transparency requirements with transparency.</p>
 <p>When the SEC required public companies to disclose material cybersecurity
 incidents within four business days, something unexpected happened. Instead of
 producing cleaner market signals, companies started filing mandatory
-disclosures for incidents that didn't even meet the materiality threshold. SEC
-officials had a name for it: "cover yourself 8-Ks." Firms were disclosing not
+disclosures for incidents that didn't even meet the materiality threshold. Some
+practitioners had a name for it: "cover yourself 8-Ks." Firms were disclosing not
 because the incident warranted it — but because they were afraid of being
 second-guessed later.</p>
 
 <p>The SEC had to issue clarifying guidance in May 2024 to correct the
-behavior. The guidance worked. But the episode reveals something worth paying
+behavior. Filings changed after the guidance. But the episode reveals something worth paying
 attention to.</p>
 
 <p>Organizations don't respond to regulatory intent. They respond to
@@ -700,7 +695,7 @@ it?</p>
     {
         "slug": "paper-trails-and-shadow-ai",
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "Only 37% of compliance leaders can measure whether their programs work, and half the U.S. workforce uses AI at work without knowing if it's allowed.",
+        "description": "Only 37% of compliance leaders are confident they can measure whether their programs work, and half the U.S. workforce uses AI without knowing if it's allowed.",
         "sources": [
             {"name": "ISACA 2026 AI Pulse Poll (3,400 digital trust professionals)", "publisher": "ISACA"},
             {"name": "Trust, Attitudes and Use of AI \u2014 Global Study 2025", "publisher": "KPMG"},
@@ -708,7 +703,7 @@ it?</p>
         "title": "Paper Trails and Shadow AI",
         "date": "2026-07-27",
         "tags": ["Technology Governance", "Shadow AI", "Compliance"],
-        "summary": ("Only 37% of compliance leaders can measure whether their "
+        "summary": ("Only 37% of compliance leaders are confident they can measure whether their "
                     "programs work — and half the U.S. workforce is using AI "
                     "at work without knowing if it's allowed. Why did we "
                     "think a document was going to govern a behavior?"),
@@ -775,7 +770,7 @@ first place.</p>
         "description": "Shadow IT persisted because unsanctioned tools solved real problems faster than approved ones. AI governance is replaying it, in months instead of years.",
         "sources": [
             {"name": ("Navigating the Shadows: A Comprehensive Framework for Anticipating, Identifying, and "
-                      "Managing Shadow IT in Organizations"),
+                      "Managing Shadow IT"),
              "publisher": "ISACA Journal, vol. 6", "date": 2024,
              "url": "https://www.isaca.org/resources/isaca-journal/issues/2024/volume-6/navigating-the-shadows"},
         ],
@@ -897,7 +892,6 @@ rule itself changes very little.</p>
     },
     {
         "slug": "wanted-the-best-counterexample",
-        "employer_note": True,
         "title": "Wanted: The Best Counterexample",
         "date": "2026-08-05",
         "tags": ["Regulatory Policy", "Organizational Behavior"],
@@ -929,8 +923,7 @@ Something in your industry I've never heard of?</p>
     {
         "slug": "what-the-broadband-labels-revealed",
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "The FCC's broadband labels were identical for all 35 ISPs a 2025 study scored. What the mandate produced depended on what each ISP already was.",
-        "employer_note": True,
+        "description": "The FCC's broadband labels were the same for all 35 ISPs in a 2025 study; the results were not. The rule seems to have revealed capacity more than created it.",
         "sources": [
             {"name": "Obar & Chen (2025), broadband label compliance study, York University",
              "publisher": ("TPRC conference paper (SSRN) \u2014 conference proceedings, not a peer-reviewed journal "
@@ -941,9 +934,9 @@ Something in your industry I've never heard of?</p>
         "title": "What the Broadband Labels Revealed",
         "date": "2026-08-10",
         "tags": ["Telecom", "FCC", "Mandatory Disclosure"],
-        "summary": ("The FCC's broadband nutrition labels were identical for all "
-                    "35 ISPs a 2025 study scored. What the mandate produced depended "
-                    "entirely on what each organization already was."),
+        "summary": ("The FCC's broadband nutrition labels were the same for all "
+                    "35 ISPs a 2025 study scored; the results were not. The rule seems "
+                    "to have revealed compliance capacity more than it created it."),
         "body": """
 <p>In 2021, Congress mandated "broadband nutrition labels" — standardized
 disclosures of pricing, fees, and speeds, modeled on FDA food labels. The FCC
@@ -970,14 +963,11 @@ saying for years. Research on SEC
 disclosure compliance (Ettredge et al., Review of Accounting Studies) found
 noncompliant firms weren't smaller than compliant ones — they had weaker
 governance. Work on regulatory cost (Trebbi et al.) documents economies of
-scale in compliance. A 2026 study of environmental regulation found the same
-thing: regulatory pressure hits firms as a common constraint, and the
-differences in outcomes come from internal capabilities — not from the
-regulation.</p>
+scale in compliance.</p>
 
-<p>The mandate was identical for all 35 providers. What it produced depended
-entirely on what each organization already was. The rule didn't create
-compliance capacity. It revealed who had it.</p>
+<p>The mandate was the same for all 35 providers; the results were not. In this
+sample, the rule seems to have revealed compliance capacity more than it
+created it.</p>
 
 <p>Meanwhile, enforcement never materialized — and at its July 2026 Open
 Meeting, the FCC scaled the label requirements back, citing compliance
@@ -992,9 +982,24 @@ organizations without it.</p>
     },
     {
         "slug": "the-dashboard-is-green",
+        "sources": [
+            {"name": ("Bevan, G., & Hood, C. (2006). What's measured is what matters: Targets and gaming in the English "
+                      "public health care system. Public Administration, 84(3), 517\u2013538."),
+             "url": "https://doi.org/10.1111/j.1467-9299.2006.00600.x"},
+            {"name": ("Strathern, M. (1997). \u2018Improving ratings\u2019: Audit in the British University system. "
+                      "European Review, 5(3), 305\u2013321."),
+             "url": "https://doi.org/10.1002/(SICI)1234-981X(199707)5:3<305::AID-EURO184>3.0.CO;2-4"},
+            # Confirmed in Harvard Library's catalogue record of the volume (via Open Library; OCLC 5848665).
+            {"name": ("Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. In Papers in "
+                      "Monetary Economics (Vol. 1). Reserve Bank of Australia."),
+             "url": "https://openlibrary.org/books/OL50478173M"},
+            # Confirmed in ERIC (ED303512), which gives the Evaluation Center at Western Michigan University.
+            {"name": ("Campbell, D. T. (1976). Assessing the impact of planned social change (Occasional Paper "
+                      "Series No. 8). Evaluation Center, Western Michigan University. ERIC ED303512."),
+             "url": "https://eric.ed.gov/?id=ED303512"},
+        ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "Goodhart's and Campbell's Laws warned fifty years ago: a metric changes what an organization reports, not what it is. We built the dashboards anyway.",
-        "employer_note": True,
         "title": "The Dashboard Is Green",
         "date": "2026-08-12",
         "tags": ["Metrics", "Goodhart's Law", "Data Governance"],
@@ -1012,8 +1017,9 @@ was supposed to measure doesn't move at all. Sometimes it gets worse.</p>
 
 <p>Everyone in the room knows. Nobody says it. The dashboard is green.</p>
 
-<p>This pattern has a name — two, actually. Goodhart's Law (1975): when a
-measure becomes a target, it ceases to be a good measure. Campbell's Law
+<p>This pattern has a name — two, actually. Goodhart's Law (1975), in the later
+phrasing by Marilyn Strathern (1997): when a measure becomes a target, it ceases
+to be a good measure. Campbell's Law
 (1976): the more a quantitative indicator is used for decision-making, the
 more it corrupts the very process it was meant to monitor. Two researchers,
 working independently, warned us fifty years ago. We built the dashboards
@@ -1022,8 +1028,8 @@ anyway.</p>
 <p>The case studies are brutal. Wells Fargo set a cross-selling target — eight
 accounts per customer — and wired incentives to it. Employees opened millions
 of unauthorized accounts. The metric hit its numbers right up until the moment
-it detonated. In the English NHS, an 18-week treatment target produced exactly
-what Bevan and Hood documented in Public Administration: delayed referrals to
+it detonated. Waiting-time targets in the English NHS, documented by Bevan and
+Hood in Public Administration, produced delayed referrals to
 keep the clock from starting, minor procedures scheduled to reset it, easy
 cases prioritized while complex ones waited. Wait-time metrics improved.
 Waiting didn't.</p>
@@ -1046,9 +1052,22 @@ and a red reality.</p>
     },
     {
         "slug": "say-something-vs-build-something",
+        "sources": [
+            # Both confirmed through the Federal Register API (federalregister.gov/api/v1), 15 Dec 2026.
+            {"name": ("Federal Communications Commission. (1996, August 2). Compatibility of Wireless Services With "
+                      "Enhanced 911 (Report and Order, CC Docket No. 94-102, FCC 96-264). Federal Register, 61, 40348."),
+             "url": "https://www.federalregister.gov/documents/1996/08/02/96-19662/compatibility-of-wireless-services-with-enhanced-911"},
+            {"name": ("Federal Communications Commission. (1999, November 4). Wireless Radio Services; Compatibility "
+                      "With Enhanced 911 Emergency Calling Systems (CC Docket No. 94-102, FCC 99-245). Federal "
+                      "Register, 64, 60126."),
+             "url": ("https://www.federalregister.gov/documents/1999/11/04/99-28483/"
+                     "wireless-radio-services-compatibility-with-enhanced-911-emergency-calling-systems")},
+            {"name": ("Coates, J. C., & Srinivasan, S. (2014). SOX after ten years: A multidisciplinary review. "
+                      "Accounting Horizons, 28(3), 627\u2013671."),
+             "url": "https://doi.org/10.2308/acch-50759"},
+        ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "Some rules require organizations to say something; others, to build something. The second kind has the clearest track record of changing them.",
-        "employer_note": True,
         "title": "Say Something vs. Build Something",
         "date": "2026-08-17",
         "tags": ["Regulatory Policy", "SOX", "Telecom"],
@@ -1174,8 +1193,7 @@ That's what counterexamples are for.</p>
     {
         "slug": "gulf-coast-who-the-money-moves-through",
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "BEAD is about to start putting fiber in the ground around northwest Florida and south Alabama. Five years of process decided who gets to build.",
-        "employer_note": True,
+        "description": "BEAD money is headed for northwest Florida and south Alabama. Compliance capacity may matter as much as construction capability in who gets to build.",
         "sources": [
             {"name": "BEAD program and award announcements", "publisher": "NTIA"},
             {"name": "Provisional award list", "publisher": "ADECA (Alabama Department of Economic and Community Affairs)"},
@@ -1184,14 +1202,13 @@ That's what counterexamples are for.</p>
         "title": "Gulf Coast: Who the Money Moves Through",
         "date": "2026-08-24",
         "tags": ["BEAD", "Broadband", "Gulf Coast", "Telecom"],
-        "summary": ("BEAD is about to start putting fiber in the ground around "
-                    "northwest Florida and south Alabama. Five years of "
-                    "process decided who gets to build — and it wasn't "
-                    "construction capability that decided."),
+        "summary": ("BEAD money is headed for northwest Florida and south "
+                    "Alabama. Five years of process shaped who gets to build, and "
+                    "the compliance stack may matter as much as construction "
+                    "capability in deciding it."),
         "body": """
-<p>One of the largest federal broadband programs is about to start
-putting fiber in the ground in the counties around us. Florida was allocated
-$1.16 billion. Alabama, $1.4 billion. The unserved locations this money
+<p>One of the largest federal broadband programs is headed for the counties
+around us. Florida was allocated $1.17 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
 counties between Pensacola and Montgomery. I've spent more than 15 years in
 telecom operations, in this region. So I've been watching this one closely.</p>
@@ -1214,10 +1231,10 @@ surprises no one. But keep reading the list: smaller rural telephone
 companies also won awards of $3.2 million to $9.4 million. Small rural Alabama
 telcos, competing and winning.</p>
 
-<p>What separated the small providers who won from the ones who never made
-the list wasn't size — it was the capacity to survive the process. Federal
-grant applications, letters of credit, environmental reviews, labor
-certifications, challenge filings. The providers with grant-writing and
+<p>My read is that what separated the small providers who won from the ones
+who never made the list was less their size than their capacity to survive the
+process: federal grant applications, letters of credit, environmental reviews,
+labor certifications, challenge filings. The providers with grant-writing and
 compliance muscle got through a five-year gauntlet. The ones without it aren't
 on the list — and their absence doesn't show up in any official record. The
 communities they might have served just wait for someone bigger.</p>
@@ -1227,15 +1244,15 @@ this series — it mandates building something real, not describing something.
 You can't paper-comply with fiber in the ground. Some of that process is the
 legitimate price of spending $42 billion carefully. But a build-something
 program wrapped in five years of say-something process inherits the flaw it
-was designed to avoid: the compliance stack, not the construction capability,
-decides who gets to build.</p>
+was designed to avoid: the compliance stack may matter as much as construction
+capability in deciding who gets to build.</p>
 
 <p>For northwest Florida and south Alabama, that's not an abstraction. It
 determines which counties get fiber from a national carrier on a national
 timeline — and which ones get it from a local provider who answers the
 phone.</p>
 
-<p>The money is finally moving. Worth watching who it moves through.</p>
+<p>The money is on its way. Worth watching who it moves through.</p>
 
 """,
     },
@@ -2678,7 +2695,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <h2>Download Full Curriculum Vitae</h2>
   <p>Academic history, complete publication list, applied work, and service record.</p>
   <div class="cv-buttons">
-    <a href="{{ site.cv_url }}" target="_blank" class="btn btn-primary">
+    <a href="{{ site.cv_url }}" class="btn btn-primary">
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
       Download CV (PDF)
     </a>
@@ -3041,7 +3058,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 <p class="source-line"><em>No. {{ '%03d' % post.number }} in the Threshold Effects series. First published on LinkedIn, {{ post.display_date }}{% if post.maintained_elsewhere %}; the maintained version is at <a href="{{ post.canonical }}">Threshold Data Sciences</a>{% endif %}.</em></p>
 {% endif %}
   </div>
-  {% if post.employer_note %}<p class="employer-note">{{ site.employer_note }}</p>{% endif %}
+  <p class="employer-note">{{ site.employer_note }}</p>
   <div class="post-end">
     <a href="./">&larr; All posts</a>
     <a href="/#contact">Get in touch &rarr;</a>
@@ -3336,6 +3353,15 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     {% if c.links %}<p class="pf-links">{% for l in c.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}</p>{% elif c.links_note %}<p class="pf-small">{{ c.links_note }}</p>{% endif %}
 {%- endmacro %}
 
+{% set c = cards.breach %}
+  <article class="pf-card" id="pf-{{ c.id }}">
+{{ head(c) }}
+    <div class="pf-flow">
+      {% for f in c.flow %}<div class="pf-flow-box"><strong>{{ f.display }}</strong><span>{{ f.label }}</span></div>{% if not loop.last %}<svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg>{% endif %}{% endfor %}
+    </div>
+{{ foot(c) }}
+  </article>
+
 {% set c = cards.wtngd %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
@@ -3356,9 +3382,16 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ foot(c) }}
   </article>
 
+{% set c = cards.fiber %}
+  <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
+{{ head(c) }}
+    <p class="pf-small">{{ c.note }}</p>
+  </article>
+
 {% set c = cards.btngd %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
+    <p class="pf-text">{{ c.rule }}</p>
 {{ toggle(c, "Choose which winds") }}
     {% for v in c.views %}
     <div class="pf-panel" data-pf-panel="{{ v.id }}"{% if not loop.first %} hidden{% endif %}>
@@ -3370,27 +3403,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     </div>
     {% endfor %}
     <p class="pf-small">{{ c.axis_note }}</p>
-    <p class="pf-text"><strong>Result: {{ c.verdict }}</strong> ({{ c.verdict_plain }}). {{ c.result }}</p>
-{{ foot(c) }}
-  </article>
-
-{% set c = cards.retention %}
-  <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
-{{ head(c) }}
-    {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
-    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
-      {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
-    </div>
-    <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
-      {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
-    </div>
-    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
-    <table class="pf-table" data-pf-nojs>
-      <caption>{{ c.table_caption }}</caption>
-      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
-      <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
-    </table>
-    <p class="pf-small">{{ c.note }}</p>
+    <p class="pf-text"><strong>Result ({{ c.verdict }}):</strong> {{ c.result }}</p>
 {{ foot(c) }}
   </article>
 
@@ -3418,6 +3431,26 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ foot(c) }}
   </article>
 
+{% set c = cards.retention %}
+  <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
+{{ head(c) }}
+    {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
+    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
+      {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
+    </div>
+    <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
+      {% for k in c.churns %}<button type="button" class="pf-btn" data-pf-churn="{{ k.value }}" aria-pressed="{{ 'true' if k.value == c.default.churn else 'false' }}">{{ k.display }}</button>{% endfor %}
+    </div>
+    <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
+    <table class="pf-table" data-pf-nojs>
+      <caption>{{ c.table_caption }}</caption>
+      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
+      <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    <p class="pf-small">{{ c.note }}</p>
+{{ foot(c) }}
+  </article>
+
 {% set c = cards.mlb %}
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
@@ -3428,23 +3461,8 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
 {{ foot(c) }}
   </article>
-
-{% set c = cards.breach %}
-  <article class="pf-card" id="pf-{{ c.id }}">
-{{ head(c) }}
-    <div class="pf-flow">
-      {% for f in c.flow %}<div class="pf-flow-box"><strong>{{ f.display }}</strong><span>{{ f.label }}</span></div>{% if not loop.last %}<svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#5a6a78" stroke-width="2"/></svg>{% endif %}{% endfor %}
-    </div>
-{{ foot(c) }}
-  </article>
-
-{% set c = cards.fiber %}
-  <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
-{{ head(c) }}
-    <p class="pf-small">{{ c.note }}</p>
-  </article>
   </div>
-  <p class="pf-foot">Each project lists its sources and licences on its own page. {{ site.employer_note }}</p>
+  <p class="pf-foot">Each card names its data source; linked projects give full sources and licences.</p>
 </div>
 </main>
 
