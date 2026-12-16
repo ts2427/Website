@@ -642,43 +642,43 @@ market reality.</p>
             {"name": ("Gerding, E. (2024, May 21). Disclosure of Cybersecurity Incidents Determined To Be Material "
                       "and Other Cybersecurity Incidents [Statement]"),
              "publisher": "U.S. Securities and Exchange Commission, Division of Corporation Finance",
-             "url": "https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024"},
+             "url": "https://www.sec.gov/newsroom/whats-new/gerding-cybersecurity-incidents-05212024"},
+            {"name": "Form 8-K, General Instruction B.1 and Item 1.05",
+             "publisher": "U.S. Securities and Exchange Commission",
+             "url": "https://www.sec.gov/files/form8-k.pdf"},
         ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "When the SEC required four-business-day incident disclosure, firms filed “cover yourself 8-Ks.” Organizations respond to regulatory incentives, not intent.",
+        "description": "The SEC's cyber-incident 8-K item is for material incidents; a 2024 staff statement steered the rest elsewhere. What does that say about how firms respond?",
         "title": "Cover-Yourself 8-Ks",
         "date": "2026-07-22",
+        "updated": "2026-12-15",
+        # Revised 15 Dec 2026 (round 3): every statement about the rule and the May 2024 statement is checked against
+        # the two sources; claims without a source are gone.
+        "note": ("Updated 15 December 2026: the description of the SEC rule and the May 2024 staff statement now "
+                 "follows the cited sources, and statements about firms' motives that had no source are removed."),
         "tags": ["Mandatory Disclosure", "Regulatory Policy", "Cybersecurity"],
-        "summary": ("When the SEC required four-business-day incident "
-                    "disclosure, firms responded with “cover yourself "
-                    "8-Ks.” Organizations don't respond to regulatory "
-                    "intent — they respond to regulatory incentives."),
+        "summary": ("The SEC's cyber-incident 8-K item is meant for material incidents, yet a 2024 "
+                    "staff statement had to steer the rest to another item. What does that say about "
+                    "how organizations respond to disclosure rules?"),
         "body": """
 <p>Mandatory disclosure rules are built on an assumption that organizations
 will respond to transparency requirements with transparency.</p>
 
-<p>The evidence suggests otherwise.</p>
+<p>The SEC's cybersecurity rule gives public companies four business days to
+file a Form 8-K under Item 1.05, counted from the day they determine that an
+incident is material. In May 2024, a staff statement from the SEC's Division of
+Corporation Finance addressed incidents that a company had not yet judged
+material, or had judged immaterial. It encouraged companies to disclose those
+under a different item, such as Item 8.01, and noted that disclosing them under
+Item 1.05 could confuse investors.</p>
 
-<p>When the SEC required public companies to disclose material cybersecurity
-incidents within four business days, something unexpected happened. Instead of
-producing cleaner market signals, companies started filing mandatory
-disclosures for incidents that didn't even meet the materiality threshold. Some
-practitioners had a name for it: "cover yourself 8-Ks." Firms were disclosing not
-because the incident warranted it — but because they were afraid of being
-second-guessed later.</p>
+<p>That is worth noticing. An item written for material incidents needed a
+staff statement to keep it meaning what it was meant to mean.</p>
 
-<p>The SEC had to issue clarifying guidance in May 2024 to correct the
-behavior. Filings changed after the guidance. But the episode reveals something worth paying
-attention to.</p>
-
-<p>Organizations don't respond to regulatory intent. They respond to
-regulatory incentives. And those two things are not the same.</p>
-
-<p>A rule designed to reduce information asymmetry between firms and investors
-produced strategic disclosure behavior instead — firms managing perception
-rather than informing markets. That gap between intent and outcome is where
-the real cost lives, and it shows up more often than the policy debate
-acknowledges.</p>
+<p>One reading is that organizations respond to regulatory incentives as much
+as to regulatory intent, and that the two are not always the same. Whether
+companies used the material-incident item more broadly, and if so why (caution,
+uncertainty about materiality, or something else), is an open question.</p>
 
 <p>The question regulators should be asking isn't just what information do
 markets need — it's how will organizations behave when required to provide

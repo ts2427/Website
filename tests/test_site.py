@@ -240,9 +240,16 @@ class Essays(unittest.TestCase):
         self.assertIn("Federal Register, 64, 60126.", e911)
         self.assertNotRegex(e911, r"href=\"https?://(www|transition)\.fcc\.gov")
         cover = " ".join(read("blog/cover-yourself-8-ks.html").split())
-        self.assertIn("Some practitioners had a name for it", cover)
-        self.assertNotIn("SEC officials had a name", cover)
-        self.assertIn("gerding-cybersecurity-incidents-05212024", cover)
+        # round 3, Step 4: only what the SEC statement and Form 8-K support
+        for gone in ("had a name for it", "The evidence suggests otherwise", "second-guessed",
+                     "strategic disclosure behavior", "Filings changed after the guidance", "to correct the behavior"):
+            self.assertNotIn(gone, cover)
+        self.assertIn("four business days to file a Form 8-K under Item 1.05, counted from the day they determine "
+                      "that an incident is material", cover)
+        self.assertIn("a staff statement from the SEC's Division of Corporation Finance", html_lib.unescape(cover))
+        self.assertIn("such as Item 8.01", cover)
+        self.assertIn("www.sec.gov/newsroom/whats-new/gerding-cybersecurity-incidents-05212024", cover)
+        self.assertIn("www.sec.gov/files/form8-k.pdf", cover)
         self.assertIn("An essay series", read("blog/index.html"))
 
 
