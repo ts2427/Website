@@ -3427,7 +3427,9 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
       <p class="pf-small">{{ c.zones_note }}</p>
     </div>
     <p class="pf-text"><strong>{{ c.takeaway_label or "Takeaway" }}:</strong> {{ c.takeaway }}</p>
+    {% if c.timing_note %}<p class="pf-small">{{ c.timing_note }}</p>{% endif %}
 {{ foot(c) }}
+    {% if c.cite %}<p class="pf-small">{{ c.cite }}</p>{% endif %}
   </article>
 
 {% set c = cards.fiber %}
@@ -3435,6 +3437,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ head(c) }}
     <p class="pf-small">{{ c.note }}</p>
     {% if c.sample_note %}<p class="pf-small">{{ c.sample_note }}</p>{% endif %}
+    {% if c.plan_record %}<p class="pf-small">{{ c.plan_record }}</p>{% endif %}
   </article>
 
 {% set c = cards.btngd %}
@@ -3453,6 +3456,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     {% endfor %}
     <p class="pf-small">{{ c.axis_note }}</p>
     <p class="pf-text"><strong>Result ({{ c.verdict }}):</strong> {{ c.result }}</p>
+    {% if c.plan_record %}<p class="pf-small">{{ c.plan_record }}</p>{% endif %}
 {{ foot(c) }}
   </article>
 

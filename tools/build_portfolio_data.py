@@ -157,6 +157,13 @@ def card_wtngd() -> tuple[dict, int]:
     check("WTNGD median days to 50% restored", days, EXPECTED["wtngd_median_days_to_50pct"])
     n_reports = res["chapter_1"]["headlines"]["n_reports_in_scope"]["value"]
 
+    import yaml
+    cff = yaml.safe_load((WTNGD / "CITATION.cff").read_text(encoding="utf-8"))
+    if cff["license"] != "CC-BY-4.0" or "code is MIT" not in cff["abstract"]:
+        raise SystemExit("build_portfolio_data: WTNGD licences changed; update the Cite-as line")
+    cite = (f"Cite as: {cff['authors'][0]['family-names']}, T. D. ({cff['date-released'][:4] if isinstance(cff['date-released'], str) else cff['date-released'].year}). "
+            f"{cff['title']}, version {cff['version']}. Data CC BY 4.0; code MIT. "
+            f"https://doi.org/{cff['doi']} (concept DOI, all versions).")
     storms_rel = "data/analysis/storms.csv"
     with open(WTNGD / storms_rel, encoding="utf-8", newline="") as fh:
         storms = list(csv.DictReader(fh))
@@ -193,7 +200,12 @@ def card_wtngd() -> tuple[dict, int]:
                      f"Across {n_days_storms} of the {n_storms} storms, the median time "
                      f"for half of a storm's peak outages to clear was {int(days)} days ({left_names} had no "
                      "report after their peak, so no recovery could be observed)."),
-        "shows": f"Building a checked, versioned dataset from {n_reports} FCC reports; survival analysis.",
+        # The storm-level median above is a summary across storms, not a Kaplan-Meier estimate (Nate and Nicole are
+        # left out, not censored), so the chip says "recovery-time summary" (round 3).
+        "shows": (f"Building a checked, versioned dataset from {n_reports} FCC reports: carrier-reported FCC "
+                  "Disaster Information Reporting System (DIRS) data, county level; recovery-time summary."),
+        "timing_note": ("Recovery times are read at FCC report dates, so each true time lies between two reports."),
+        "cite": cite,
         "links": [
             {"label": "Full report", "href": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/"},
             {"label": "Code", "href": "https://github.com/ts2427/when-the-network-goes-dark-data"},
@@ -201,7 +213,8 @@ def card_wtngd() -> tuple[dict, int]:
             {"label": "Data (DOI)", "href": "https://doi.org/10.5281/zenodo.24477809"},
         ],
         "source": [source("when-the-network-goes-dark-data", WTNGD, rel),
-                   source("when-the-network-goes-dark-data", WTNGD, storms_rel)],
+                   source("when-the-network-goes-dark-data", WTNGD, storms_rel),
+                   source("when-the-network-goes-dark-data", WTNGD, "CITATION.cff")],
         "built_at": now(),
     }, n_storms
 
@@ -229,7 +242,8 @@ def card_btngd(n_dataset: int) -> dict:
         g, o = g + 0.0, o + 0.0                                       # no negative zero
         fc.append(g)
         ob.append(o)
-        storms.append({"name": r["storm"], "forecast": g, "observed": o,
+        storms.append({"name": r["storm"] + (f" ({r['advisory_issue_utc'][:4]})" if r is rows[-1] else ""),
+                       "forecast": g, "observed": o,
                        "forecast_display": num(g, 1, sign=True), "observed_display": num(o, 1, sign=True)})
     check("Before: forecast wins/ties/losses", tally(fc), EXPECTED["btngd_forecast"])
     check("Before: observed wins/ties/losses", tally(ob), EXPECTED["btngd_observed"])
@@ -248,6 +262,8 @@ def card_btngd(n_dataset: int) -> dict:
     check("Before: verdict", verdict["verdict"], "NO-GO")
     held = [verdict["a_median_gain_ge_5pts"], verdict["b_sign_test"], verdict["c_ci90_above_zero"]]
     plan = (BTNGD / "docs" / "analysis_plan.md").read_text(encoding="utf-8")
+    if "5,000 draws, seed 20261208, percentile" not in " ".join(plan.split()):
+        raise SystemExit("build_portfolio_data: the plan's interval method changed; reword the card")
     for clause in ("median storm-by-storm gain in capture (zone rule minus size ranking) of at least 5 percentage "
                    "points", "ties counted as losses", "90% interval for the mean gain"):
         if clause not in " ".join(plan.split()):
@@ -281,8 +297,8 @@ def card_btngd(n_dataset: int) -> dict:
                  f"scoring: a median gain of at least 5 points, at least {verdict['wins_needed']} wins of {n} storms "
                  "(ties count as losses), and a 90% interval for the mean gain above zero."),
         "axis_note": (f"Bars show how much more of a storm's outages its top {top.group(1)}% of counties caught under "
-                      f"the rule than under a ranking by number of cell sites did, in percentage points. Blue: the "
-                      f"rule did better; gold: worse. Storms in order of "
+                      f"the rule than under a ranking by number of cell sites did, in percentage points. Bars right of "
+                      f"the centre line (+): the rule did better; left (\u2212): worse. Storms in order of "
                       f"arrival, {rows[0]['storm']} ({arrival_years[0]}) to {rows[-1]['storm']} "
                       f"({arrival_years[-1]}). Of the {n_dataset} storms, {len(rows_48)} are eligible "
                       f"({rule.group(1)} or more counties and at least {rule.group(2)} earlier storms); scored: "
@@ -291,7 +307,14 @@ def card_btngd(n_dataset: int) -> dict:
         "result": (f"Failed the pass/fail test set before scoring (it needed {verdict['wins_needed']} of {n}); it won "
                    f"{w_fc}, tied {t_fc} and lost {l_fc}"
                    + ("; none of the three conditions held" if not any(held) else "") + ". "
-                   f"With actual winds in place of the forecast, it won {w_ob}, tied {t_ob} and lost {l_ob}."),
+                   f"Median gain {num(100 * verdict['median_gain'])} points, against a {5}-point bar; 90% interval "
+                   f"for the mean gain {num(100 * verdict['ci90_mean_gain_lo'])} to "
+                   f"{num(100 * verdict['ci90_mean_gain_hi'])} points (resampling whole storms, 5,000 draws, "
+                   f"percentile interval). Exploratory: with actual winds in place of the forecast, it won {w_ob}, "
+                   f"tied {t_ob} and lost {l_ob}."),
+        # The plan's record (round 3): approved and tagged before any forecast was scored; not registered publicly.
+        "plan_record": ("Analysis plan approved and tagged plan-v1 on 9 December 2026 (commit 312cab0), before any "
+                        "forecast was scored on 10 December; not registered publicly; available on request."),
         "verdict": "NO-GO",
         "verdict_plain": "the rule failed the pass/fail test set before scoring",
         "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
@@ -377,19 +400,27 @@ def card_retention() -> dict:
     if len(kagan) != 1 or float(kagan[0]["value"]) != round(100 * base, 2) or "verified" not in kagan[0]["status"]:
         raise SystemExit("build_portfolio_data: the Kagan benchmark row no longer matches the playbook's base churn")
     kagan_period = kagan[0]["period"]
+    if 0.25 not in det["inputs"]["effects_pp"] or det["inputs"]["alpha"] != 0.045:
+        raise SystemExit("build_portfolio_data: the playbook's detectability inputs changed; reword the card")
+    rows = [x for x in results["x_experiments"]["rows"] if abs(x["effect_pp"] - 100 * ate["est"]) < 1e-9]
+    if len(rows) != 1:
+        raise SystemExit("build_portfolio_data: the campaign's outcome window is not in x_experiments")
+    window = int(rows[0]["window_months"])
     return {
         "id": "retention",
         "eyebrow": "Experiment design \u00b7 customer retention",
         "title": "Testing a retention campaign before scaling it",
         "question": "How do you test a retention campaign before rolling it out to every customer?",
         "findings": [
-            ("The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention "
-             f"campaign, the campaign\u2019s estimated effect on churn was {num(effect[0], 2)} percentage points "
-             f"(95% interval {num(effect[1], 2)} to {num(effect[2], 2)}). The interval includes zero, so the "
-             f"result is {decision}."),
-            (f"How large a holdout would need to be: to see a 0.25-point change in a {100 * base:g}% monthly churn "
-             f"rate (S&P Global Market Intelligence Kagan's US industry estimate for {kagan_period}) with "
-             f"{100 * power:.0f}% power takes about {n12:,} customers per group over a year, or {n3:,} over three "
+            ("The analysis plan was pre-registered on 4 December 2026 (tag plan-v2, commit 1f27d89). In public data "
+             f"from one telecom retention campaign, the campaign\u2019s estimated effect on churn over the "
+             f"{WORDS[window]} months after the campaign was {num(effect[0], 2)} percentage points (95% interval "
+             f"{num(effect[1], 2)} to {num(effect[2], 2)}). The interval includes zero, so the result is "
+             f"{decision}."),
+            (f"How large a holdout would need to be: to see a chosen target (not an estimate) of 0.25 points off a "
+             f"{100 * base:g}% monthly churn rate (S&P Global Market Intelligence Kagan's US industry estimate for "
+             f"{kagan_period}), held in every month of the test, with {100 * power:.0f}% power at \u03b1 "
+             f"{det['inputs']['alpha']:g} takes about {n12:,} customers per group over a year, or {n3:,} over three "
              "months."),
         ],
         "margins": [{"value": m, "display": f"${m}"} for m in margins],
@@ -456,6 +487,10 @@ def card_medicaid() -> dict:
                       r"\u2212(\d\.\d) points", text)
     if not drift:
         raise SystemExit("build_portfolio_data: the Medicaid page's pre-trend wording changed; reword the card")
+    drop2015 = re.search(r"\| Drop the 2015 cohort \(IN, NH, PA\) \(added after seeing results\) \| \u2212(\d+\.\d) \| "
+                         r"\u2212(\d+\.\d) to \u2212(\d+\.\d) \|", text)
+    if not drop2015 or "year 5 is the 2014 states only" not in text or "doubly robust" not in text:
+        raise SystemExit("build_portfolio_data: the Medicaid page's checks or captions changed; reword the card")
     if not years or "KFF" not in text or not re.search(r"states not yet treated\s+and never treated", text):
         raise SystemExit("build_portfolio_data: the Medicaid page's data or comparison wording changed")
     low = min(p["lo"] for p in points)
@@ -477,11 +512,15 @@ def card_medicaid() -> dict:
         "takeaway": (f"Uninsured rates among low-income adults fell by {r['pp']} percentage points more in "
                      f"expansion states than in comparison states (95% interval {r['near']} to {r['far']} points), "
                      f"averaged over the expansion year and the {WORDS[max(post)]} years after."),
-        "design": ("Comparison group: states that had not yet expanded, or never did, over the same years. The "
-                   "estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the "
-                   "years before expansion are consistent with that overall. In the states that expanded in 2015, "
-                   "though, the uninsured rate was already falling relative to the comparison states before "
-                   "expansion; dropping them leaves the result unchanged."),
+        "design": ("Callaway\u2013Sant'Anna estimator (R package did), doubly robust, weighted by each state's "
+                   "low-income adult population, with a multiplier bootstrap clustered by state. Comparison group: "
+                   "states that had not yet expanded, or never did, over the same years. The estimate assumes "
+                   "uninsured rates in the two groups would otherwise have moved in parallel; the years before "
+                   "expansion are consistent with that overall. In the states that expanded in 2015, though, the "
+                   f"uninsured rate was already falling relative to the comparison states before expansion; without "
+                   f"them the estimate is \u2212{drop2015.group(1)} points (95% interval \u2212{drop2015.group(2)} to "
+                   f"\u2212{drop2015.group(3)}; a check added after seeing the results). Year +{max(post)} rests "
+                   "on the 2014 states only."),
         "data_note": (f"Data: U.S. Census Bureau, American Community Survey 1-year microdata, "
                       f"{years.group(1)}\u2013{years.group(2)}; expansion dates from KFF."),
         "shows": "Difference-in-differences with staggered adoption.",
@@ -569,8 +608,11 @@ def card_fiber() -> dict:
         "id": "fiber",
         "eyebrow": "Working paper \u00b7 2026",
         "title": "Competition Without Discipline?",
-        "question": ("Does fiber entry push cable incumbents to improve service? Pre-registered staggered "
+        "question": ("Does fiber entry push cable incumbents to improve service? Staggered "
                      "difference-in-differences on FCC complaint and broadband data."),
+        # The plan's record (read from the project repository's README and plan v1; round 3).
+        "plan_record": ("Analysis plan locked 27 October 2026 (commit 790bece, tag pre-analysis-plan-v1), before any "
+                        "treatment effect was estimated; available on request."),
         "note": "Status: in progress (December 2026).",
         "sample_note": "The author's employer is excluded from the sample.",     # Tim's decision T2
         # The employer disclosure is page-level now (site.py SITE["employer_note"], at the foot of the page).

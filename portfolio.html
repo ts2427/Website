@@ -470,9 +470,11 @@
       <p class="pf-small">Peak share of cell sites out, pooled across storms (all sites out over all sites served): counties inside hurricane-force winds (64 kt+), 22 storms, vs. outside tropical-storm-force winds (under 34 kt), the 18 storms with such counties.</p>
     </div>
     <p class="pf-text"><strong>Takeaway:</strong> Towers mostly stand; they go quiet when they lose power or their network link. Across 20 of the 22 storms, the median time for half of a storm&#39;s peak outages to clear was 2 days (Nate and Nicole had no report after their peak, so no recovery could be observed).</p>
+    <p class="pf-small">Recovery times are read at FCC report dates, so each true time lies between two reports.</p>
 
-    <p class="pf-small">Shows: Building a checked, versioned dataset from 178 FCC reports; survival analysis.</p>
+    <p class="pf-small">Shows: Building a checked, versioned dataset from 178 FCC reports: carrier-reported FCC Disaster Information Reporting System (DIRS) data, county level; recovery-time summary.</p>
     <p class="pf-links"><a href="https://thresholddatasciences.com/analysis/when-the-network-goes-dark/">Full report</a><a href="https://github.com/ts2427/when-the-network-goes-dark-data">Code</a><a href="https://doi.org/10.5281/zenodo.24477809">Data (DOI)</a></p>
+    <p class="pf-small">Cite as: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code), version 4.0.1. Data CC BY 4.0; code MIT. https://doi.org/10.5281/zenodo.24477809 (concept DOI, all versions).</p>
   </article>
 
 
@@ -480,9 +482,10 @@
 
     <p class="pf-eyebrow">Working paper · 2026</p>
     <h2>Competition Without Discipline?</h2>
-    <p class="pf-question">Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.</p>
+    <p class="pf-question">Does fiber entry push cable incumbents to improve service? Staggered difference-in-differences on FCC complaint and broadband data.</p>
     <p class="pf-small">Status: in progress (December 2026).</p>
     <p class="pf-small">The author&#39;s employer is excluded from the sample.</p>
+    <p class="pf-small">Analysis plan locked 27 October 2026 (commit 790bece, tag pre-analysis-plan-v1), before any treatment effect was estimated; available on request.</p>
   </article>
 
 
@@ -524,7 +527,7 @@
         
         <div class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
         
-        <div class="pf-drow"><span class="pf-drow-name">Isaias</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        <div class="pf-drow"><span class="pf-drow-name">Isaias (2026)</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
         
       </div>
     </div>
@@ -556,13 +559,14 @@
         
         <div class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
         
-        <div class="pf-drow"><span class="pf-drow-name">Isaias</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 15.18%"></div></div><span class="pf-drow-value">+18.4</span></div>
+        <div class="pf-drow"><span class="pf-drow-name">Isaias (2026)</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 15.18%"></div></div><span class="pf-drow-value">+18.4</span></div>
         
       </div>
     </div>
     
-    <p class="pf-small">Bars show how much more of a storm&#39;s outages its top 10% of counties caught under the rule than under a ranking by number of cell sites did, in percentage points. Blue: the rule did better; gold: worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).</p>
-    <p class="pf-text"><strong>Result (NO-GO):</strong> Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, tied 1 and lost 5; none of the three conditions held. With actual winds in place of the forecast, it won 12, tied 1 and lost 0.</p>
+    <p class="pf-small">Bars show how much more of a storm&#39;s outages its top 10% of counties caught under the rule than under a ranking by number of cell sites did, in percentage points. Bars right of the centre line (+): the rule did better; left (−): worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).</p>
+    <p class="pf-text"><strong>Result (NO-GO):</strong> Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, tied 1 and lost 5; none of the three conditions held. Median gain 4.3 points, against a 5-point bar; 90% interval for the mean gain −8.1 to 13.8 points (resampling whole storms, 5,000 draws, percentile interval). Exploratory: with actual winds in place of the forecast, it won 12, tied 1 and lost 0.</p>
+    <p class="pf-small">Analysis plan approved and tagged plan-v1 on 9 December 2026 (commit 312cab0), before any forecast was scored on 10 December; not registered publicly; available on request.</p>
 
     <p class="pf-small">Shows: Pass/fail rule set in advance, leakage tests, reporting a negative result.</p>
     <p class="pf-small">Status: write-up and code in progress (December 2026).</p>
@@ -597,7 +601,7 @@
     <p class="pf-readout" aria-live="polite">Year 0: −4.1 pp (95% interval −5.8 to −2.3)</p>
     <p class="pf-small">Change in the uninsured rate among low-income adults (19–64, under 138% of the poverty line), expansion states compared with comparison states, in percentage points (pp), by year relative to expansion, with 95% intervals. Below zero: fewer uninsured. Select a year for its estimate.</p>
     <p class="pf-text"><strong>Takeaway:</strong> Uninsured rates among low-income adults fell by 7.2 percentage points more in expansion states than in comparison states (95% interval 4.6 to 9.7 points), averaged over the expansion year and the five years after.</p>
-    <p class="pf-small">Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall. In the states that expanded in 2015, though, the uninsured rate was already falling relative to the comparison states before expansion; dropping them leaves the result unchanged.</p>
+    <p class="pf-small">Callaway–Sant&#39;Anna estimator (R package did), doubly robust, weighted by each state&#39;s low-income adult population, with a multiplier bootstrap clustered by state. Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall. In the states that expanded in 2015, though, the uninsured rate was already falling relative to the comparison states before expansion; without them the estimate is −7.2 points (95% interval −10.3 to −4.1; a check added after seeing the results). Year +5 rests on the 2014 states only.</p>
     <p class="pf-small">Data: U.S. Census Bureau, American Community Survey 1-year microdata, 2009–2019; expansion dates from KFF.</p>
 
     <p class="pf-small">Shows: Difference-in-differences with staggered adoption.</p>
@@ -610,7 +614,7 @@
     <p class="pf-eyebrow">Experiment design · customer retention</p>
     <h2>Testing a retention campaign before scaling it</h2>
     <p class="pf-question">How do you test a retention campaign before rolling it out to every customer?</p>
-    <p class="pf-text">The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.</p><p class="pf-text">How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate (S&amp;P Global Market Intelligence Kagan&#39;s US industry estimate for Q3 2025) with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months.</p>
+    <p class="pf-text">The analysis plan was pre-registered on 4 December 2026 (tag plan-v2, commit 1f27d89). In public data from one telecom retention campaign, the campaign’s estimated effect on churn over the two months after the campaign was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.</p><p class="pf-text">How large a holdout would need to be: to see a chosen target (not an estimate) of 0.25 points off a 1.25% monthly churn rate (S&amp;P Global Market Intelligence Kagan&#39;s US industry estimate for Q3 2025), held in every month of the test, with 80% power at α 0.045 takes about 2,557 customers per group over a year, or 9,720 over three months.</p>
     <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin (illustrative margins)</span>
       <button type="button" class="pf-btn" data-pf-margin="35" aria-pressed="false">$35</button><button type="button" class="pf-btn" data-pf-margin="50" aria-pressed="true">$50</button><button type="button" class="pf-btn" data-pf-margin="65" aria-pressed="false">$65</button>
     </div>
