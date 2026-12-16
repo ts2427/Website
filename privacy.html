@@ -24,13 +24,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q1XYCGEW06"></script>
+  <!-- Google Analytics 4: nothing loads or is sent before consent -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q1XYCGEW06');
+    gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
   </script>
 
   <style>
@@ -300,7 +298,10 @@
   <div class="post-body">
     <h2>Visit statistics (Google Analytics)</h2>
     
-    <p>This site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
+    <p>Google Analytics runs only if you accept it. Until you choose "Accept analytics" in the banner, no analytics
+    script loads and nothing is sent to Google. Your choice is kept in your browser's local storage, so the banner
+    doesn't come back; to change it, use "Cookie settings" at the foot of any page.</p>
+    <p>If you accept, the site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
     <code>_ga_</code> followed by an ID) so that repeat visits can be told apart. Google collects the pages you view,
     the page that sent you here, your browser, device and screen size, and an approximate location derived from your
     IP address, and processes that data on its own servers. I see only totals: how many visits, to which pages, from
@@ -309,9 +310,15 @@
     them is explained in
     <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps
     that use its services</a>.</p>
-    <p>To opt out, block cookies for this site in your browser, or install Google's
+    <p>To opt out, choose "Decline" (or change your choice under "Cookie settings"), block cookies for this site in
+    your browser, or install Google's
     <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out browser add-on</a>.</p>
     
+
+    <h2>Hosting</h2>
+    <p>The site is hosted on GitHub Pages; GitHub records visitors' IP addresses for security under its own
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy
+    statement</a>.</p>
 
     <h2>Fonts</h2>
     <p>Pages load their fonts from Google Fonts, so your browser sends Google a request, including your IP address,
@@ -329,16 +336,71 @@
 
     <h2>Questions</h2>
     <p>Email <a href="mailto:ts2427@jagmail.southalabama.edu">ts2427@jagmail.southalabama.edu</a>.</p>
-    <p><em>Last updated 10 December 2026.</em></p>
+    <p><em>Last updated 15 December 2026.</em></p>
   </div>
 </article>
 </main>
 
 <footer>
   <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD candidate in Business Administration (Business Analytics), University of South Alabama</p>
-  <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved.</p>
-  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public data only; no employer data or input.</p>
-  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. <a href="/privacy">Privacy</a></p>
+  <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved. Data and code carry their own licences where noted.</p>
+  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public or licensed research data only; no employer data or input.</p>
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">With your consent, this site uses Google Analytics to count visits. <a href="/privacy">Privacy</a> &nbsp;&middot;&nbsp; <button type="button" class="consent-open" data-consent-open>Cookie settings</button></p>
 </footer>
+
+<style>
+  .consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 150; max-width: 34rem; margin: 0 auto;
+    background: #ffffff; color: #16222d; border: 1px solid #ddd9cd; border-radius: 12px; padding: 1rem 1.1rem;
+    box-shadow: 0 12px 48px rgba(13,27,42,.18); font: .9rem/1.5 'Inter', sans-serif; text-align: left; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 .75rem; }
+  .consent a { color: #7a6304; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consent button, .consent-open { font: inherit; cursor: pointer; }
+  .consent button { min-height: 44px; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0d1b2a; }
+  .consent .consent-accept { background: #0d1b2a; color: #ffffff; }
+  .consent .consent-decline { background: #ffffff; color: #0d1b2a; }
+  .consent button:focus-visible, .consent-open:focus-visible { outline: 3px solid #7a6304; outline-offset: 2px; }
+  .consent-open { background: none; border: 0; padding: 0; color: #e2c84b; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
+</style>
+<div id="consent" class="consent" role="region" aria-label="Analytics consent" hidden>
+  <p>May this site count your visit with Google Analytics? Nothing is loaded or sent unless you accept. <a href="/privacy">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-accept" data-consent="granted">Accept analytics</button>
+    <button type="button" class="consent-decline" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'analytics-consent', box = document.getElementById('consent'), loaded = false;
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load() {
+    if (loaded) { return; }
+    loaded = true;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q1XYCGEW06';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-Q1XYCGEW06');
+  }
+  function choose(v) {
+    save(v);
+    box.hidden = true;
+    if (v === 'granted') { load(); } else { gtag('consent', 'update', {analytics_storage: 'denied'}); }
+  }
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (b) {
+    b.addEventListener('click', function () { box.hidden = false; box.querySelector('button').focus(); });
+  });
+  var choice = read();
+  if (choice === 'granted') { load(); } else if (choice !== 'denied') { box.hidden = false; }
+})();
+</script>
+
 </body>
 </html>

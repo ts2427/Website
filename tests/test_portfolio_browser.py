@@ -96,7 +96,9 @@ function measure(frame) {
 
 
 def strip_analytics(page: str) -> str:
-    out = re.sub(r"<!-- Google Analytics 4 -->.*?</script>\s*<script>.*?</script>", "", page, flags=re.S)
+    # the head's Consent Mode default and the footer's consent banner, whose script is the only gtag.js loader
+    out = re.sub(r"<!-- Google Analytics 4[^>]*-->\s*<script>.*?</script>", "", page, flags=re.S)
+    out = re.sub(r'<div id="consent".*?</div>\s*</div>\s*<script>.*?</script>', "", out, flags=re.S)
     if "googletagmanager" in out:
         raise AssertionError("analytics block not stripped from the test copy")
     return out

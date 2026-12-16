@@ -24,13 +24,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q1XYCGEW06"></script>
+  <!-- Google Analytics 4: nothing loads or is sent before consent -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q1XYCGEW06');
+    gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
   </script>
 
   <style>
@@ -626,6 +624,7 @@
       <tbody><tr><th scope="row">$35</th><td>$1,930</td><td>$1,690</td><td>$1,500</td></tr><tr><th scope="row">$50</th><td>$2,750</td><td>$2,410</td><td>$2,140</td></tr><tr><th scope="row">$65</th><td>$3,580</td><td>$3,140</td><td>$2,790</td></tr></tbody>
     </table>
     <p class="pf-small">Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook&#39;s formula. The playbook&#39;s headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.</p>
+    <p class="pf-small">Campaign data: OpenML dataset 45580, churn-uplift-mlg, version 1 (Verhelst et al. 2025, doi:10.1007/978-3-031-74640-6_21), CC BY-NC-ND 4.0; aggregates only, non-commercial research use.</p>
 
     <p class="pf-small">Shows: A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.</p>
     
@@ -645,8 +644,9 @@
       <div class="pf-row"><span class="pf-row-label">Playoff field changes</span><div class="pf-track"><div class="pf-fill" style="width: 9.30%"></div></div><span class="pf-row-value"><span data-pf-show="count">5</span><span data-pf-show="share" hidden>9.3%</span></span></div><div class="pf-row"><span class="pf-row-label">Byes move</span><div class="pf-track"><div class="pf-fill" style="width: 24.10%"></div></div><span class="pf-row-value"><span data-pf-show="count">13</span><span data-pf-show="share" hidden>24.1%</span></span></div><div class="pf-row"><span class="pf-row-label">Seeds change</span><div class="pf-track"><div class="pf-fill" style="width: 63.00%"></div></div><span class="pf-row-value"><span data-pf-show="count">34</span><span data-pf-show="share" hidden>63.0%</span></span></div>
     </div>
     <p class="pf-text"><strong>So far:</strong> With the two rules together, the playoff field changes in 5 of the 54 league-seasons; seeding changes far more often, in 34.</p>
+    <p class="pf-small"><a href="https://sabr.org/lahman-database/">Data: Lahman Baseball Database (SABR), CC BY-SA 3.0</a></p>
 
-    <p class="pf-small">Shows: Policy simulation on historical data (Lahman database).</p>
+    <p class="pf-small">Shows: Policy simulation on historical data.</p>
     
   </article>
   </div>
@@ -703,9 +703,64 @@
 
 <footer>
   <p><strong>Timothy D. Spivey</strong> &nbsp;&middot;&nbsp; PhD candidate in Business Administration (Business Analytics), University of South Alabama</p>
-  <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved.</p>
-  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public data only; no employer data or input.</p>
-  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">This site uses Google Analytics to count visits. <a href="/privacy">Privacy</a></p>
+  <p style="margin-top:.4rem">&copy; 2026 Timothy D. Spivey. All rights reserved. Data and code carry their own licences where noted.</p>
+  <p style="margin-top:.6rem; font-size:.72rem">Views are my own. Public or licensed research data only; no employer data or input.</p>
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">With your consent, this site uses Google Analytics to count visits. <a href="/privacy">Privacy</a> &nbsp;&middot;&nbsp; <button type="button" class="consent-open" data-consent-open>Cookie settings</button></p>
 </footer>
+
+<style>
+  .consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 150; max-width: 34rem; margin: 0 auto;
+    background: #ffffff; color: #16222d; border: 1px solid #ddd9cd; border-radius: 12px; padding: 1rem 1.1rem;
+    box-shadow: 0 12px 48px rgba(13,27,42,.18); font: .9rem/1.5 'Inter', sans-serif; text-align: left; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 .75rem; }
+  .consent a { color: #7a6304; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consent button, .consent-open { font: inherit; cursor: pointer; }
+  .consent button { min-height: 44px; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0d1b2a; }
+  .consent .consent-accept { background: #0d1b2a; color: #ffffff; }
+  .consent .consent-decline { background: #ffffff; color: #0d1b2a; }
+  .consent button:focus-visible, .consent-open:focus-visible { outline: 3px solid #7a6304; outline-offset: 2px; }
+  .consent-open { background: none; border: 0; padding: 0; color: #e2c84b; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
+</style>
+<div id="consent" class="consent" role="region" aria-label="Analytics consent" hidden>
+  <p>May this site count your visit with Google Analytics? Nothing is loaded or sent unless you accept. <a href="/privacy">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-accept" data-consent="granted">Accept analytics</button>
+    <button type="button" class="consent-decline" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'analytics-consent', box = document.getElementById('consent'), loaded = false;
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load() {
+    if (loaded) { return; }
+    loaded = true;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q1XYCGEW06';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-Q1XYCGEW06');
+  }
+  function choose(v) {
+    save(v);
+    box.hidden = true;
+    if (v === 'granted') { load(); } else { gtag('consent', 'update', {analytics_storage: 'denied'}); }
+  }
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (b) {
+    b.addEventListener('click', function () { box.hidden = false; box.querySelector('button').focus(); });
+  });
+  var choice = read();
+  if (choice === 'granted') { load(); } else if (choice !== 'denied') { box.hidden = false; }
+})();
+</script>
+
 </body>
 </html>

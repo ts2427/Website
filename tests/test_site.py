@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV = ["Research", "Teaching", "Portfolio", "Writing", "CV", "Contact"]
-DISCLAIMER = "Views are my own. Public data only; no employer data or input."
+DISCLAIMER = "Views are my own. Public or licensed research data only; no employer data or input."
 PAGES = ["index.html", "portfolio.html", "privacy.html", "retention-playbook.html", "blog/index.html"] + \
         sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "blog").glob("*.html")
                if p.name != "index.html")
@@ -394,6 +394,33 @@ class SearchAndSharing(unittest.TestCase):
     def test_no_hotlinked_wikimedia_images(self):
         for rel in PAGES + ["404.html", "thanks.html", "threshold/index.html"]:
             self.assertNotRegex(read(rel), r'(?i)(src|srcset|content)="[^"]*(wikipedia|wikimedia)\.org', rel)
+
+    def test_analytics_only_after_consent(self):
+        """T4 (round 3): Consent Mode default denied; gtag.js and `config` only after "Accept analytics"."""
+        for rel in PAGES + ["404.html", "thanks.html"]:
+            html = read(rel)
+            head = html[:html.index("</head>")]
+            self.assertIn("gtag('consent', 'default', {analytics_storage: 'denied'", head, rel)
+            self.assertNotIn("googletagmanager.com/gtag/js", head, f"{rel}: nothing loads before consent")
+            self.assertNotIn("gtag('config'", head, rel)
+            self.assertEqual(html.count("gtag('config'"), 1, rel)
+            load = re.search(r"function load\(\) \{(.*?)\n  \}", html, re.S).group(1)
+            self.assertIn("gtag('config'", load, f"{rel}: config only inside load()")
+            self.assertIn("googletagmanager.com/gtag/js", load, rel)
+            self.assertIn('<div id="consent" class="consent" role="region" aria-label="Analytics consent" hidden>', html, rel)
+            self.assertIn('data-consent="granted">Accept analytics</button>', html, rel)
+            self.assertIn('data-consent="denied">Decline</button>', html, rel)
+            self.assertIn('data-consent-open>Cookie settings</button>', html, rel)
+            self.assertIn("try { return localStorage.getItem(KEY); } catch (e)", html, rel)
+            self.assertIn("Data and code carry their own licences where noted.", html, rel)
+        privacy = " ".join(read("privacy.html").split())
+        self.assertIn("Google Analytics runs only if you accept it.", privacy)
+        self.assertIn("The site is hosted on GitHub Pages; GitHub records visitors' IP addresses for security", html_lib.unescape(privacy))
+        self.assertIn("github-general-privacy-statement", privacy)
+        pf = html_lib.unescape(read("portfolio.html"))
+        self.assertIn("OpenML dataset 45580, churn-uplift-mlg, version 1", pf)
+        self.assertIn("CC BY-NC-ND 4.0", pf)
+        self.assertIn('<a href="https://sabr.org/lahman-database/">Data: Lahman Baseball Database (SABR), CC BY-SA 3.0</a>', pf)
 
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")

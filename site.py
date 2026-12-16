@@ -383,7 +383,7 @@ SITE = {
     "footer_degree": DEGREE["footer"],
     "institution": "University of South Alabama · Mitchell College of Business",
     # The one disclaimer, in every footer and nowhere else.
-    "disclaimer": "Views are my own. Public data only; no employer data or input.",
+    "disclaimer": "Views are my own. Public or licensed research data only; no employer data or input.",
     "copyright_year": COPYRIGHT_YEAR,
     # Shown under every post (owner decision R4, 15 Dec 2026).
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
@@ -1342,15 +1342,72 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 # --- Shared page pieces ---------------------------------------------------------------------------------------------
 # One source for the head, base styles and footer of every page: the home page (TEMPLATE), the subpages (_BLOG_HEAD /
 # _BLOG_FOOT) and the playbook page (scripts/build_playbook_page.py renders HEAD_COMMON and _BLOG_FOOT from here).
+# Google Analytics stays off until the visitor accepts (Tim's decision T4, 15 Dec 2026). The head only sets Consent Mode
+# defaults to "denied" and loads nothing; CONSENT_PARTIAL (in the footer) loads gtag.js and calls `config` only after
+# "Accept analytics", now or on a later visit (the choice is kept in localStorage).
 GA_HEAD = r"""{% if site.ga_measurement_id %}
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
+  <!-- Google Analytics 4: nothing loads or is sent before consent -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+  </script>
+{% endif %}"""
+
+CONSENT_PARTIAL = r"""{% if site.ga_measurement_id %}
+<style>
+  .consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 150; max-width: 34rem; margin: 0 auto;
+    background: #ffffff; color: #16222d; border: 1px solid #ddd9cd; border-radius: 12px; padding: 1rem 1.1rem;
+    box-shadow: 0 12px 48px rgba(13,27,42,.18); font: .9rem/1.5 'Inter', sans-serif; text-align: left; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 .75rem; }
+  .consent a { color: #7a6304; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consent button, .consent-open { font: inherit; cursor: pointer; }
+  .consent button { min-height: 44px; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0d1b2a; }
+  .consent .consent-accept { background: #0d1b2a; color: #ffffff; }
+  .consent .consent-decline { background: #ffffff; color: #0d1b2a; }
+  .consent button:focus-visible, .consent-open:focus-visible { outline: 3px solid #7a6304; outline-offset: 2px; }
+  .consent-open { background: none; border: 0; padding: 0; color: #e2c84b; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
+</style>
+<div id="consent" class="consent" role="region" aria-label="Analytics consent" hidden>
+  <p>May this site count your visit with Google Analytics? Nothing is loaded or sent unless you accept. <a href="/privacy">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-accept" data-consent="granted">Accept analytics</button>
+    <button type="button" class="consent-decline" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'analytics-consent', box = document.getElementById('consent'), loaded = false;
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load() {
+    if (loaded) { return; }
+    loaded = true;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}';
+    document.head.appendChild(s);
     gtag('js', new Date());
     gtag('config', '{{ site.ga_measurement_id }}');
-  </script>
+  }
+  function choose(v) {
+    save(v);
+    box.hidden = true;
+    if (v === 'granted') { load(); } else { gtag('consent', 'update', {analytics_storage: 'denied'}); }
+  }
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (b) {
+    b.addEventListener('click', function () { box.hidden = false; box.querySelector('button').focus(); });
+  });
+  var choice = read();
+  if (choice === 'granted') { load(); } else if (choice !== 'denied') { box.hidden = false; }
+})();
+</script>
 {% endif %}"""
 
 HEAD_COMMON = r"""  <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -1430,10 +1487,11 @@ BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; p
 FOOTER = r"""<footer>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
 {% if footer_home %}  <p class="footer-links">Writing: <a href="/blog/">Threshold Effects</a></p>
-{% endif %}  <p style="margin-top:.4rem">&copy; {{ site.copyright_year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
+{% endif %}  <p style="margin-top:.4rem">&copy; {{ site.copyright_year }} {{ site.name }}. All rights reserved. Data and code carry their own licences where noted.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
   <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
-  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a></p>
-</footer>"""
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}With your consent, this site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a>{% if site.ga_measurement_id %} &nbsp;&middot;&nbsp; <button type="button" class="consent-open" data-consent-open>Cookie settings</button>{% endif %}</p>
+</footer>
+""" + CONSENT_PARTIAL
 
 
 NAV_CSS = r"""
@@ -3051,8 +3109,8 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 
 # --- Privacy page ---------------------------------------------------------------------------------------------------
 # What the site collects and who handles it. Facts about this site only; update it when a service changes.
-PRIVACY_UPDATED = "10 December 2026"
-PRIVACY_UPDATED_ISO = "2026-12-10"
+PRIVACY_UPDATED = "15 December 2026"
+PRIVACY_UPDATED_ISO = "2026-12-15"
 
 PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
 <main id="main">
@@ -3068,7 +3126,10 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
   <div class="post-body">
     <h2>Visit statistics (Google Analytics)</h2>
     {% if site.ga_measurement_id %}
-    <p>This site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
+    <p>Google Analytics runs only if you accept it. Until you choose "Accept analytics" in the banner, no analytics
+    script loads and nothing is sent to Google. Your choice is kept in your browser's local storage, so the banner
+    doesn't come back; to change it, use "Cookie settings" at the foot of any page.</p>
+    <p>If you accept, the site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
     <code>_ga_</code> followed by an ID) so that repeat visits can be told apart. Google collects the pages you view,
     the page that sent you here, your browser, device and screen size, and an approximate location derived from your
     IP address, and processes that data on its own servers. I see only totals: how many visits, to which pages, from
@@ -3077,11 +3138,17 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
     them is explained in
     <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps
     that use its services</a>.</p>
-    <p>To opt out, block cookies for this site in your browser, or install Google's
+    <p>To opt out, choose "Decline" (or change your choice under "Cookie settings"), block cookies for this site in
+    your browser, or install Google's
     <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out browser add-on</a>.</p>
     {% else %}
     <p>This site does not use analytics.</p>
     {% endif %}
+
+    <h2>Hosting</h2>
+    <p>The site is hosted on GitHub Pages; GitHub records visitors' IP addresses for security under its own
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy
+    statement</a>.</p>
 
     <h2>Fonts</h2>
     <p>Pages load their fonts from Google Fonts, so your browser sends Google a request, including your IP address,
@@ -3430,6 +3497,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
       <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table>
     <p class="pf-small">{{ c.note }}</p>
+    {% if c.data_note %}<p class="pf-small">{{ c.data_note }}</p>{% endif %}
 {{ foot(c) }}
   </article>
 
@@ -3441,6 +3509,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
       {% for o in c.outcomes %}<div class="pf-row"><span class="pf-row-label">{{ o.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format(o.share) }}%"></div></div><span class="pf-row-value"><span data-pf-show="count">{{ o.n }}</span><span data-pf-show="share" hidden>{{ o.share_display }}</span></span></div>{% endfor %}
     </div>
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
+    {% if c.data_link %}<p class="pf-small"><a href="{{ c.data_link.href }}">{{ c.data_link.label }}</a></p>{% endif %}
 {{ foot(c) }}
   </article>
   </div>

@@ -22,13 +22,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "61ae3ad",
+     "ref": "bf8ea21",
      "path": "content/papers.yaml",
      "sha256": "1bdbd01efa2ddd39357aad6fdebfca47881757021597c0df4934b5511c95f879",
-     "committed": false
+     "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:45:50Z"
+   "built_at": "2026-12-16T00:50:15Z"
   },
   {
    "id": "wtngd",
@@ -122,7 +122,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:45:50Z"
+   "built_at": "2026-12-16T00:50:15Z"
   },
   {
    "id": "fiber",
@@ -137,7 +137,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-16T00:45:50Z"
+   "built_at": "2026-12-16T00:50:15Z"
   },
   {
    "id": "btngd",
@@ -298,7 +298,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:45:50Z"
+   "built_at": "2026-12-16T00:50:16Z"
   },
   {
    "id": "medicaid",
@@ -441,7 +441,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:45:50Z"
+   "built_at": "2026-12-16T00:50:16Z"
   },
   {
    "id": "retention",
@@ -548,6 +548,7 @@
     "display": "$1,660"
    },
    "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
+   "data_note": "Campaign data: OpenML dataset 45580, churn-uplift-mlg, version 1 (Verhelst et al. 2025, doi:10.1007/978-3-031-74640-6_21), CC BY-NC-ND 4.0; aggregates only, non-commercial research use.",
    "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
    "links": [],
    "script": {
@@ -571,7 +572,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-16T00:45:50Z"
+   "built_at": "2026-12-16T00:50:15Z"
   },
   {
    "id": "mlb",
@@ -615,7 +616,11 @@
    "aria": "Of 54 league-seasons: playoff field changes in 5, byes move in 13, seeds change in 34",
    "takeaway": "With the two rules together, the playoff field changes in 5 of the 54 league-seasons; seeding changes far more often, in 34.",
    "takeaway_label": "So far",
-   "shows": "Policy simulation on historical data (Lahman database).",
+   "shows": "Policy simulation on historical data.",
+   "data_link": {
+    "label": "Data: Lahman Baseball Database (SABR), CC BY-SA 3.0",
+    "href": "https://sabr.org/lahman-database/"
+   },
    "links": [],
    "source": [
     {
@@ -623,7 +628,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-16T00:45:51Z"
+   "built_at": "2026-12-16T00:50:16Z"
   }
  ]
 }

@@ -405,6 +405,11 @@ def card_retention() -> dict:
                  "10% annual discount, using the playbook's formula. The playbook's headline value of a save, from "
                  f"its cohort model at a $50 margin, is ${headline:,}. Exploratory; the full analysis adds save "
                  "rates, contact costs and backfire."),
+        # As the playbook records it (data/codebooks/orange_belgium.md; DATA_LICENSES.md), without the operator's
+        # name (site rule: no carrier names; see the round-3 report).
+        "data_note": ("Campaign data: OpenML dataset 45580, churn-uplift-mlg, version 1 (Verhelst et al. 2025, "
+                      "doi:10.1007/978-3-031-74640-6_21), CC BY-NC-ND 4.0; aggregates only, non-commercial research "
+                      "use."),
         "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
         # No link (owner decision R1, 15 Dec 2026): the archive stays reachable at its URL but is promoted nowhere.
         "links": [],
@@ -524,7 +529,10 @@ def card_mlb() -> dict:
         "takeaway": (f"With the two rules together, the playoff field changes in {e['field']} of the {of} "
                      f"league-seasons; seeding changes far more often, in {e['seeds']}."),
         "takeaway_label": "So far",
-        "shows": "Policy simulation on historical data (Lahman database).",
+        "shows": "Policy simulation on historical data.",
+        # Licence from the database's README (release of 10 Dec 2025): CC BY-SA 3.0 Unported.
+        "data_link": {"label": "Data: Lahman Baseball Database (SABR), CC BY-SA 3.0",
+                      "href": "https://sabr.org/lahman-database/"},
         "links": [],
         "source": [{"note": MLB_SOURCE_NOTE, "constants": True}],
         "built_at": now(),

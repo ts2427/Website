@@ -170,7 +170,8 @@ def site_chrome(mod) -> tuple[str, str, str]:
         foot = mod.render_template_string(mod._BLOG_FOOT, site=site)   # year: site.py COPYRIGHT_YEAR
         common = mod.render_template_string(mod.HEAD_COMMON, site=site)
     nav = once(nav, '<nav aria-label="Main">', '<nav aria-label="Main" class="site-nav">')
-    foot = re.search(r"<footer>.*?</footer>", foot, re.S).group(0).replace("<footer>", '<footer class="site-footer">', 1)
+    # the footer and what follows it (the analytics consent banner and its script), up to </body>
+    foot = re.search(r"<footer>.*?(?=\s*</body>)", foot, re.S).group(0).replace("<footer>", '<footer class="site-footer">', 1)
     return nav, foot, common.strip() + "\n"
 
 
