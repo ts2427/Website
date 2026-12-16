@@ -306,6 +306,14 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn("data breach disclosure", desc)
         self.assertIn("<loc>https://timothydspivey.com/timothy-spivey-cv.pdf</loc>", read("sitemap.xml"))
 
+    def test_decorative_arrows_hidden(self):
+        for rel in PAGES + ["404.html", "thanks.html"]:
+            if rel.startswith("retention-playbook"):
+                continue
+            html = read(rel)
+            bare = re.sub(r'<span aria-hidden="true">&[lru]arr;</span>', "", html)
+            self.assertNotRegex(bare, r"&[lru]arr;|[←→↑]", rel)
+
     def test_titles_and_descriptions_fit(self):
         """Review of 15 Dec 2026: descriptions 160 characters or fewer; the home title about 60."""
         for rel in PAGES:

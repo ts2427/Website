@@ -51,7 +51,7 @@
       --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -327,7 +327,7 @@
     .pf-track { flex: 1; background: #efece4; height: 22px; border-radius: 4px; min-width: 0; }
     .pf-fill { height: 22px; background: var(--blue); border-radius: 4px; }
     .pf-row-value { flex: 0 0 3.6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; }
+    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; list-style: none; margin: 0; padding: 0; }
     .pf-drow { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
     .pf-drow-name { flex: 0 0 4.6rem; }
     .pf-dtrack { flex: 1; position: relative; height: 14px; background: var(--sand); min-width: 0; }
@@ -501,67 +501,69 @@
     </div>
     
     <div class="pf-panel" data-pf-panel="forecast">
-      <div class="pf-diverge" role="img" aria-label="Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses">
+      <p class="pf-small pf-caption" id="pf-btngd-forecast">Gain by storm with the 48-hour forecast: 7 wins, 1 tie, 5 losses</p>
+      <ul class="pf-diverge" aria-labelledby="pf-btngd-forecast">
         
-        <div class="pf-drow"><span class="pf-drow-name">Michael</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 4.62%"></div></div><span class="pf-drow-value">+5.6</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Michael</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 4.62%"></div></div><span class="pf-drow-value">+5.6</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Dorian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 0.25%"></div></div><span class="pf-drow-value">−0.3</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Dorian</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--loss" style="width: 0.25%"></div></div><span class="pf-drow-value">−0.3</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Laura</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 42.72%"></div></div><span class="pf-drow-value">+51.8</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Laura</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 42.72%"></div></div><span class="pf-drow-value">+51.8</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Sally</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 39.51%"></div></div><span class="pf-drow-value">−47.9</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Sally</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--loss" style="width: 39.51%"></div></div><span class="pf-drow-value">−47.9</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Delta</span><div class="pf-dtrack"></div><span class="pf-drow-value">0.0</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Delta</span><div class="pf-dtrack" aria-hidden="true"></div><span class="pf-drow-value">0.0</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Zeta</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 1.65%"></div></div><span class="pf-drow-value">−2.0</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Zeta</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--loss" style="width: 1.65%"></div></div><span class="pf-drow-value">−2.0</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Ida</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 8.08%"></div></div><span class="pf-drow-value">+9.8</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Ida</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 8.08%"></div></div><span class="pf-drow-value">+9.8</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Ian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 21.69%"></div></div><span class="pf-drow-value">+26.3</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Ian</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 21.69%"></div></div><span class="pf-drow-value">+26.3</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Idalia</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 3.55%"></div></div><span class="pf-drow-value">+4.3</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Idalia</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 3.55%"></div></div><span class="pf-drow-value">+4.3</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Francine</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 24.25%"></div></div><span class="pf-drow-value">−29.4</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Francine</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--loss" style="width: 24.25%"></div></div><span class="pf-drow-value">−29.4</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Helene</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--loss" style="width: 12.29%"></div></div><span class="pf-drow-value">−14.9</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Helene</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--loss" style="width: 12.29%"></div></div><span class="pf-drow-value">−14.9</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Isaias (2026)</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Isaias (2026)</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></li>
         
-      </div>
+      </ul>
     </div>
     
     <div class="pf-panel" data-pf-panel="observed" hidden>
-      <div class="pf-diverge" role="img" aria-label="Gain by storm with actual winds: 12 wins, 1 tie">
+      <p class="pf-small pf-caption" id="pf-btngd-observed">Gain by storm with actual winds: 12 wins, 1 tie</p>
+      <ul class="pf-diverge" aria-labelledby="pf-btngd-observed">
         
-        <div class="pf-drow"><span class="pf-drow-name">Michael</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 9.65%"></div></div><span class="pf-drow-value">+11.7</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Michael</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 9.65%"></div></div><span class="pf-drow-value">+11.7</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Dorian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 8.99%"></div></div><span class="pf-drow-value">+10.9</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Dorian</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 8.99%"></div></div><span class="pf-drow-value">+10.9</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Laura</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 48.00%"></div></div><span class="pf-drow-value">+58.2</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Laura</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 48.00%"></div></div><span class="pf-drow-value">+58.2</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Sally</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 0.33%"></div></div><span class="pf-drow-value">+0.4</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Sally</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 0.33%"></div></div><span class="pf-drow-value">+0.4</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Delta</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 14.68%"></div></div><span class="pf-drow-value">+17.8</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Delta</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 14.68%"></div></div><span class="pf-drow-value">+17.8</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Zeta</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 0.82%"></div></div><span class="pf-drow-value">+1.0</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Zeta</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 0.82%"></div></div><span class="pf-drow-value">+1.0</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Ida</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 15.92%"></div></div><span class="pf-drow-value">+19.3</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Ida</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 15.92%"></div></div><span class="pf-drow-value">+19.3</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Ian</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 17.98%"></div></div><span class="pf-drow-value">+21.8</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Ian</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 17.98%"></div></div><span class="pf-drow-value">+21.8</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Idalia</span><div class="pf-dtrack"></div><span class="pf-drow-value">0.0</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Idalia</span><div class="pf-dtrack" aria-hidden="true"></div><span class="pf-drow-value">0.0</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Francine</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 8.41%"></div></div><span class="pf-drow-value">+10.2</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Francine</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 8.41%"></div></div><span class="pf-drow-value">+10.2</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Helene</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 1.24%"></div></div><span class="pf-drow-value">+1.5</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Helene</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 1.24%"></div></div><span class="pf-drow-value">+1.5</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Milton</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 13.94%"></div></div><span class="pf-drow-value">+16.9</span></li>
         
-        <div class="pf-drow"><span class="pf-drow-name">Isaias (2026)</span><div class="pf-dtrack"><div class="pf-dbar pf-dbar--gain" style="width: 15.18%"></div></div><span class="pf-drow-value">+18.4</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">Isaias (2026)</span><div class="pf-dtrack" aria-hidden="true"><div class="pf-dbar pf-dbar--gain" style="width: 15.18%"></div></div><span class="pf-drow-value">+18.4</span></li>
         
-      </div>
+      </ul>
     </div>
     
     <p class="pf-small">Bars show how much more of a storm&#39;s outages its top 10% of counties caught under the rule than under a ranking by number of cell sites did, in percentage points. Bars right of the centre line (+): the rule did better; left (−): worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).</p>
@@ -644,7 +646,7 @@
     <div class="pf-toggle" role="group" aria-label="Show as">
       <button type="button" class="pf-btn" data-pf-view="count" aria-pressed="true">League-seasons</button><button type="button" class="pf-btn" data-pf-view="share" aria-pressed="false">Share</button>
     </div>
-    <div class="pf-panel" role="img" aria-label="Of 54 league-seasons: playoff field changes in 5, byes move in 13, seeds change in 34">
+    <div class="pf-panel">
       <div class="pf-row"><span class="pf-row-label">Playoff field changes</span><div class="pf-track"><div class="pf-fill" style="width: 9.30%"></div></div><span class="pf-row-value"><span data-pf-show="count">5</span><span data-pf-show="share" hidden>9.3%</span></span></div><div class="pf-row"><span class="pf-row-label">Byes move</span><div class="pf-track"><div class="pf-fill" style="width: 24.10%"></div></div><span class="pf-row-value"><span data-pf-show="count">13</span><span data-pf-show="share" hidden>24.1%</span></span></div><div class="pf-row"><span class="pf-row-label">Seeds change</span><div class="pf-track"><div class="pf-fill" style="width: 63.00%"></div></div><span class="pf-row-value"><span data-pf-show="count">34</span><span data-pf-show="share" hidden>63.0%</span></span></div>
     </div>
     <p class="pf-text"><strong>So far:</strong> With the two rules together, the playoff field changes in 5 of the 54 league-seasons; seeding changes far more often, in 34.</p>

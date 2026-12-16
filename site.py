@@ -1423,7 +1423,7 @@ BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; p
       --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -2559,7 +2559,7 @@ TEMPLATE = r"""<!DOCTYPE html>
             <div class="paper-title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
             <div class="paper-meta">{{ p.authors_line }}{% if p.authors_line and p.year %} · {% endif %}{{ p.year }}</div>
             {% if p.venue %}<div class="pub-journal">{{ p.venue }}</div>{% endif %}
-            {% if p.essay_number %}<p class="paper-abstract"><a href="#essay-{{ p.essay_number }}">Essay {{ p.essay_number }} of the dissertation: abstract above &uarr;</a></p>
+            {% if p.essay_number %}<p class="paper-abstract"><a href="#essay-{{ p.essay_number }}">Essay {{ p.essay_number }} of the dissertation: abstract above <span aria-hidden="true">&uarr;</span></a></p>
             {% elif p.abstract %}<p class="paper-abstract">{{ p.abstract }}</p>{% endif %}
             <div class="paper-tags">
               {% if p.featured %}<span class="jmp-tag">Job market paper</span>{% endif %}
@@ -2570,7 +2570,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% endfor %}
         </ul>
         {% for r in s.related or [] %}
-        <p class="stream-related">{{ r.text }} <a href="{{ r.href }}">{{ r.label }} &rarr;</a></p>
+        <p class="stream-related">{{ r.text }} <a href="{{ r.href }}">{{ r.label }} <span aria-hidden="true">&rarr;</span></a></p>
         {% endfor %}
       </div>
       {% endfor %}
@@ -3051,7 +3051,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 <main id="main">
 <header class="blog-hero">
   <div class="blog-hero-inner">
-    <a href="./" class="back-link">&larr; {{ blog.name }}</a>
+    <a href="./" class="back-link"><span aria-hidden="true">&larr;</span> {{ blog.name }}</a>
     <h1>{{ post.title }}</h1>
     <div class="post-header-meta">
       <span>{{ post.display_date }}</span>
@@ -3079,8 +3079,8 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
   </div>
   <p class="employer-note">{{ site.employer_note }}</p>
   <div class="post-end">
-    <a href="./">&larr; All posts</a>
-    <a href="/#contact">Get in touch &rarr;</a>
+    <a href="./"><span aria-hidden="true">&larr;</span> All posts</a>
+    <a href="/#contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
   </div>
 </article>
 </main>
@@ -3166,8 +3166,8 @@ THANKS_TEMPLATE = _BLOG_HEAD + r"""
 </header>
 <article>
   <div class="post-end" style="margin-top:0; border-top:none">
-    <a href="/">&larr; Back to the home page</a>
-    <a href="/portfolio">Data portfolio &rarr;</a>
+    <a href="/"><span aria-hidden="true">&larr;</span> Back to the home page</a>
+    <a href="/portfolio">Data portfolio <span aria-hidden="true">&rarr;</span></a>
   </div>
 </article>
 </main>
@@ -3278,7 +3278,7 @@ PORTFOLIO_CSS = r"""
     .pf-track { flex: 1; background: #efece4; height: 22px; border-radius: 4px; min-width: 0; }
     .pf-fill { height: 22px; background: var(--blue); border-radius: 4px; }
     .pf-row-value { flex: 0 0 3.6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; }
+    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; list-style: none; margin: 0; padding: 0; }
     .pf-drow { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
     .pf-drow-name { flex: 0 0 4.6rem; }
     .pf-dtrack { flex: 1; position: relative; height: 14px; background: var(--sand); min-width: 0; }
@@ -3427,11 +3427,12 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ toggle(c, "Choose which winds") }}
     {% for v in c.views %}
     <div class="pf-panel" data-pf-panel="{{ v.id }}"{% if not loop.first %} hidden{% endif %}>
-      <div class="pf-diverge" role="img" aria-label="{{ c.summary[v.id] }}">
+      <p class="pf-small pf-caption" id="pf-btngd-{{ v.id }}">{{ c.summary[v.id] }}</p>
+      <ul class="pf-diverge" aria-labelledby="pf-btngd-{{ v.id }}">
         {% for s in c.storms %}{% set g = s[v.id] %}
-        <div class="pf-drow"><span class="pf-drow-name">{{ s.name }}</span><div class="pf-dtrack">{% if g != 0 %}<div class="pf-dbar pf-dbar--{{ 'gain' if g > 0 else 'loss' }}" style="width: {{ '%.2f'|format(48 * (g|abs) / c.scale) }}%"></div>{% endif %}</div><span class="pf-drow-value">{{ s[v.id ~ '_display'] }}</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">{{ s.name }}</span><div class="pf-dtrack" aria-hidden="true">{% if g != 0 %}<div class="pf-dbar pf-dbar--{{ 'gain' if g > 0 else 'loss' }}" style="width: {{ '%.2f'|format(48 * (g|abs) / c.scale) }}%"></div>{% endif %}</div><span class="pf-drow-value">{{ s[v.id ~ '_display'] }}</span></li>
         {% endfor %}
-      </div>
+      </ul>
     </div>
     {% endfor %}
     <p class="pf-small">{{ c.axis_note }}</p>
@@ -3489,7 +3490,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
 {{ toggle(c, "Show as") }}
-    <div class="pf-panel" role="img" aria-label="{{ c.aria }}">
+    <div class="pf-panel">
       {% for o in c.outcomes %}<div class="pf-row"><span class="pf-row-label">{{ o.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format(o.share) }}%"></div></div><span class="pf-row-value"><span data-pf-show="count">{{ o.n }}</span><span data-pf-show="share" hidden>{{ o.share_display }}</span></span></div>{% endfor %}
     </div>
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>

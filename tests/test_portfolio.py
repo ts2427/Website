@@ -256,6 +256,20 @@ class PageAndFile(unittest.TestCase):
                     self.assertRegex(s["sha256"], r"^[0-9a-f]{64}$")
                     self.assertFalse(re.match(r"^[A-Za-z]:|^/", s["path"]), "paths stay inside their repository")
 
+    def test_charts_read_out(self):
+        """Round 3, Step 8: the BTNGD rows are a captioned list and the MLB values are read out (no role=img)."""
+        page = PAGE.read_text(encoding="utf-8")
+        for cid in ("btngd", "mlb"):
+            card = page[page.index(f'id="pf-{cid}"'):]
+            card = card[:card.index("</article>")]
+            self.assertNotIn('role="img"', card, cid)
+        btngd = page[page.index('id="pf-btngd"'):]
+        for view in ("forecast", "observed"):
+            self.assertIn(f'<ul class="pf-diverge" aria-labelledby="pf-btngd-{view}">', btngd)
+            self.assertRegex(btngd, rf'<p class="pf-small pf-caption" id="pf-btngd-{view}">Gain by storm with [^<]*wins')
+        self.assertIn("Bars right of the centre line (+): the rule did better; left (\u2212): worse.", page)
+        self.assertIn("scroll-padding-top: 80px", page)
+
     def test_size(self):
         self.assertLess(DATA.stat().st_size, 30 * 1024)
 
