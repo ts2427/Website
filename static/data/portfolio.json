@@ -22,13 +22,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "0dcabc8",
+     "ref": "6303296",
      "path": "content/papers.yaml",
-     "sha256": "1bdbd01efa2ddd39357aad6fdebfca47881757021597c0df4934b5511c95f879",
-     "committed": true
+     "sha256": "768d0187a8365951b26294513fd59aba337efc6a39d9337cfa9d8e2046e1bfeb",
+     "committed": false
     }
    ],
-   "built_at": "2026-12-16T00:52:58Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "wtngd",
@@ -131,7 +131,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:52:58Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "fiber",
@@ -140,14 +140,14 @@
    "question": "Does fiber entry push cable incumbents to improve service? Staggered difference-in-differences on FCC complaint and broadband data.",
    "plan_record": "Analysis plan locked 27 October 2026 (commit 790bece, tag pre-analysis-plan-v1), before any treatment effect was estimated; available on request.",
    "note": "Status: in progress (December 2026).",
-   "sample_note": "The author's employer is excluded from the sample.",
+   "sample_note": "Disclosure: the author works for a US cable operator. The analysis uses only public FCC, Census and HUD data.",
    "links": [],
    "source": [
     {
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-16T00:52:58Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "btngd",
@@ -309,7 +309,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:52:59Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "medicaid",
@@ -452,7 +452,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:52:59Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "retention",
@@ -583,7 +583,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-16T00:52:58Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "mlb",
@@ -639,7 +639,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-16T00:53:00Z"
+   "built_at": "2026-12-16T01:10:57Z"
   }
  ]
 }

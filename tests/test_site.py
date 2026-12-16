@@ -96,8 +96,12 @@ class Disclosure(unittest.TestCase):
         self.assertNotIn("escalation calls", home)
         self.assertIn("workforce forecasts. That experience shapes which questions he asks.", home)
         self.assertIn("can erode trust and raise insider risk", home)
-        self.assertIn("The author's employer is excluded from the sample.", home)
-        self.assertIn("The author's employer is excluded from the sample.", html_lib.unescape(read("portfolio.html")))
+        line = ("Disclosure: the author works for a US cable operator. The analysis uses only public FCC, Census and "
+                "HUD data.")
+        self.assertIn(line, home)
+        self.assertIn(line, html_lib.unescape(read("portfolio.html")))
+        for rel in ("index.html", "portfolio.html", "static/data/portfolio.json", "content/papers.yaml"):
+            self.assertNotIn("excluded from the sample", read(rel), rel)
         gulf = " ".join(read("blog/gulf-coast-who-the-money-moves-through.html").split())
         self.assertNotIn("in this region", gulf)
         self.assertNotIn("answers the phone", gulf)

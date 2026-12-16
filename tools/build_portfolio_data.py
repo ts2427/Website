@@ -614,7 +614,9 @@ def card_fiber() -> dict:
         "plan_record": ("Analysis plan locked 27 October 2026 (commit 790bece, tag pre-analysis-plan-v1), before any "
                         "treatment effect was estimated; available on request."),
         "note": "Status: in progress (December 2026).",
-        "sample_note": "The author's employer is excluded from the sample.",     # Tim's decision T2
+        # Tim's wording, 15 Dec 2026 (replaces the T2 sample line, which the locked plan did not support)
+        "sample_note": ("Disclosure: the author works for a US cable operator. The analysis uses only public FCC, "
+                        "Census and HUD data."),
         # The employer disclosure is page-level now (site.py SITE["employer_note"], at the foot of the page).
         "links": [],
         "source": [{"note": "Text only; no results are shown."}],
