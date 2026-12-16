@@ -88,7 +88,23 @@ class Structure(unittest.TestCase):
 
 
 class Disclosure(unittest.TestCase):
-    EMPLOYER_NOTE = "The author works for a US cable operator. Views are his own; no employer information was used."
+    EMPLOYER_NOTE = "The author works for a US cable operator. Views are his own; no employer data or input was used."
+
+    def test_employer_risk_wording(self):
+        """Round 3, Step 2: no operational anecdotes; the broadband paper's sample excludes the employer (T2)."""
+        home = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", read("index.html"))).split())
+        self.assertNotIn("escalation calls", home)
+        self.assertIn("workforce forecasts. That experience shapes which questions he asks.", home)
+        self.assertIn("can erode trust and raise insider risk", home)
+        self.assertIn("The author's employer is excluded from the sample.", home)
+        self.assertIn("The author's employer is excluded from the sample.", html_lib.unescape(read("portfolio.html")))
+        gulf = " ".join(read("blog/gulf-coast-who-the-money-moves-through.html").split())
+        self.assertNotIn("in this region", gulf)
+        self.assertNotIn("answers the phone", gulf)
+        self.assertIn("from a national provider or a local one.", gulf)
+        pf = html_lib.unescape(read("portfolio.html"))
+        self.assertIn("S&P Global Market Intelligence Kagan's US industry estimate for Q3 2025", pf)
+        self.assertIn("illustrative margins", pf)
 
     def test_employer_not_named_on_any_page(self):
         for rel in PAGES + ["blog/feed.xml", "sitemap.xml"]:

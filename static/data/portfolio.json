@@ -22,13 +22,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "cb8f4c7",
+     "ref": "61ae3ad",
      "path": "content/papers.yaml",
-     "sha256": "8decee50ec127605506fd3759260957382d5b9927d16c5033929e1362aac3001",
+     "sha256": "1bdbd01efa2ddd39357aad6fdebfca47881757021597c0df4934b5511c95f879",
      "committed": false
     }
    ],
-   "built_at": "2026-12-16T00:43:44Z"
+   "built_at": "2026-12-16T00:45:50Z"
   },
   {
    "id": "wtngd",
@@ -122,7 +122,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:43:44Z"
+   "built_at": "2026-12-16T00:45:50Z"
   },
   {
    "id": "fiber",
@@ -130,13 +130,14 @@
    "title": "Competition Without Discipline?",
    "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
    "note": "Status: in progress (December 2026).",
+   "sample_note": "The author's employer is excluded from the sample.",
    "links": [],
    "source": [
     {
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-16T00:43:44Z"
+   "built_at": "2026-12-16T00:45:50Z"
   },
   {
    "id": "btngd",
@@ -297,7 +298,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:43:44Z"
+   "built_at": "2026-12-16T00:45:50Z"
   },
   {
    "id": "medicaid",
@@ -440,7 +441,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-16T00:43:45Z"
+   "built_at": "2026-12-16T00:45:50Z"
   },
   {
    "id": "retention",
@@ -449,7 +450,7 @@
    "question": "How do you test a retention campaign before rolling it out to every customer?",
    "findings": [
     "The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
-    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
+    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate (S&P Global Market Intelligence Kagan's US industry estimate for Q3 2025) with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
    ],
    "margins": [
     {
@@ -570,7 +571,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-16T00:43:44Z"
+   "built_at": "2026-12-16T00:45:50Z"
   },
   {
    "id": "mlb",
@@ -622,7 +623,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-16T00:43:45Z"
+   "built_at": "2026-12-16T00:45:51Z"
   }
  ]
 }

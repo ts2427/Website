@@ -387,7 +387,7 @@ SITE = {
     "copyright_year": COPYRIGHT_YEAR,
     # Shown under every post (owner decision R4, 15 Dec 2026).
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
-                      "employer information was used."),
+                      "employer data or input was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
     # From the hero sentence, 160 characters or fewer.
     "meta_description": (
@@ -470,8 +470,7 @@ ABOUT = {
         "Entrepreneurship Marketing and Sales as an adjunct at "
         "Pensacola State College. More than 15 years in telecom operations lie "
         "beneath the research: he has built reporting pipelines, executive "
-        "scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get "
-        "made under real pressure. That experience shapes which questions he asks.",
+        "scorecards and workforce forecasts. That experience shapes which questions he asks.",
 
         "He holds an MBA in Business Analytics from the University of West Florida "
         "and a BAS, Business and Management (Organizational Administration), from "
@@ -1208,7 +1207,7 @@ That's what counterexamples are for.</p>
 around us. Florida was allocated $1.17 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
 counties between Pensacola and Montgomery. I've spent more than 15 years in
-telecom operations, in this region. So I've been watching this one closely.</p>
+telecom operations.</p>
 
 <p>Here's the timeline that should get more attention than it does.</p>
 
@@ -1245,9 +1244,7 @@ was designed to avoid: the compliance stack may matter as much as construction
 capability in deciding who gets to build.</p>
 
 <p>For northwest Florida and south Alabama, that's not an abstraction. It
-determines which counties get fiber from a national carrier on a national
-timeline — and which ones get it from a local provider who answers the
-phone.</p>
+determines which counties get fiber from a national provider or a local one.</p>
 
 <p>The money is on its way. Worth watching who it moves through.</p>
 
@@ -3385,6 +3382,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
 {{ head(c) }}
     <p class="pf-small">{{ c.note }}</p>
+    {% if c.sample_note %}<p class="pf-small">{{ c.sample_note }}</p>{% endif %}
   </article>
 
 {% set c = cards.btngd %}
@@ -3434,7 +3432,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
 {{ head(c) }}
     {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
-    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
+    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin (illustrative margins)</span>
       {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
     </div>
     <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
@@ -3443,7 +3441,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
     <table class="pf-table" data-pf-nojs>
       <caption>{{ c.table_caption }}</caption>
-      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
+      <thead><tr><th scope="col">Margin (illustrative)</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
       <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table>
     <p class="pf-small">{{ c.note }}</p>

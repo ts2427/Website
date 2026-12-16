@@ -369,6 +369,14 @@ def card_retention() -> dict:
     n12, n3 = det["table"]["0.25pp"]["12m"]["pilot"], det["table"]["0.25pp"]["3m"]["pilot"]
     check("Retention holdout per group, 0.25 pp (12 and 3 months)", (n12, n3), EXPECTED["retention_holdout"])
     base = det["inputs"]["baseline_monthly_churn"]
+    # The 1.25% base is S&P Global Market Intelligence (Kagan)'s industry estimate, as the playbook records it.
+    bench_rel = "data/hand/us_churn_benchmarks.csv"
+    r = subprocess.run(["git", "-C", str(RETENTION), "show", f"HEAD:{bench_rel}"], capture_output=True)
+    kagan = [row for row in csv.DictReader(r.stdout.decode("utf-8").splitlines())
+             if row["source"].startswith("S&P Global Market Intelligence (Kagan)")]
+    if len(kagan) != 1 or float(kagan[0]["value"]) != round(100 * base, 2) or "verified" not in kagan[0]["status"]:
+        raise SystemExit("build_portfolio_data: the Kagan benchmark row no longer matches the playbook's base churn")
+    kagan_period = kagan[0]["period"]
     return {
         "id": "retention",
         "eyebrow": "Experiment design \u00b7 customer retention",
@@ -380,8 +388,9 @@ def card_retention() -> dict:
              f"(95% interval {num(effect[1], 2)} to {num(effect[2], 2)}). The interval includes zero, so the "
              f"result is {decision}."),
             (f"How large a holdout would need to be: to see a 0.25-point change in a {100 * base:g}% monthly churn "
-             f"rate with {100 * power:.0f}% power takes about {n12:,} customers per group over a year, or "
-             f"{n3:,} over three months."),
+             f"rate (S&P Global Market Intelligence Kagan's US industry estimate for {kagan_period}) with "
+             f"{100 * power:.0f}% power takes about {n12:,} customers per group over a year, or {n3:,} over three "
+             "months."),
         ],
         "margins": [{"value": m, "display": f"${m}"} for m in margins],
         "churns": [{"value": c, "display": pct_label(c)} for c in churns],
@@ -555,6 +564,7 @@ def card_fiber() -> dict:
         "question": ("Does fiber entry push cable incumbents to improve service? Pre-registered staggered "
                      "difference-in-differences on FCC complaint and broadband data."),
         "note": "Status: in progress (December 2026).",
+        "sample_note": "The author's employer is excluded from the sample.",     # Tim's decision T2
         # The employer disclosure is page-level now (site.py SITE["employer_note"], at the foot of the page).
         "links": [],
         "source": [{"note": "Text only; no results are shown."}],

@@ -87,7 +87,16 @@
   kind: research
   status: working_paper
   venue: ""
-  abstract: ""
+  # Design only, no results (drafted 15 Dec 2026 from the project's locked analysis plan v1; for Tim's approval).
+  abstract: >-
+    This paper asks whether consumer complaints to the FCC about cable
+    internet service change when fiber or fixed-wireless providers enter
+    counties that cable serves. It uses a staggered difference-in-differences
+    design on public FCC, Census and HUD data, comparing counties where
+    entrant fiber comes to cover at least 25% of cable-served housing units
+    with counties not yet or never reached, under an analysis plan locked on
+    27 October 2026 before any treatment effect was estimated. The author's
+    employer is excluded from the sample.
   url: ""          # SSRN link once posted; makes the title a link
   featured: false
 
@@ -100,7 +109,7 @@
   venue: ""
   abstract: >-
     Third paper in a series on security culture: how device-ownership claims
-    and workplace surveillance turn loyal employees into insider threats, and
+    and workplace surveillance can erode trust and raise insider risk, and
     a rights-based alternative.
   url: ""
   featured: false
