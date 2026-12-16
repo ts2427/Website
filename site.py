@@ -293,8 +293,8 @@ _pos_school = clean(POSITION["school"])
 _pos_dept = clean(POSITION["department"])
 
 # The About section's second sentence (round 2: it no longer repeats the hero).
-_BIO_IDEA = ("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
-             "when it is measured correctly.")
+_BIO_IDEA = ("His dissertation rebuilds breach-disclosure data and asks what changes when it is measured "
+             "at the event level.")
 
 DEGREE_WORDING = {
     "candidate": {
@@ -454,7 +454,8 @@ ABOUT = {
         "data used to judge mandatory breach disclosure can support the conclusions "
         "drawn from it, and what changes when breaches are counted as events and "
         "regulatory status is taken from the FCC's records. The empirical design compares breaches at carriers subject "
-        "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
+        "to the FCC's 2007 rule on breaches of customer proprietary network information "
+        "(47 CFR § 64.2011) with breaches at other "
         "public firms, using breach notices from the Privacy Rights Clearinghouse "
         "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
 
@@ -574,10 +575,9 @@ precisely when the stakes are highest.</p>
 <p>Most of the questions I study live on lines like these. The moment a breach
 becomes reportable. The day a disclosure deadline arrives. The point at which a
 board stops treating security as an IT expense and starts treating it as a
-governance problem. My dissertation asks what mandatory disclosure timing
-actually does — to markets, to organizations, and to boards — and the honest
-answer so far is that the interesting action is almost never in the average.
-It is at the thresholds.</p>
+governance problem. My dissertation asks whether the public data used to judge
+disclosure timing can support the conclusions drawn from it. So far, the
+interesting action is almost never in the average. It is at the thresholds.</p>
 
 <p>The name is also, admittedly, an echo of
 <a href="https://thresholddatasciences.com" target="_blank" rel="noopener">Threshold Data
@@ -626,11 +626,8 @@ test turned up was a measurement problem.</p>
 <p>Public breach databases record notifications, not incidents. Rebuilt at the
 event level, the data hold 1,054 notification records (489 breach events). Most breaches
 coded as "fast" carry a filing date in place of a breach date, so the standard
-timing measure cannot test whether faster disclosure matters. In the rebuilt
-data, comparing breaches at carriers under the FCC's 2007 breach rule with
-breaches at other public firms, neither regulatory status nor disclosure timing
-is associated with the 30-day market reaction. The current results are in the
-<a href="/#dissertation">dissertation abstracts</a>.</p>
+timing measure cannot test whether faster disclosure matters. The current
+results are in the <a href="/#dissertation">dissertation abstracts</a>.</p>
 
 <p>That thread connects back to earlier work during my MBA on the cable and
 telecom industry, where the same gap kept showing up between policy intent and
@@ -2216,6 +2213,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     /* DISSERTATION */
     #dissertation { background: var(--white); }
     .diss-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; color: var(--muted); }
+    .essay-asof { font-size: .85rem; color: var(--muted); font-style: italic; margin: -1.5rem 0 1.25rem; }
     .essay-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .essay {
       background: var(--sand); border: 1px solid var(--border);
@@ -2495,6 +2493,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     </p>
     {% endif %}
     <div class="divider"></div>
+    <p class="essay-asof">Abstracts as of December 2026; results may change before the January 2027 defense.</p>
     <div class="essay-list">
       {% for e in essays %}
       <article class="essay{% if e.featured %} essay-featured{% endif %}" id="essay-{{ e.number }}">

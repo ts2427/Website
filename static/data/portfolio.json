@@ -22,13 +22,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "6f45f21",
+     "ref": "cb8f4c7",
      "path": "content/papers.yaml",
-     "sha256": "cbd2b94d7371d799e7e116a081b856becd44eec61af43aba187e9fdcc2410ebf",
-     "committed": true
+     "sha256": "8decee50ec127605506fd3759260957382d5b9927d16c5033929e1362aac3001",
+     "committed": false
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T00:43:44Z"
   },
   {
    "id": "wtngd",
@@ -122,7 +122,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T00:43:44Z"
   },
   {
    "id": "fiber",
@@ -136,7 +136,7 @@
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T00:43:44Z"
   },
   {
    "id": "btngd",
@@ -297,7 +297,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T00:43:44Z"
   },
   {
    "id": "medicaid",
@@ -440,7 +440,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T00:43:45Z"
   },
   {
    "id": "retention",
@@ -570,7 +570,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-15T23:58:05Z"
+   "built_at": "2026-12-16T00:43:44Z"
   },
   {
    "id": "mlb",
@@ -622,7 +622,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-15T23:58:07Z"
+   "built_at": "2026-12-16T00:43:45Z"
   }
  ]
 }

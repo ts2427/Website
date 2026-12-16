@@ -277,8 +277,18 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn(f'<p class="hero-statement">{statement}</p>', home)
         about = home[home.index('<section id="about">'):home.index('<section id="dissertation">')]
         first = re.search(r"<p>(.*?)</p>", about).group(1)
-        self.assertIn("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
-                      "when it is measured correctly.", first)
+        self.assertIn("His dissertation rebuilds breach-disclosure data and asks what changes when it is measured "
+                      "at the event level.", first)
+        # T1 (round 3): abstract wording and the dated note
+        text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", home)).split())
+        self.assertIn("Abstracts as of December 2026; results may change before the January 2027 defense.", text)
+        self.assertIn("Neither regulatory status, breach history, nor health-data exposure is associated", text)
+        self.assertIn("As the standard measure codes it, disclosure timing shows no association either", text)
+        self.assertIn("none of the industry-code conventions tested reproduces", text)
+        self.assertIn("registry-based treatment", text)
+        self.assertIn("precise enough to exclude large effects", text)
+        self.assertNotIn("rules out large effects", text)
+        self.assertIn("customer proprietary network information (47 CFR § 64.2011)", text)
         self.assertNotIn("He studies how the public data", about, "the About section no longer repeats the hero")
         self.assertIn("Breach disclosure is the core: the dissertation asks whether the public data", about)
         self.assertIn("That experience shapes which questions he asks.", about)
