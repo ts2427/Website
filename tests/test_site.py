@@ -133,15 +133,20 @@ class Disclosure(unittest.TestCase):
             self.assertIn(s, privacy)
         self.assertNotIn("not shared", read("index.html"))
 
-    def test_firm_only_in_contact(self):
+    def test_no_consulting_on_the_personal_site(self):
+        """T3 (round 3): no consulting email or practice row, no "consulting" in the contact section."""
         html = read("index.html")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
-        self.assertNotIn("thresholddatasciences.com", ld.split('"sameAs"')[1].split("]")[0])
-        footer = html[html.rindex("<footer"):]
-        self.assertNotIn("thresholddatasciences.com", footer)
-        self.assertEqual(html.count('href="https://thresholddatasciences.com"'), 1)
+        self.assertNotRegex(html, r"(?i)consult")
+        self.assertNotIn("thresholddatasciences.com", html)
+        self.assertIn('<div class="contact-label">Students and teaching</div>', html)
+        self.assertIn("Research collaboration, speaking or teaching — reach out.", html)
         for rel in PAGES[1:]:
             self.assertNotIn('href="https://thresholddatasciences.com"', read(rel)[read(rel).rindex("<footer"):], rel)
+
+    def test_no_profile_level_github_link(self):
+        """Tim, 15 Dec 2026: project repositories may be linked; the profile is not."""
+        for rel in PAGES + ["404.html", "thanks.html", "threshold/index.html"]:
+            self.assertNotRegex(read(rel), r'github\.com/ts2427/?"', rel)
 
     def test_form_topics(self):
         html = read("index.html")
@@ -273,7 +278,7 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn("University of South Alabama", re.search(r'<meta name="description" content="([^"]*)"', home).group(1))
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
         self.assertIn('"@id": "https://timothydspivey.com/#person"', ld)
-        self.assertIn("https://github.com/ts2427", ld)
+        self.assertNotIn('"https://github.com/ts2427"', ld)
         self.assertNotIn("ssrn.com", ld)
 
     def test_titles_and_descriptions_fit(self):

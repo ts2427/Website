@@ -69,7 +69,7 @@ RESEARCH_STATEMENT_PDF = "research-statement.pdf"
 # Profile URLs for the JSON-LD sameAs list; skipped while empty.
 ORCID_URL = "https://orcid.org/0009-0009-8990-4308"
 ORCID_LABEL = "ORCID 0009-0009-8990-4308"
-# GitHub profile: JSON-LD sameAs only.
+# GitHub profile: not linked anywhere on the site (Tim, 15 Dec 2026); kept here for reference only.
 GITHUB_URL = "https://github.com/ts2427"
 # SSRN author page: not used while it returns "Page Cannot be Found" (no paper posted yet). Add it to
 # sameAs in person_json_ld() once the first paper is up and the page loads.
@@ -521,7 +521,7 @@ TEACHING = {
 }
 
 CONTACT = {
-    "intro": "Research collaboration, speaking, teaching, or consulting — reach out.",
+    "intro": "Research collaboration, speaking or teaching — reach out.",
     "topics": [
         "Research Collaboration",
         "Speaking / Presentation",
@@ -1294,8 +1294,8 @@ def person_json_ld():
         "memberOf": org("ISACA", "Organization"),
         "knowsAbout": ["Business analytics", "Cybersecurity governance",
                        "Mandatory breach disclosure", "Broadband markets"],
-        "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
-                               ORCID_URL, GITHUB_URL) if u],
+        # No profile-level GitHub link (Tim, 15 Dec 2026); project repositories are linked where they are shown.
+        "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"], ORCID_URL) if u],
     }
     if not person["jobTitle"]:
         del person["jobTitle"]
@@ -1311,15 +1311,11 @@ def person_json_ld():
 
 def contact_rows():
     """(label, address) pairs for the Contact section, primary first."""
+    # No consulting row (Tim's decision T3, 15 Dec 2026): the personal site lists research and teaching only.
     if RESEARCH_EMAIL:
-        rows = [("Research & academic", RESEARCH_EMAIL),
-                ("Teaching", SITE["email"])]
-    else:
-        rows = [("Teaching & academic", SITE["email"])]
-    if PROFESSIONAL_EMAIL:
-        rows.append(("Consulting" if RESEARCH_EMAIL
-                     else "Research, consulting & industry", PROFESSIONAL_EMAIL))
-    return rows
+        return [("Research & academic", RESEARCH_EMAIL),
+                ("Students and teaching", SITE["email"])]
+    return [("Research, students and teaching", SITE["email"])]
 
 
 def existing_file(name):
@@ -2718,17 +2714,6 @@ TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </div>
         {% endfor %}
-        {% if site.links.firm %}
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Consulting practice</div>
-            <div class="contact-value"><a href="{{ site.links.firm }}">{{ firm_name }}</a></div>
-          </div>
-        </div>
-        {% endif %}
         <div class="contact-item">
           <div class="contact-icon">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
