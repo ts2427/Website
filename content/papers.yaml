@@ -28,11 +28,11 @@
     events), and takes regulatory status from the FCC's Form 499 registry.
     It then compares breaches at carriers subject to the FCC's breach
     notification rule with breaches at other public firms. Neither regulatory
-    status, disclosure timing, breach history, nor health-data exposure is
-    associated with the 30-day market reaction. The data also show that the
-    standard timing measure cannot test whether faster disclosure matters,
-    because most breaches coded as "fast" carry a filing date in place of a
-    breach date.
+    status, breach history, nor health-data exposure is associated with the
+    30-day market reaction. As the standard measure codes it, disclosure
+    timing shows no association either, but that measure cannot test whether
+    faster disclosure matters, because most breaches coded as "fast" carry a
+    filing date in place of a breach date.
   url: ""
   featured: true
 
@@ -46,13 +46,13 @@
   abstract: >-
     Research on regulated firms often identifies them by industry code, but an
     industry code says what a firm does, not which rules it must follow. This
-    essay shows that no industry-code convention reproduces the firms
+    essay shows that none of the industry-code conventions tested reproduces the firms
     registered with the FCC as telecommunications carriers. The convention
     drawn from published practice finds only half of the regulated parent
     firms. Using the Form 499 registry and event-level breach data, the essay
     finds that regulated status predicts neither disclosure delay nor the
     change in return volatility after a breach is disclosed. A size pattern in
-    volatility that industry codes produce shrinks under registry-verified
+    volatility that industry codes produce shrinks under registry-based
     treatment and reverses once breaches are counted as events, not
     notifications.
   url: ""
@@ -75,7 +75,7 @@
     followed by an Item 5.02 filing, but only a quarter by an executive
     departure. Measured within 30, 90, and 180 days of public notification,
     departure rates at regulated carriers do not differ from those at other
-    firms, and the design rules out large effects.
+    firms, and the estimates are precise enough to exclude large effects.
   url: ""
   featured: false
 
@@ -87,7 +87,17 @@
   kind: research
   status: working_paper
   venue: ""
-  abstract: ""
+  # Design only, no results (drafted 15 Dec 2026 from the project's locked analysis plan v1; for Tim's approval).
+  abstract: >-
+    This paper asks whether consumer complaints to the FCC about cable
+    internet service change when fiber or fixed-wireless providers enter
+    counties that cable serves. It uses a staggered difference-in-differences
+    design on public FCC, Census and HUD data, comparing counties where
+    entrant fiber comes to cover at least 25% of cable-served housing units
+    with counties not yet or never reached, under an analysis plan locked on
+    27 October 2026 before any treatment effect was estimated. Disclosure: the
+    author works for a US cable operator. The analysis uses only public FCC,
+    Census and HUD data.
   url: ""          # SSRN link once posted; makes the title a link
   featured: false
 
@@ -100,7 +110,7 @@
   venue: ""
   abstract: >-
     Third paper in a series on security culture: how device-ownership claims
-    and workplace surveillance turn loyal employees into insider threats, and
+    and workplace surveillance can erode trust and raise insider risk, and
     a rights-based alternative.
   url: ""
   featured: false

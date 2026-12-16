@@ -69,7 +69,7 @@ RESEARCH_STATEMENT_PDF = "research-statement.pdf"
 # Profile URLs for the JSON-LD sameAs list; skipped while empty.
 ORCID_URL = "https://orcid.org/0009-0009-8990-4308"
 ORCID_LABEL = "ORCID 0009-0009-8990-4308"
-# GitHub profile: JSON-LD sameAs only.
+# GitHub profile: not linked anywhere on the site (Tim, 15 Dec 2026); kept here for reference only.
 GITHUB_URL = "https://github.com/ts2427"
 # SSRN author page: not used while it returns "Page Cannot be Found" (no paper posted yet). Add it to
 # sameAs in person_json_ld() once the first paper is up and the page loads.
@@ -263,26 +263,7 @@ for _e in load_yaml("education"):
     _e["school"] = clean(_e.get("school"))
     EDUCATION.append(_e)
 
-# Headline numbers in the About card. Methodological, not results.
-# Counted from papers.yaml. Essays are counted once: "further" working papers exclude them.
-N_FURTHER_WP = sum(1 for p in PAPERS_RAW
-                   if p.get("kind") == "research" and p.get("status") == "working_paper"
-                   and shown(p.get("title")))
-N_ISACA = sum(1 for p in PAPERS_RAW
-              if p.get("kind") == "practitioner" and p.get("status") == "published"
-              and "ISACA Journal" in (p.get("venue") or ""))
-
-
-def _plural(n, one, many):
-    return one if n == 1 else many
-
-
-STATS = [
-    {"value": str(N_ESSAYS), "label": _plural(N_ESSAYS, "dissertation essay", "dissertation essays")},
-    {"value": str(N_FURTHER_WP), "label": _plural(N_FURTHER_WP, "further working paper", "further working papers")},
-    {"value": str(N_ISACA), "label": _plural(N_ISACA, "ISACA Journal article", "ISACA Journal articles")},
-]
-STATS = [s for s in STATS if shown(s["value"]) and s["value"] != "0"]
+# The About card's stat strip (essays / papers / ISACA articles) was removed in round 3 (15 Dec 2026).
 
 # =============================================================================
 # SITE COPY
@@ -293,8 +274,8 @@ _pos_school = clean(POSITION["school"])
 _pos_dept = clean(POSITION["department"])
 
 # The About section's second sentence (round 2: it no longer repeats the hero).
-_BIO_IDEA = ("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
-             "when it is measured correctly.")
+_BIO_IDEA = ("His dissertation rebuilds breach-disclosure data and asks what changes when it is measured "
+             "at the event level.")
 
 DEGREE_WORDING = {
     "candidate": {
@@ -383,17 +364,16 @@ SITE = {
     "footer_degree": DEGREE["footer"],
     "institution": "University of South Alabama · Mitchell College of Business",
     # The one disclaimer, in every footer and nowhere else.
-    "disclaimer": "Views are my own. Public data only; no employer data or input.",
+    "disclaimer": "Views are my own. Public or licensed research data only; no employer data or input.",
     "copyright_year": COPYRIGHT_YEAR,
     # Shown under every post (owner decision R4, 15 Dec 2026).
     "employer_note": ("The author works for a US cable operator. Views are his own; no "
-                      "employer information was used."),
+                      "employer data or input was used."),
     "form_note": "Form messages are relayed by FormSubmit, a third-party service, to my email; I use them only to reply.",
     # From the hero sentence, 160 characters or fewer.
     "meta_description": (
-        "Timothy D. Spivey (University of South Alabama) studies how public data "
-        "behind regulatory research is built, and what fixing it changes about "
-        "disclosure rules."
+        "Timothy D. Spivey (University of South Alabama) studies data breach "
+        "disclosure and how fixing the public data behind it changes what we conclude."
     ),
     "email": "tspivey@pensacolastate.edu",
     "location_lines": ["Pensacola, Florida"],
@@ -454,7 +434,8 @@ ABOUT = {
         "data used to judge mandatory breach disclosure can support the conclusions "
         "drawn from it, and what changes when breaches are counted as events and "
         "regulatory status is taken from the FCC's records. The empirical design compares breaches at carriers subject "
-        "to the FCC's 2007 breach rule (47 CFR § 64.2011) with breaches at other "
+        "to the FCC's 2007 rule on breaches of customer proprietary network information "
+        "(47 CFR § 64.2011) with breaches at other "
         "public firms, using breach notices from the Privacy Rights Clearinghouse "
         "chronology (licensed), 2006 to 2025, rebuilt as distinct breach events.",
 
@@ -469,8 +450,7 @@ ABOUT = {
         "Entrepreneurship Marketing and Sales as an adjunct at "
         "Pensacola State College. More than 15 years in telecom operations lie "
         "beneath the research: he has built reporting pipelines, executive "
-        "scorecards and workforce forecasts, sat in the escalation calls, and watched compliance decisions get "
-        "made under real pressure. That experience shapes which questions he asks.",
+        "scorecards and workforce forecasts. That experience shapes which questions he asks.",
 
         "He holds an MBA in Business Analytics from the University of West Florida "
         "and a BAS, Business and Management (Organizational Administration), from "
@@ -507,7 +487,9 @@ TEACHING = {
     "intro": (
         "Courses taught at Pensacola State College and the University of West "
         "Florida, the business courses he is credentialed to teach, and the "
-        "information systems and analytics courses his research prepares him for."
+        "information systems and analytics courses his research prepares him for. "
+        "He teaches face-to-face, live online and asynchronous online; earlier, he "
+        "led corporate training and development from 2006 to 2011."
     ),
     # rendered only if the file exists (the build also fails on any missing image)
     "photo": "clocktower.jpg" if os.path.exists(os.path.join(HERE, "clocktower.jpg")) else "",
@@ -521,7 +503,7 @@ TEACHING = {
 }
 
 CONTACT = {
-    "intro": "Research collaboration, speaking, teaching, or consulting — reach out.",
+    "intro": "Research collaboration, speaking or teaching — reach out.",
     "topics": [
         "Research Collaboration",
         "Speaking / Presentation",
@@ -574,10 +556,9 @@ precisely when the stakes are highest.</p>
 <p>Most of the questions I study live on lines like these. The moment a breach
 becomes reportable. The day a disclosure deadline arrives. The point at which a
 board stops treating security as an IT expense and starts treating it as a
-governance problem. My dissertation asks what mandatory disclosure timing
-actually does — to markets, to organizations, and to boards — and the honest
-answer so far is that the interesting action is almost never in the average.
-It is at the thresholds.</p>
+governance problem. My dissertation asks whether the public data used to judge
+disclosure timing can support the conclusions drawn from it. So far, the
+interesting action is almost never in the average. It is at the thresholds.</p>
 
 <p>The name is also, admittedly, an echo of
 <a href="https://thresholddatasciences.com" target="_blank" rel="noopener">Threshold Data
@@ -626,11 +607,8 @@ test turned up was a measurement problem.</p>
 <p>Public breach databases record notifications, not incidents. Rebuilt at the
 event level, the data hold 1,054 notification records (489 breach events). Most breaches
 coded as "fast" carry a filing date in place of a breach date, so the standard
-timing measure cannot test whether faster disclosure matters. In the rebuilt
-data, comparing breaches at carriers under the FCC's 2007 breach rule with
-breaches at other public firms, neither regulatory status nor disclosure timing
-is associated with the 30-day market reaction. The current results are in the
-<a href="/#dissertation">dissertation abstracts</a>.</p>
+timing measure cannot test whether faster disclosure matters. The current
+results are in the <a href="/#dissertation">dissertation abstracts</a>.</p>
 
 <p>That thread connects back to earlier work during my MBA on the cable and
 telecom industry, where the same gap kept showing up between policy intent and
@@ -646,43 +624,43 @@ market reality.</p>
             {"name": ("Gerding, E. (2024, May 21). Disclosure of Cybersecurity Incidents Determined To Be Material "
                       "and Other Cybersecurity Incidents [Statement]"),
              "publisher": "U.S. Securities and Exchange Commission, Division of Corporation Finance",
-             "url": "https://www.sec.gov/newsroom/speeches-statements/gerding-cybersecurity-incidents-05212024"},
+             "url": "https://www.sec.gov/newsroom/whats-new/gerding-cybersecurity-incidents-05212024"},
+            {"name": "Form 8-K, General Instruction B.1 and Item 1.05",
+             "publisher": "U.S. Securities and Exchange Commission",
+             "url": "https://www.sec.gov/files/form8-k.pdf"},
         ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
-        "description": "When the SEC required four-business-day incident disclosure, firms filed “cover yourself 8-Ks.” Organizations respond to regulatory incentives, not intent.",
+        "description": "The SEC's cyber-incident 8-K item is for material incidents; a 2024 staff statement steered the rest elsewhere. What does that say about how firms respond?",
         "title": "Cover-Yourself 8-Ks",
         "date": "2026-07-22",
+        "updated": "2026-12-15",
+        # Revised 15 Dec 2026 (round 3): every statement about the rule and the May 2024 statement is checked against
+        # the two sources; claims without a source are gone.
+        "note": ("Updated 15 December 2026: the description of the SEC rule and the May 2024 staff statement now "
+                 "follows the cited sources, and statements about firms' motives that had no source are removed."),
         "tags": ["Mandatory Disclosure", "Regulatory Policy", "Cybersecurity"],
-        "summary": ("When the SEC required four-business-day incident "
-                    "disclosure, firms responded with “cover yourself "
-                    "8-Ks.” Organizations don't respond to regulatory "
-                    "intent — they respond to regulatory incentives."),
+        "summary": ("The SEC's cyber-incident 8-K item is meant for material incidents, yet a 2024 "
+                    "staff statement had to steer the rest to another item. What does that say about "
+                    "how organizations respond to disclosure rules?"),
         "body": """
 <p>Mandatory disclosure rules are built on an assumption that organizations
 will respond to transparency requirements with transparency.</p>
 
-<p>The evidence suggests otherwise.</p>
+<p>The SEC's cybersecurity rule gives public companies four business days to
+file a Form 8-K under Item 1.05, counted from the day they determine that an
+incident is material. In May 2024, a staff statement from the SEC's Division of
+Corporation Finance addressed incidents that a company had not yet judged
+material, or had judged immaterial. It encouraged companies to disclose those
+under a different item, such as Item 8.01, and noted that disclosing them under
+Item 1.05 could confuse investors.</p>
 
-<p>When the SEC required public companies to disclose material cybersecurity
-incidents within four business days, something unexpected happened. Instead of
-producing cleaner market signals, companies started filing mandatory
-disclosures for incidents that didn't even meet the materiality threshold. Some
-practitioners had a name for it: "cover yourself 8-Ks." Firms were disclosing not
-because the incident warranted it — but because they were afraid of being
-second-guessed later.</p>
+<p>That is worth noticing. An item written for material incidents needed a
+staff statement to keep it meaning what it was meant to mean.</p>
 
-<p>The SEC had to issue clarifying guidance in May 2024 to correct the
-behavior. Filings changed after the guidance. But the episode reveals something worth paying
-attention to.</p>
-
-<p>Organizations don't respond to regulatory intent. They respond to
-regulatory incentives. And those two things are not the same.</p>
-
-<p>A rule designed to reduce information asymmetry between firms and investors
-produced strategic disclosure behavior instead — firms managing perception
-rather than informing markets. That gap between intent and outcome is where
-the real cost lives, and it shows up more often than the policy debate
-acknowledges.</p>
+<p>One reading is that organizations respond to regulatory incentives as much
+as to regulatory intent, and that the two are not always the same. Whether
+companies used the material-incident item more broadly, and if so why (caution,
+uncertainty about materiality, or something else), is an open question.</p>
 
 <p>The question regulators should be asking isn't just what information do
 markets need — it's how will organizations behave when required to provide
@@ -1211,7 +1189,7 @@ That's what counterexamples are for.</p>
 around us. Florida was allocated $1.17 billion. Alabama, $1.4 billion. The unserved locations this money
 targets are disproportionately rural — the Panhandle, the Black Belt, the
 counties between Pensacola and Montgomery. I've spent more than 15 years in
-telecom operations, in this region. So I've been watching this one closely.</p>
+telecom operations.</p>
 
 <p>Here's the timeline that should get more attention than it does.</p>
 
@@ -1248,9 +1226,7 @@ was designed to avoid: the compliance stack may matter as much as construction
 capability in deciding who gets to build.</p>
 
 <p>For northwest Florida and south Alabama, that's not an abstraction. It
-determines which counties get fiber from a national carrier on a national
-timeline — and which ones get it from a local provider who answers the
-phone.</p>
+determines which counties get fiber from a national provider or a local one.</p>
 
 <p>The money is on its way. Worth watching who it moves through.</p>
 
@@ -1291,17 +1267,17 @@ def person_json_ld():
         "@type": "Person",
         "@id": PERSON_ID,
         "name": "Timothy D. Spivey",
-        "alternateName": ["Timothy Spivey", "T. D. Spivey"],
+        "alternateName": ["Timothy Spivey", "Tim Spivey", "T. D. Spivey"],
         "url": SITE["base_url"],
         "image": headshot_abs_url(),
         "jobTitle": DEGREE["job_title"],
-        "affiliation": org("University of South Alabama"),
+        "affiliation": dict(org("University of South Alabama"), url="https://www.southalabama.edu/"),
         "alumniOf": alumni,
         "memberOf": org("ISACA", "Organization"),
         "knowsAbout": ["Business analytics", "Cybersecurity governance",
                        "Mandatory breach disclosure", "Broadband markets"],
-        "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"],
-                               ORCID_URL, GITHUB_URL) if u],
+        # No profile-level GitHub link (Tim, 15 Dec 2026); project repositories are linked where they are shown.
+        "sameAs": [u for u in (SITE["links"]["scholar"], SITE["links"]["linkedin"], ORCID_URL) if u],
     }
     if not person["jobTitle"]:
         del person["jobTitle"]
@@ -1310,22 +1286,22 @@ def person_json_ld():
         person["worksFor"] = org(_pos_school)
     if DEGREE_STAGE in ("conferred", "faculty"):
         person["honorificSuffix"] = "PhD"
-    data = {"@context": "https://schema.org", "@type": "ProfilePage",
-            "mainEntity": person}
+    website = {"@type": "WebSite", "@id": f"{SITE['base_url']}/#website", "url": f"{SITE['base_url']}/",
+               "name": SITE["name"], "publisher": {"@id": PERSON_ID}}
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "url": f"{SITE['base_url']}/", "isPartOf": {"@id": f"{SITE['base_url']}/#website"},
+         "mainEntity": person},
+        website]}
     return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def contact_rows():
     """(label, address) pairs for the Contact section, primary first."""
+    # No consulting row (Tim's decision T3, 15 Dec 2026): the personal site lists research and teaching only.
     if RESEARCH_EMAIL:
-        rows = [("Research & academic", RESEARCH_EMAIL),
-                ("Teaching", SITE["email"])]
-    else:
-        rows = [("Teaching & academic", SITE["email"])]
-    if PROFESSIONAL_EMAIL:
-        rows.append(("Consulting" if RESEARCH_EMAIL
-                     else "Research, consulting & industry", PROFESSIONAL_EMAIL))
-    return rows
+        return [("Research & academic", RESEARCH_EMAIL),
+                ("Students and teaching", SITE["email"])]
+    return [("Research, students and teaching", SITE["email"])]
 
 
 def existing_file(name):
@@ -1352,15 +1328,72 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 # --- Shared page pieces ---------------------------------------------------------------------------------------------
 # One source for the head, base styles and footer of every page: the home page (TEMPLATE), the subpages (_BLOG_HEAD /
 # _BLOG_FOOT) and the playbook page (scripts/build_playbook_page.py renders HEAD_COMMON and _BLOG_FOOT from here).
+# Google Analytics stays off until the visitor accepts (Tim's decision T4, 15 Dec 2026). The head only sets Consent Mode
+# defaults to "denied" and loads nothing; CONSENT_PARTIAL (in the footer) loads gtag.js and calls `config` only after
+# "Accept analytics", now or on a later visit (the choice is kept in localStorage).
 GA_HEAD = r"""{% if site.ga_measurement_id %}
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
+  <!-- Google Analytics 4: nothing loads or is sent before consent -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+  </script>
+{% endif %}"""
+
+CONSENT_PARTIAL = r"""{% if site.ga_measurement_id %}
+<style>
+  .consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 150; max-width: 34rem; margin: 0 auto;
+    background: #ffffff; color: #16222d; border: 1px solid #ddd9cd; border-radius: 12px; padding: 1rem 1.1rem;
+    box-shadow: 0 12px 48px rgba(13,27,42,.18); font: .9rem/1.5 'Inter', sans-serif; text-align: left; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 .75rem; }
+  .consent a { color: #7a6304; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consent button, .consent-open { font: inherit; cursor: pointer; }
+  .consent button { min-height: 44px; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0d1b2a; }
+  .consent .consent-accept { background: #0d1b2a; color: #ffffff; }
+  .consent .consent-decline { background: #ffffff; color: #0d1b2a; }
+  .consent button:focus-visible, .consent-open:focus-visible { outline: 3px solid #7a6304; outline-offset: 2px; }
+  .consent-open { background: none; border: 0; padding: 0; color: #e2c84b; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
+</style>
+<div id="consent" class="consent" role="region" aria-label="Analytics consent" hidden>
+  <p>May this site count your visit with Google Analytics? Nothing is loaded or sent unless you accept. <a href="/privacy">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-accept" data-consent="granted">Accept analytics</button>
+    <button type="button" class="consent-decline" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'analytics-consent', box = document.getElementById('consent'), loaded = false;
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load() {
+    if (loaded) { return; }
+    loaded = true;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}';
+    document.head.appendChild(s);
     gtag('js', new Date());
     gtag('config', '{{ site.ga_measurement_id }}');
-  </script>
+  }
+  function choose(v) {
+    save(v);
+    box.hidden = true;
+    if (v === 'granted') { load(); } else { gtag('consent', 'update', {analytics_storage: 'denied'}); }
+  }
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (b) {
+    b.addEventListener('click', function () { box.hidden = false; box.querySelector('button').focus(); });
+  });
+  var choice = read();
+  if (choice === 'granted') { load(); } else if (choice !== 'denied') { box.hidden = false; }
+})();
+</script>
 {% endif %}"""
 
 HEAD_COMMON = r"""  <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -1390,7 +1423,7 @@ BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; p
       --shadow-lg: 0 12px 48px rgba(13,27,42,.14);
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -1440,10 +1473,11 @@ BASE_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0; p
 FOOTER = r"""<footer>
   <p><strong>{{ site.name }}</strong>{% if site.footer_degree %} &nbsp;&middot;&nbsp; {{ site.footer_degree }}{% endif %}</p>
 {% if footer_home %}  <p class="footer-links">Writing: <a href="/blog/">Threshold Effects</a></p>
-{% endif %}  <p style="margin-top:.4rem">&copy; {{ site.copyright_year }} {{ site.name }}. All rights reserved.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
+{% endif %}  <p style="margin-top:.4rem">&copy; {{ site.copyright_year }} {{ site.name }}. All rights reserved. Data and code carry their own licences where noted.{% if last_updated %} &nbsp;&middot;&nbsp; Last updated {{ last_updated }}{% endif %}</p>
   <p style="margin-top:.6rem; font-size:.72rem">{{ site.disclaimer }}</p>
-  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}This site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a></p>
-</footer>"""
+  <p class="footer-privacy" style="margin-top:.3rem; font-size:.72rem">{% if site.ga_measurement_id %}With your consent, this site uses Google Analytics to count visits. {% endif %}{% if footer_home %}{{ site.form_note }} {% endif %}<a href="/privacy">Privacy</a>{% if site.ga_measurement_id %} &nbsp;&middot;&nbsp; <button type="button" class="consent-open" data-consent-open>Cookie settings</button>{% endif %}</p>
+</footer>
+""" + CONSENT_PARTIAL
 
 
 NAV_CSS = r"""
@@ -1526,7 +1560,6 @@ def render(building=False):
         essays=ESSAYS,
         dissertation_title=clean(DISSERTATION_TITLE),
         dissertation_chair=clean(DISSERTATION_CHAIR),
-        stats=STATS,
         talks=TALKS,
         awards=AWARDS,
         contact_rows=contact_rows(),
@@ -1534,6 +1567,8 @@ def render(building=False):
         teaching_statement=teaching_statement_url(),
         research_statement_pdf=existing_file(RESEARCH_STATEMENT_PDF),
         job_market=clean(JOB_MARKET),
+        # The featured essay, by the part of its title before the colon (no PDF while the link stays empty).
+        jmp=next(({"number": e["number"], "short_title": e["title"].split(":")[0]} for e in ESSAYS if e["featured"]), None),
         education=EDUCATION,
         references=REFERENCES,
         last_updated=date.today().strftime("%B %Y"),
@@ -1768,6 +1803,8 @@ def blog_feed_xml():
 
 # Sitemap lastmod for the home page. Set by hand when its content changes (keeps the build byte-stable).
 HOME_UPDATED = "2026-12-15"
+# Sitemap lastmod for the CV PDF: the date of its last commit (3fefacd). Set by hand when the PDF changes.
+CV_UPDATED = "2026-12-10"
 
 
 def _portfolio_built():
@@ -1786,6 +1823,7 @@ def sitemap_xml():
     urls = [(f"{base}/", HOME_UPDATED),
             (f"{base}/portfolio", _portfolio_built()),
             (f"{base}/privacy", PRIVACY_UPDATED_ISO),
+            (f"{base}/{SITE['cv_url']}", CV_UPDATED),
             (f"{base}/blog/", max(p.get("updated") or p["date"] for p in posts))]
     for p in _published_posts():
         v = _post_view(p)
@@ -2082,6 +2120,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       color: var(--accent-lit); border: 1px solid rgba(226,200,75,.45);
       padding: .4rem 1rem; border-radius: 999px;
     }
+    .hero-jmp { margin: -1rem 0 1.75rem; font-size: .95rem; color: rgba(255,255,255,.82); }
+    .hero-jmp a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .hero-statement {
       font-size: 1.12rem; line-height: 1.6; color: rgba(255,255,255,.88);
       max-width: 620px; margin: 0 auto 2.25rem;
@@ -2155,12 +2195,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     .school-logo-link { display: block; max-width: 46%; }
     .school-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
-    .about-stat-row {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .9rem;
-      margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
-    }
-    .about-stat strong { display: block; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
-    .about-stat span { display: block; font-size: .75rem; color: var(--muted); line-height: 1.4; }
     .about-links { display: flex; flex-direction: column; gap: .6rem; }
     .about-link {
       display: flex; align-items: center; gap: .6rem;
@@ -2216,6 +2250,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     /* DISSERTATION */
     #dissertation { background: var(--white); }
     .diss-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; color: var(--muted); }
+    .essay-asof { font-size: .85rem; color: var(--muted); font-style: italic; margin: -1.5rem 0 1.25rem; }
     .essay-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .essay {
       background: var(--sand); border: 1px solid var(--border);
@@ -2398,6 +2433,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     {% endif %}
     {% if site.research_statement %}<p class="hero-statement">{{ site.research_statement }}</p>{% endif %}
     {% if job_market %}<p class="hero-market">{{ job_market }}</p>{% endif %}
+    {% if jmp %}<p class="hero-jmp">Job market paper: <a href="#essay-{{ jmp.number }}"><em>{{ jmp.short_title }}</em></a></p>{% endif %}
     <div class="hero-ctas">
       <a href="{{ site.cv_url }}" class="btn btn-primary">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
@@ -2425,13 +2461,6 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% if about_card.school_logos %}
           <div class="school-logos">
             {% for l in about_card.school_logos %}<a href="{{ l.href }}" class="school-logo-link"><img src="{{ l.src }}" srcset="{{ l.src2x }} 2x" width="{{ l.width }}" height="{{ l.height }}" alt="{{ l.alt }}" class="school-logo" loading="lazy" decoding="async" /></a>{% endfor %}
-          </div>
-          {% endif %}
-          {% if stats %}
-          <div class="about-stat-row">
-            {% for s in stats %}
-            <div class="about-stat"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>
-            {% endfor %}
           </div>
           {% endif %}
           <div class="about-links">
@@ -2495,6 +2524,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     </p>
     {% endif %}
     <div class="divider"></div>
+    <p class="essay-asof">Abstracts as of December 2026; results may change before the January 2027 defense.</p>
     <div class="essay-list">
       {% for e in essays %}
       <article class="essay{% if e.featured %} essay-featured{% endif %}" id="essay-{{ e.number }}">
@@ -2529,7 +2559,7 @@ TEMPLATE = r"""<!DOCTYPE html>
             <div class="paper-title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
             <div class="paper-meta">{{ p.authors_line }}{% if p.authors_line and p.year %} · {% endif %}{{ p.year }}</div>
             {% if p.venue %}<div class="pub-journal">{{ p.venue }}</div>{% endif %}
-            {% if p.essay_number %}<p class="paper-abstract"><a href="#essay-{{ p.essay_number }}">Essay {{ p.essay_number }} of the dissertation: abstract above &uarr;</a></p>
+            {% if p.essay_number %}<p class="paper-abstract"><a href="#essay-{{ p.essay_number }}">Essay {{ p.essay_number }} of the dissertation: abstract above <span aria-hidden="true">&uarr;</span></a></p>
             {% elif p.abstract %}<p class="paper-abstract">{{ p.abstract }}</p>{% endif %}
             <div class="paper-tags">
               {% if p.featured %}<span class="jmp-tag">Job market paper</span>{% endif %}
@@ -2540,7 +2570,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           {% endfor %}
         </ul>
         {% for r in s.related or [] %}
-        <p class="stream-related">{{ r.text }} <a href="{{ r.href }}">{{ r.label }} &rarr;</a></p>
+        <p class="stream-related">{{ r.text }} <a href="{{ r.href }}">{{ r.label }} <span aria-hidden="true">&rarr;</span></a></p>
         {% endfor %}
       </div>
       {% endfor %}
@@ -2722,17 +2752,6 @@ TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </div>
         {% endfor %}
-        {% if site.links.firm %}
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Consulting practice</div>
-            <div class="contact-value"><a href="{{ site.links.firm }}">{{ firm_name }}</a></div>
-          </div>
-        </div>
-        {% endif %}
         <div class="contact-item">
           <div class="contact-icon">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -3032,7 +3051,7 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 <main id="main">
 <header class="blog-hero">
   <div class="blog-hero-inner">
-    <a href="./" class="back-link">&larr; {{ blog.name }}</a>
+    <a href="./" class="back-link"><span aria-hidden="true">&larr;</span> {{ blog.name }}</a>
     <h1>{{ post.title }}</h1>
     <div class="post-header-meta">
       <span>{{ post.display_date }}</span>
@@ -3060,8 +3079,8 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
   </div>
   <p class="employer-note">{{ site.employer_note }}</p>
   <div class="post-end">
-    <a href="./">&larr; All posts</a>
-    <a href="/#contact">Get in touch &rarr;</a>
+    <a href="./"><span aria-hidden="true">&larr;</span> All posts</a>
+    <a href="/#contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
   </div>
 </article>
 </main>
@@ -3070,8 +3089,8 @@ POST_TEMPLATE = _BLOG_HEAD + r"""
 
 # --- Privacy page ---------------------------------------------------------------------------------------------------
 # What the site collects and who handles it. Facts about this site only; update it when a service changes.
-PRIVACY_UPDATED = "10 December 2026"
-PRIVACY_UPDATED_ISO = "2026-12-10"
+PRIVACY_UPDATED = "15 December 2026"
+PRIVACY_UPDATED_ISO = "2026-12-15"
 
 PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
 <main id="main">
@@ -3087,7 +3106,10 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
   <div class="post-body">
     <h2>Visit statistics (Google Analytics)</h2>
     {% if site.ga_measurement_id %}
-    <p>This site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
+    <p>Google Analytics runs only if you accept it. Until you choose "Accept analytics" in the banner, no analytics
+    script loads and nothing is sent to Google. Your choice is kept in your browser's local storage, so the banner
+    doesn't come back; to change it, use "Cookie settings" at the foot of any page.</p>
+    <p>If you accept, the site uses Google Analytics 4 to count visits. It sets first-party cookies (named <code>_ga</code> and
     <code>_ga_</code> followed by an ID) so that repeat visits can be told apart. Google collects the pages you view,
     the page that sent you here, your browser, device and screen size, and an approximate location derived from your
     IP address, and processes that data on its own servers. I see only totals: how many visits, to which pages, from
@@ -3096,11 +3118,17 @@ PRIVACY_TEMPLATE = _BLOG_HEAD + r"""
     them is explained in
     <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps
     that use its services</a>.</p>
-    <p>To opt out, block cookies for this site in your browser, or install Google's
+    <p>To opt out, choose "Decline" (or change your choice under "Cookie settings"), block cookies for this site in
+    your browser, or install Google's
     <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out browser add-on</a>.</p>
     {% else %}
     <p>This site does not use analytics.</p>
     {% endif %}
+
+    <h2>Hosting</h2>
+    <p>The site is hosted on GitHub Pages; GitHub records visitors' IP addresses for security under its own
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy
+    statement</a>.</p>
 
     <h2>Fonts</h2>
     <p>Pages load their fonts from Google Fonts, so your browser sends Google a request, including your IP address,
@@ -3138,8 +3166,8 @@ THANKS_TEMPLATE = _BLOG_HEAD + r"""
 </header>
 <article>
   <div class="post-end" style="margin-top:0; border-top:none">
-    <a href="/">&larr; Back to the home page</a>
-    <a href="/portfolio">Data portfolio &rarr;</a>
+    <a href="/"><span aria-hidden="true">&larr;</span> Back to the home page</a>
+    <a href="/portfolio">Data portfolio <span aria-hidden="true">&rarr;</span></a>
   </div>
 </article>
 </main>
@@ -3250,7 +3278,7 @@ PORTFOLIO_CSS = r"""
     .pf-track { flex: 1; background: #efece4; height: 22px; border-radius: 4px; min-width: 0; }
     .pf-fill { height: 22px; background: var(--blue); border-radius: 4px; }
     .pf-row-value { flex: 0 0 3.6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; }
+    .pf-diverge { display: flex; flex-direction: column; gap: .25rem; list-style: none; margin: 0; padding: 0; }
     .pf-drow { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
     .pf-drow-name { flex: 0 0 4.6rem; }
     .pf-dtrack { flex: 1; position: relative; height: 14px; background: var(--sand); min-width: 0; }
@@ -3379,13 +3407,17 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
       <p class="pf-small">{{ c.zones_note }}</p>
     </div>
     <p class="pf-text"><strong>{{ c.takeaway_label or "Takeaway" }}:</strong> {{ c.takeaway }}</p>
+    {% if c.timing_note %}<p class="pf-small">{{ c.timing_note }}</p>{% endif %}
 {{ foot(c) }}
+    {% if c.cite %}<p class="pf-small">{{ c.cite }}</p>{% endif %}
   </article>
 
 {% set c = cards.fiber %}
   <article class="pf-card pf-card--pending" id="pf-{{ c.id }}">
 {{ head(c) }}
     <p class="pf-small">{{ c.note }}</p>
+    {% if c.sample_note %}<p class="pf-small">{{ c.sample_note }}</p>{% endif %}
+    {% if c.plan_record %}<p class="pf-small">{{ c.plan_record }}</p>{% endif %}
   </article>
 
 {% set c = cards.btngd %}
@@ -3395,15 +3427,17 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
 {{ toggle(c, "Choose which winds") }}
     {% for v in c.views %}
     <div class="pf-panel" data-pf-panel="{{ v.id }}"{% if not loop.first %} hidden{% endif %}>
-      <div class="pf-diverge" role="img" aria-label="{{ c.summary[v.id] }}">
+      <p class="pf-small pf-caption" id="pf-btngd-{{ v.id }}">{{ c.summary[v.id] }}</p>
+      <ul class="pf-diverge" aria-labelledby="pf-btngd-{{ v.id }}">
         {% for s in c.storms %}{% set g = s[v.id] %}
-        <div class="pf-drow"><span class="pf-drow-name">{{ s.name }}</span><div class="pf-dtrack">{% if g != 0 %}<div class="pf-dbar pf-dbar--{{ 'gain' if g > 0 else 'loss' }}" style="width: {{ '%.2f'|format(48 * (g|abs) / c.scale) }}%"></div>{% endif %}</div><span class="pf-drow-value">{{ s[v.id ~ '_display'] }}</span></div>
+        <li class="pf-drow"><span class="pf-drow-name">{{ s.name }}</span><div class="pf-dtrack" aria-hidden="true">{% if g != 0 %}<div class="pf-dbar pf-dbar--{{ 'gain' if g > 0 else 'loss' }}" style="width: {{ '%.2f'|format(48 * (g|abs) / c.scale) }}%"></div>{% endif %}</div><span class="pf-drow-value">{{ s[v.id ~ '_display'] }}</span></li>
         {% endfor %}
-      </div>
+      </ul>
     </div>
     {% endfor %}
     <p class="pf-small">{{ c.axis_note }}</p>
     <p class="pf-text"><strong>Result ({{ c.verdict }}):</strong> {{ c.result }}</p>
+    {% if c.plan_record %}<p class="pf-small">{{ c.plan_record }}</p>{% endif %}
 {{ foot(c) }}
   </article>
 
@@ -3435,7 +3469,7 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-sim data-pf-annual="{{ c.annual_discount }}">
 {{ head(c) }}
     {% for f in c.findings %}<p class="pf-text">{{ f }}</p>{% endfor %}
-    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin</span>
+    <div class="pf-picker" role="group" aria-label="Monthly margin" data-pf-js hidden><span class="pf-picker-label">Monthly margin (illustrative margins)</span>
       {% for m in c.margins %}<button type="button" class="pf-btn" data-pf-margin="{{ m.value }}" aria-pressed="{{ 'true' if m.value == c.default.margin else 'false' }}">{{ m.display }}</button>{% endfor %}
     </div>
     <div class="pf-picker" role="group" aria-label="Monthly churn" data-pf-js hidden><span class="pf-picker-label">Monthly churn</span>
@@ -3444,10 +3478,11 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
     <div class="pf-result" data-pf-js hidden><span id="pf-save-label">{{ c.value_label }}</span><output aria-labelledby="pf-save-label" aria-live="polite">{{ c.grid[c.default.margin ~ '|' ~ c.default.churn].display }}</output></div>
     <table class="pf-table" data-pf-nojs>
       <caption>{{ c.table_caption }}</caption>
-      <thead><tr><th scope="col">Margin</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
+      <thead><tr><th scope="col">Margin (illustrative)</th>{% for k in c.churns %}<th scope="col">{{ k.display }} churn</th>{% endfor %}</tr></thead>
       <tbody>{% for m in c.margins %}<tr><th scope="row">{{ m.display }}</th>{% for k in c.churns %}<td>{{ c.grid[m.value ~ '|' ~ k.value].display }}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table>
     <p class="pf-small">{{ c.note }}</p>
+    {% if c.data_note %}<p class="pf-small">{{ c.data_note }}</p>{% endif %}
 {{ foot(c) }}
   </article>
 
@@ -3455,10 +3490,11 @@ PORTFOLIO_TEMPLATE = _BLOG_HEAD + r"""
   <article class="pf-card" id="pf-{{ c.id }}" data-pf-toggle>
 {{ head(c) }}
 {{ toggle(c, "Show as") }}
-    <div class="pf-panel" role="img" aria-label="{{ c.aria }}">
+    <div class="pf-panel">
       {% for o in c.outcomes %}<div class="pf-row"><span class="pf-row-label">{{ o.label }}</span><div class="pf-track"><div class="pf-fill" style="width: {{ '%.2f'|format(o.share) }}%"></div></div><span class="pf-row-value"><span data-pf-show="count">{{ o.n }}</span><span data-pf-show="share" hidden>{{ o.share_display }}</span></span></div>{% endfor %}
     </div>
     <p class="pf-text"><strong>{{ c.takeaway_label }}:</strong> {{ c.takeaway }}</p>
+    {% if c.data_link %}<p class="pf-small"><a href="{{ c.data_link.href }}">{{ c.data_link.label }}</a></p>{% endif %}
 {{ foot(c) }}
   </article>
   </div>

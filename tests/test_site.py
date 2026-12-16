@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV = ["Research", "Teaching", "Portfolio", "Writing", "CV", "Contact"]
-DISCLAIMER = "Views are my own. Public data only; no employer data or input."
+DISCLAIMER = "Views are my own. Public or licensed research data only; no employer data or input."
 PAGES = ["index.html", "portfolio.html", "privacy.html", "retention-playbook.html", "blog/index.html"] + \
         sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "blog").glob("*.html")
                if p.name != "index.html")
@@ -88,7 +88,27 @@ class Structure(unittest.TestCase):
 
 
 class Disclosure(unittest.TestCase):
-    EMPLOYER_NOTE = "The author works for a US cable operator. Views are his own; no employer information was used."
+    EMPLOYER_NOTE = "The author works for a US cable operator. Views are his own; no employer data or input was used."
+
+    def test_employer_risk_wording(self):
+        """Round 3, Step 2: no operational anecdotes; the broadband paper's sample excludes the employer (T2)."""
+        home = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", read("index.html"))).split())
+        self.assertNotIn("escalation calls", home)
+        self.assertIn("workforce forecasts. That experience shapes which questions he asks.", home)
+        self.assertIn("can erode trust and raise insider risk", home)
+        line = ("Disclosure: the author works for a US cable operator. The analysis uses only public FCC, Census and "
+                "HUD data.")
+        self.assertIn(line, home)
+        self.assertIn(line, html_lib.unescape(read("portfolio.html")))
+        for rel in ("index.html", "portfolio.html", "static/data/portfolio.json", "content/papers.yaml"):
+            self.assertNotIn("excluded from the sample", read(rel), rel)
+        gulf = " ".join(read("blog/gulf-coast-who-the-money-moves-through.html").split())
+        self.assertNotIn("in this region", gulf)
+        self.assertNotIn("answers the phone", gulf)
+        self.assertIn("from a national provider or a local one.", gulf)
+        pf = html_lib.unescape(read("portfolio.html"))
+        self.assertIn("S&P Global Market Intelligence Kagan's US industry estimate for Q3 2025", pf)
+        self.assertIn("illustrative margins", pf)
 
     def test_employer_not_named_on_any_page(self):
         for rel in PAGES + ["blog/feed.xml", "sitemap.xml"]:
@@ -117,15 +137,20 @@ class Disclosure(unittest.TestCase):
             self.assertIn(s, privacy)
         self.assertNotIn("not shared", read("index.html"))
 
-    def test_firm_only_in_contact(self):
+    def test_no_consulting_on_the_personal_site(self):
+        """T3 (round 3): no consulting email or practice row, no "consulting" in the contact section."""
         html = read("index.html")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
-        self.assertNotIn("thresholddatasciences.com", ld.split('"sameAs"')[1].split("]")[0])
-        footer = html[html.rindex("<footer"):]
-        self.assertNotIn("thresholddatasciences.com", footer)
-        self.assertEqual(html.count('href="https://thresholddatasciences.com"'), 1)
+        self.assertNotRegex(html, r"(?i)consult")
+        self.assertNotIn("thresholddatasciences.com", html)
+        self.assertIn('<div class="contact-label">Students and teaching</div>', html)
+        self.assertIn("Research collaboration, speaking or teaching — reach out.", html)
         for rel in PAGES[1:]:
             self.assertNotIn('href="https://thresholddatasciences.com"', read(rel)[read(rel).rindex("<footer"):], rel)
+
+    def test_no_profile_level_github_link(self):
+        """Tim, 15 Dec 2026: project repositories may be linked; the profile is not."""
+        for rel in PAGES + ["404.html", "thanks.html", "threshold/index.html"]:
+            self.assertNotRegex(read(rel), r'github\.com/ts2427/?"', rel)
 
     def test_form_topics(self):
         html = read("index.html")
@@ -219,9 +244,16 @@ class Essays(unittest.TestCase):
         self.assertIn("Federal Register, 64, 60126.", e911)
         self.assertNotRegex(e911, r"href=\"https?://(www|transition)\.fcc\.gov")
         cover = " ".join(read("blog/cover-yourself-8-ks.html").split())
-        self.assertIn("Some practitioners had a name for it", cover)
-        self.assertNotIn("SEC officials had a name", cover)
-        self.assertIn("gerding-cybersecurity-incidents-05212024", cover)
+        # round 3, Step 4: only what the SEC statement and Form 8-K support
+        for gone in ("had a name for it", "The evidence suggests otherwise", "second-guessed",
+                     "strategic disclosure behavior", "Filings changed after the guidance", "to correct the behavior"):
+            self.assertNotIn(gone, cover)
+        self.assertIn("four business days to file a Form 8-K under Item 1.05, counted from the day they determine "
+                      "that an incident is material", cover)
+        self.assertIn("a staff statement from the SEC's Division of Corporation Finance", html_lib.unescape(cover))
+        self.assertIn("such as Item 8.01", cover)
+        self.assertIn("www.sec.gov/newsroom/whats-new/gerding-cybersecurity-incidents-05212024", cover)
+        self.assertIn("www.sec.gov/files/form8-k.pdf", cover)
         self.assertIn("An essay series", read("blog/index.html"))
 
 
@@ -257,8 +289,34 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn("University of South Alabama", re.search(r'<meta name="description" content="([^"]*)"', home).group(1))
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1)
         self.assertIn('"@id": "https://timothydspivey.com/#person"', ld)
-        self.assertIn("https://github.com/ts2427", ld)
+        self.assertNotIn('"https://github.com/ts2427"', ld)
         self.assertNotIn("ssrn.com", ld)
+
+    def test_home_round3(self):
+        """Round 3, Step 7: job market paper line, no stat strip, teaching wording, JSON-LD, CV in the sitemap."""
+        import json
+        home = read("index.html")
+        self.assertIn('<p class="hero-jmp">Job market paper: <a href="#essay-1"><em>Records Are Not Events</em></a></p>', home)
+        self.assertNotIn("about-stat-row", home.split("</style>")[-1])
+        self.assertIn("Prepared to teach (graduate coursework through the MBA):", home)
+        self.assertIn("He teaches face-to-face, live online and asynchronous online", home)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1).replace("<\\/", "</"))
+        graph = {g["@type"]: g for g in ld["@graph"]}
+        self.assertEqual(graph["WebSite"]["@id"], "https://timothydspivey.com/#website")
+        person = graph["ProfilePage"]["mainEntity"]
+        self.assertIn("Tim Spivey", person["alternateName"])
+        self.assertEqual(person["affiliation"]["url"], "https://www.southalabama.edu/")
+        desc = re.search(r'<meta name="description" content="([^"]*)"', home).group(1)
+        self.assertIn("data breach disclosure", desc)
+        self.assertIn("<loc>https://timothydspivey.com/timothy-spivey-cv.pdf</loc>", read("sitemap.xml"))
+
+    def test_decorative_arrows_hidden(self):
+        for rel in PAGES + ["404.html", "thanks.html"]:
+            if rel.startswith("retention-playbook"):
+                continue
+            html = read(rel)
+            bare = re.sub(r'<span aria-hidden="true">&[lru]arr;</span>', "", html)
+            self.assertNotRegex(bare, r"&[lru]arr;|[←→↑]", rel)
 
     def test_titles_and_descriptions_fit(self):
         """Review of 15 Dec 2026: descriptions 160 characters or fewer; the home title about 60."""
@@ -277,8 +335,18 @@ class SearchAndSharing(unittest.TestCase):
         self.assertIn(f'<p class="hero-statement">{statement}</p>', home)
         about = home[home.index('<section id="about">'):home.index('<section id="dissertation">')]
         first = re.search(r"<p>(.*?)</p>", about).group(1)
-        self.assertIn("His dissertation rebuilds breach-disclosure data at the event level and asks what changes "
-                      "when it is measured correctly.", first)
+        self.assertIn("His dissertation rebuilds breach-disclosure data and asks what changes when it is measured "
+                      "at the event level.", first)
+        # T1 (round 3): abstract wording and the dated note
+        text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", home)).split())
+        self.assertIn("Abstracts as of December 2026; results may change before the January 2027 defense.", text)
+        self.assertIn("Neither regulatory status, breach history, nor health-data exposure is associated", text)
+        self.assertIn("As the standard measure codes it, disclosure timing shows no association either", text)
+        self.assertIn("none of the industry-code conventions tested reproduces", text)
+        self.assertIn("registry-based treatment", text)
+        self.assertIn("precise enough to exclude large effects", text)
+        self.assertNotIn("rules out large effects", text)
+        self.assertIn("customer proprietary network information (47 CFR § 64.2011)", text)
         self.assertNotIn("He studies how the public data", about, "the About section no longer repeats the hero")
         self.assertIn("Breach disclosure is the core: the dissertation asks whether the public data", about)
         self.assertIn("That experience shapes which questions he asks.", about)
@@ -356,6 +424,33 @@ class SearchAndSharing(unittest.TestCase):
     def test_no_hotlinked_wikimedia_images(self):
         for rel in PAGES + ["404.html", "thanks.html", "threshold/index.html"]:
             self.assertNotRegex(read(rel), r'(?i)(src|srcset|content)="[^"]*(wikipedia|wikimedia)\.org', rel)
+
+    def test_analytics_only_after_consent(self):
+        """T4 (round 3): Consent Mode default denied; gtag.js and `config` only after "Accept analytics"."""
+        for rel in PAGES + ["404.html", "thanks.html"]:
+            html = read(rel)
+            head = html[:html.index("</head>")]
+            self.assertIn("gtag('consent', 'default', {analytics_storage: 'denied'", head, rel)
+            self.assertNotIn("googletagmanager.com/gtag/js", head, f"{rel}: nothing loads before consent")
+            self.assertNotIn("gtag('config'", head, rel)
+            self.assertEqual(html.count("gtag('config'"), 1, rel)
+            load = re.search(r"function load\(\) \{(.*?)\n  \}", html, re.S).group(1)
+            self.assertIn("gtag('config'", load, f"{rel}: config only inside load()")
+            self.assertIn("googletagmanager.com/gtag/js", load, rel)
+            self.assertIn('<div id="consent" class="consent" role="region" aria-label="Analytics consent" hidden>', html, rel)
+            self.assertIn('data-consent="granted">Accept analytics</button>', html, rel)
+            self.assertIn('data-consent="denied">Decline</button>', html, rel)
+            self.assertIn('data-consent-open>Cookie settings</button>', html, rel)
+            self.assertIn("try { return localStorage.getItem(KEY); } catch (e)", html, rel)
+            self.assertIn("Data and code carry their own licences where noted.", html, rel)
+        privacy = " ".join(read("privacy.html").split())
+        self.assertIn("Google Analytics runs only if you accept it.", privacy)
+        self.assertIn("The site is hosted on GitHub Pages; GitHub records visitors' IP addresses for security", html_lib.unescape(privacy))
+        self.assertIn("github-general-privacy-statement", privacy)
+        pf = html_lib.unescape(read("portfolio.html"))
+        self.assertIn("OpenML dataset 45580, churn-uplift-mlg, version 1", pf)
+        self.assertIn("CC BY-NC-ND 4.0", pf)
+        self.assertIn('<a href="https://sabr.org/lahman-database/">Data: Lahman Baseball Database (SABR), CC BY-SA 3.0</a>', pf)
 
     def test_playbook_scholar_meta(self):
         pb = read("retention-playbook.html")

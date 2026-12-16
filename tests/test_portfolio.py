@@ -105,6 +105,10 @@ class ExpectedValues(unittest.TestCase):
         self.assertIn({"label": "Data (DOI)", "href": "https://doi.org/10.5281/zenodo.24477809"}, c["links"])
         self.assertIn("Shares sum to 100.4% because some sites are reported under more than one cause", c["causes_note"])
         self.assertIn("pooled across storms", c["zones_note"])
+        self.assertIn("Disaster Information Reporting System (DIRS)", c["shows"])
+        self.assertIn("recovery-time summary", c["shows"])
+        self.assertNotIn("survival analysis", c["shows"].lower())
+        self.assertIn("version 4.0.1. Data CC BY 4.0; code MIT. https://doi.org/10.5281/zenodo.24477809", c["cite"])
         self.assertIn("(64 kt+), 22 storms", c["zones_note"])
         self.assertIn("(under 34 kt), the 18 storms with such counties", c["zones_note"])
 
@@ -122,15 +126,18 @@ class ExpectedValues(unittest.TestCase):
             for key in ("forecast", "observed"):
                 self.assertEqual(s[key], round(s[key], 1), "gains are points to 1 decimal")
         self.assertEqual(c["result"], "Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, "
-                                      "tied 1 and lost 5; none of the three conditions held. With actual winds in "
-                                      "place of the forecast, it won 12, tied 1 and lost 0.")
+                                      "tied 1 and lost 5; none of the three conditions held. Median gain 4.3 points, "
+                                      "against a 5-point bar; 90% interval for the mean gain \u22128.1 to 13.8 points "
+                                      "(resampling whole storms, 5,000 draws, percentile interval). Exploratory: with "
+                                      "actual winds in place of the forecast, it won 12, tied 1 and lost 0.")
+        self.assertIn("commit 312cab0", c["plan_record"])
         self.assertIn("at least 10 wins of 13 storms (ties count as losses)", c["rule"])
         self.assertIn("ranks counties by expected outages", c["rule"])
         self.assertNotIn("track error", json.dumps(c))
         # Milton's forecast and observed gains are equal in scores_by_storm.csv (checked 15 Dec 2026), not a copy error
         milton = next(s for s in c["storms"] if s["name"] == "Milton")
         self.assertEqual((milton["forecast"], milton["observed"]), (16.9, 16.9))
-        self.assertEqual(c["storms"][-1]["name"], "Isaias", "in order of arrival: Isaias is the 2026 storm")
+        self.assertEqual(c["storms"][-1]["name"], "Isaias (2026)", "in order of arrival: Isaias is the 2026 storm")
 
     def test_medicaid(self):
         c = self.cards["medicaid"]
@@ -142,6 +149,11 @@ class ExpectedValues(unittest.TestCase):
                                         "points), averaged over the expansion year and the five years after.")
         self.assertEqual(c["takeaway"].count("7.2"), 1, "the figure once")
         self.assertIn("already falling relative to the comparison states", c["design"])
+        self.assertIn("Callaway\u2013Sant'Anna estimator", c["design"])
+        self.assertIn("clustered by state", c["design"])
+        self.assertIn("without them the estimate is \u22127.2 points (95% interval \u221210.3 to \u22124.1", c["design"])
+        self.assertIn("Year +5 rests on the 2014 states only.", c["design"])
+        self.assertNotIn("leaves the result unchanged", c["design"])
         self.assertTrue(all(p["estimate"] < 0 for p in c["points"] if p["t"] >= 0), "chart and takeaway agree in sign")
         self.assertIn("low-income adults", c["question"])
         self.assertIn("parallel", c["design"])
@@ -186,6 +198,9 @@ class ExpectedValues(unittest.TestCase):
                   "includes zero", "inconclusive", "2,557 customers per group", "9,720 over three months"):
             self.assertIn(s, text)
         self.assertEqual(c["value_label"], "Lifetime value of a kept customer (rounded)")
+        for s in ("over the two months after the campaign", "a chosen target (not an estimate) of 0.25 points",
+                  "\u03b1 0.045", "tag plan-v2, commit 1f27d89"):
+            self.assertIn(s, text)
         self.assertEqual(c["links"], [], "R1: the archive is promoted nowhere")
         blob = json.dumps(c, ensure_ascii=False) + PAGE.read_text(encoding="utf-8")
         self.assertNotRegex(blob, r"(?i)so what|charter|comcast|optimum|cable one|frontier|verizon")
@@ -240,6 +255,20 @@ class PageAndFile(unittest.TestCase):
                 if "path" in s:
                     self.assertRegex(s["sha256"], r"^[0-9a-f]{64}$")
                     self.assertFalse(re.match(r"^[A-Za-z]:|^/", s["path"]), "paths stay inside their repository")
+
+    def test_charts_read_out(self):
+        """Round 3, Step 8: the BTNGD rows are a captioned list and the MLB values are read out (no role=img)."""
+        page = PAGE.read_text(encoding="utf-8")
+        for cid in ("btngd", "mlb"):
+            card = page[page.index(f'id="pf-{cid}"'):]
+            card = card[:card.index("</article>")]
+            self.assertNotIn('role="img"', card, cid)
+        btngd = page[page.index('id="pf-btngd"'):]
+        for view in ("forecast", "observed"):
+            self.assertIn(f'<ul class="pf-diverge" aria-labelledby="pf-btngd-{view}">', btngd)
+            self.assertRegex(btngd, rf'<p class="pf-small pf-caption" id="pf-btngd-{view}">Gain by storm with [^<]*wins')
+        self.assertIn("Bars right of the centre line (+): the rule did better; left (\u2212): worse.", page)
+        self.assertIn("scroll-padding-top: 80px", page)
 
     def test_size(self):
         self.assertLess(DATA.stat().st_size, 30 * 1024)

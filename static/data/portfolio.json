@@ -22,13 +22,13 @@
    "source": [
     {
      "repository": "Website",
-     "ref": "6f45f21",
+     "ref": "6303296",
      "path": "content/papers.yaml",
-     "sha256": "cbd2b94d7371d799e7e116a081b856becd44eec61af43aba187e9fdcc2410ebf",
-     "committed": true
+     "sha256": "768d0187a8365951b26294513fd59aba337efc6a39d9337cfa9d8e2046e1bfeb",
+     "committed": false
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "wtngd",
@@ -91,7 +91,9 @@
    ],
    "zones_note": "Peak share of cell sites out, pooled across storms (all sites out over all sites served): counties inside hurricane-force winds (64 kt+), 22 storms, vs. outside tropical-storm-force winds (under 34 kt), the 18 storms with such counties.",
    "takeaway": "Towers mostly stand; they go quiet when they lose power or their network link. Across 20 of the 22 storms, the median time for half of a storm's peak outages to clear was 2 days (Nate and Nicole had no report after their peak, so no recovery could be observed).",
-   "shows": "Building a checked, versioned dataset from 178 FCC reports; survival analysis.",
+   "shows": "Building a checked, versioned dataset from 178 FCC reports: carrier-reported FCC Disaster Information Reporting System (DIRS) data, county level; recovery-time summary.",
+   "timing_note": "Recovery times are read at FCC report dates, so each true time lies between two reports.",
+   "cite": "Cite as: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code), version 4.0.1. Data CC BY 4.0; code MIT. https://doi.org/10.5281/zenodo.24477809 (concept DOI, all versions).",
    "links": [
     {
      "label": "Full report",
@@ -120,23 +122,32 @@
      "path": "data/analysis/storms.csv",
      "sha256": "5a4a146957caeabc8234166addb140c033a59f37a1ab5fd0daa7bcc8321b200b",
      "committed": true
+    },
+    {
+     "repository": "when-the-network-goes-dark-data",
+     "ref": "v4.0.1 (17e698b)",
+     "path": "CITATION.cff",
+     "sha256": "6444137724bc6b6d5112daba1c779315ed500d4a49812d3e6970ea6479f5d939",
+     "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "fiber",
    "eyebrow": "Working paper · 2026",
    "title": "Competition Without Discipline?",
-   "question": "Does fiber entry push cable incumbents to improve service? Pre-registered staggered difference-in-differences on FCC complaint and broadband data.",
+   "question": "Does fiber entry push cable incumbents to improve service? Staggered difference-in-differences on FCC complaint and broadband data.",
+   "plan_record": "Analysis plan locked 27 October 2026 (commit 790bece, tag pre-analysis-plan-v1), before any treatment effect was estimated; available on request.",
    "note": "Status: in progress (December 2026).",
+   "sample_note": "Disclosure: the author works for a US cable operator. The analysis uses only public FCC, Census and HUD data.",
    "links": [],
    "source": [
     {
      "note": "Text only; no results are shown."
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "btngd",
@@ -240,7 +251,7 @@
      "observed_display": "+16.9"
     },
     {
-     "name": "Isaias",
+     "name": "Isaias (2026)",
      "forecast": 16.9,
      "observed": 18.4,
      "forecast_display": "+16.9",
@@ -253,8 +264,9 @@
     "observed": "Gain by storm with actual winds: 12 wins, 1 tie"
    },
    "rule": "The rule ranks counties by expected outages: the share of cell sites out in earlier storms in the wind zone the forecast puts the county in, times its number of cell sites. Pass test, set before scoring: a median gain of at least 5 points, at least 10 wins of 13 storms (ties count as losses), and a 90% interval for the mean gain above zero.",
-   "axis_note": "Bars show how much more of a storm's outages its top 10% of counties caught under the rule than under a ranking by number of cell sites did, in percentage points. Blue: the rule did better; gold: worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).",
-   "result": "Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, tied 1 and lost 5; none of the three conditions held. With actual winds in place of the forecast, it won 12, tied 1 and lost 0.",
+   "axis_note": "Bars show how much more of a storm's outages its top 10% of counties caught under the rule than under a ranking by number of cell sites did, in percentage points. Bars right of the centre line (+): the rule did better; left (−): worse. Storms in order of arrival, Michael (2018) to Isaias (2026). Of the 22 storms, 16 are eligible (30 or more counties and at least 4 earlier storms); scored: 13 of the 16, those with a National Hurricane Center advisory 48 hours before arrival (Barry, Nicole, Debby had none).",
+   "result": "Failed the pass/fail test set before scoring (it needed 10 of 13); it won 7, tied 1 and lost 5; none of the three conditions held. Median gain 4.3 points, against a 5-point bar; 90% interval for the mean gain −8.1 to 13.8 points (resampling whole storms, 5,000 draws, percentile interval). Exploratory: with actual winds in place of the forecast, it won 12, tied 1 and lost 0.",
+   "plan_record": "Analysis plan approved and tagged plan-v1 on 9 December 2026 (commit 312cab0), before any forecast was scored on 10 December; not registered publicly; available on request.",
    "verdict": "NO-GO",
    "verdict_plain": "the rule failed the pass/fail test set before scoring",
    "shows": "Pass/fail rule set in advance, leakage tests, reporting a negative result.",
@@ -297,7 +309,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "medicaid",
@@ -415,7 +427,7 @@
    "chart_note": "Change in the uninsured rate among low-income adults (19–64, under 138% of the poverty line), expansion states compared with comparison states, in percentage points (pp), by year relative to expansion, with 95% intervals. Below zero: fewer uninsured. Select a year for its estimate.",
    "takeaway_label": "Takeaway",
    "takeaway": "Uninsured rates among low-income adults fell by 7.2 percentage points more in expansion states than in comparison states (95% interval 4.6 to 9.7 points), averaged over the expansion year and the five years after.",
-   "design": "Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall. In the states that expanded in 2015, though, the uninsured rate was already falling relative to the comparison states before expansion; dropping them leaves the result unchanged.",
+   "design": "Callaway–Sant'Anna estimator (R package did), doubly robust, weighted by each state's low-income adult population, with a multiplier bootstrap clustered by state. Comparison group: states that had not yet expanded, or never did, over the same years. The estimate assumes uninsured rates in the two groups would otherwise have moved in parallel; the years before expansion are consistent with that overall. In the states that expanded in 2015, though, the uninsured rate was already falling relative to the comparison states before expansion; without them the estimate is −7.2 points (95% interval −10.3 to −4.1; a check added after seeing the results). Year +5 rests on the 2014 states only.",
    "data_note": "Data: U.S. Census Bureau, American Community Survey 1-year microdata, 2009–2019; expansion dates from KFF.",
    "shows": "Difference-in-differences with staggered adoption.",
    "links": [
@@ -440,7 +452,7 @@
      "committed": true
     }
    ],
-   "built_at": "2026-12-15T23:58:06Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "retention",
@@ -448,8 +460,8 @@
    "title": "Testing a retention campaign before scaling it",
    "question": "How do you test a retention campaign before rolling it out to every customer?",
    "findings": [
-    "The analysis plan was pre-registered on 4 December 2026. In public data from one telecom retention campaign, the campaign’s estimated effect on churn was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
-    "How large a holdout would need to be: to see a 0.25-point change in a 1.25% monthly churn rate with 80% power takes about 2,557 customers per group over a year, or 9,720 over three months."
+    "The analysis plan was pre-registered on 4 December 2026 (tag plan-v2, commit 1f27d89). In public data from one telecom retention campaign, the campaign’s estimated effect on churn over the two months after the campaign was −0.25 percentage points (95% interval −1.67 to 1.12). The interval includes zero, so the result is inconclusive.",
+    "How large a holdout would need to be: to see a chosen target (not an estimate) of 0.25 points off a 1.25% monthly churn rate (S&P Global Market Intelligence Kagan's US industry estimate for Q3 2025), held in every month of the test, with 80% power at α 0.045 takes about 2,557 customers per group over a year, or 9,720 over three months."
    ],
    "margins": [
     {
@@ -547,6 +559,7 @@
     "display": "$1,660"
    },
    "note": "Steady-churn scenario: customer lifetime value if the monthly churn rate stays constant, at a 10% annual discount, using the playbook's formula. The playbook's headline value of a save, from its cohort model at a $50 margin, is $1,660. Exploratory; the full analysis adds save rates, contact costs and backfire.",
+   "data_note": "Campaign data: OpenML dataset 45580, churn-uplift-mlg, version 1 (Verhelst et al. 2025, doi:10.1007/978-3-031-74640-6_21), CC BY-NC-ND 4.0; aggregates only, non-commercial research use.",
    "shows": "A pre-registered analysis plan, effects reported with their intervals, holdout sizing, lifetime value.",
    "links": [],
    "script": {
@@ -570,7 +583,7 @@
      "read_from": "HEAD"
     }
    ],
-   "built_at": "2026-12-15T23:58:05Z"
+   "built_at": "2026-12-16T01:10:56Z"
   },
   {
    "id": "mlb",
@@ -614,7 +627,11 @@
    "aria": "Of 54 league-seasons: playoff field changes in 5, byes move in 13, seeds change in 34",
    "takeaway": "With the two rules together, the playoff field changes in 5 of the 54 league-seasons; seeding changes far more often, in 34.",
    "takeaway_label": "So far",
-   "shows": "Policy simulation on historical data (Lahman database).",
+   "shows": "Policy simulation on historical data.",
+   "data_link": {
+    "label": "Data: Lahman Baseball Database (SABR), CC BY-SA 3.0",
+    "href": "https://sabr.org/lahman-database/"
+   },
    "links": [],
    "source": [
     {
@@ -622,7 +639,7 @@
      "constants": true
     }
    ],
-   "built_at": "2026-12-15T23:58:07Z"
+   "built_at": "2026-12-16T01:10:57Z"
   }
  ]
 }
