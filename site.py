@@ -989,6 +989,14 @@ organizations without it.</p>
             {"name": ("Strathern, M. (1997). \u2018Improving ratings\u2019: Audit in the British University system. "
                       "European Review, 5(3), 305\u2013321."),
              "url": "https://doi.org/10.1002/(SICI)1234-981X(199707)5:3<305::AID-EURO184>3.0.CO;2-4"},
+            # Confirmed in Harvard Library's catalogue record of the volume (via Open Library; OCLC 5848665).
+            {"name": ("Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. In Papers in "
+                      "Monetary Economics (Vol. 1). Reserve Bank of Australia."),
+             "url": "https://openlibrary.org/books/OL50478173M"},
+            # Confirmed in ERIC (ED303512), which gives the Evaluation Center at Western Michigan University.
+            {"name": ("Campbell, D. T. (1976). Assessing the impact of planned social change (Occasional Paper "
+                      "Series No. 8). Evaluation Center, Western Michigan University. ERIC ED303512."),
+             "url": "https://eric.ed.gov/?id=ED303512"},
         ],
         # Meta description (160 characters or fewer); the summary stays the teaser.
         "description": "Goodhart's and Campbell's Laws warned fifty years ago: a metric changes what an organization reports, not what it is. We built the dashboards anyway.",
@@ -1045,6 +1053,15 @@ and a red reality.</p>
     {
         "slug": "say-something-vs-build-something",
         "sources": [
+            # Both confirmed through the Federal Register API (federalregister.gov/api/v1), 15 Dec 2026.
+            {"name": ("Federal Communications Commission. (1996, August 2). Compatibility of Wireless Services With "
+                      "Enhanced 911 (Report and Order, CC Docket No. 94-102, FCC 96-264). Federal Register, 61, 40348."),
+             "url": "https://www.federalregister.gov/documents/1996/08/02/96-19662/compatibility-of-wireless-services-with-enhanced-911"},
+            {"name": ("Federal Communications Commission. (1999, November 4). Wireless Radio Services; Compatibility "
+                      "With Enhanced 911 Emergency Calling Systems (CC Docket No. 94-102, FCC 99-245). Federal "
+                      "Register, 64, 60126."),
+             "url": ("https://www.federalregister.gov/documents/1999/11/04/99-28483/"
+                     "wireless-radio-services-compatibility-with-enhanced-911-emergency-calling-systems")},
             {"name": ("Coates, J. C., & Srinivasan, S. (2014). SOX after ten years: A multidisciplinary review. "
                       "Accounting Horizons, 28(3), 627\u2013671."),
              "url": "https://doi.org/10.2308/acch-50759"},
