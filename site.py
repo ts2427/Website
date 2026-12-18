@@ -1568,7 +1568,6 @@ def render(building=False):
         research_statement_pdf=existing_file(RESEARCH_STATEMENT_PDF),
         job_market=clean(JOB_MARKET),
         # The featured essay, by the part of its title before the colon (no PDF while the link stays empty).
-        jmp=next(({"number": e["number"], "short_title": e["title"].split(":")[0]} for e in ESSAYS if e["featured"]), None),
         education=EDUCATION,
         references=REFERENCES,
         last_updated=date.today().strftime("%B %Y"),
@@ -2120,8 +2119,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       color: var(--accent-lit); border: 1px solid rgba(226,200,75,.45);
       padding: .4rem 1rem; border-radius: 999px;
     }
-    .hero-jmp { margin: -1rem 0 1.75rem; font-size: .95rem; color: rgba(255,255,255,.82); }
-    .hero-jmp a { color: var(--accent-lit); text-decoration: underline; text-underline-offset: 2px; }
     .hero-statement {
       font-size: 1.12rem; line-height: 1.6; color: rgba(255,255,255,.88);
       max-width: 620px; margin: 0 auto 2.25rem;
@@ -2187,11 +2184,11 @@ TEMPLATE = r"""<!DOCTYPE html>
     .about-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: .25rem; }
     .about-role { font-size: .85rem; color: var(--accent-text); font-weight: 600; margin-bottom: .2rem; }
     .about-school { font-size: .82rem; color: var(--muted); }
-    .about-second-role { font-size: .78rem; color: var(--muted); font-style: italic; margin: .3rem 0 .75rem; padding-top: .3rem; border-top: 1px solid var(--border); }
+    .about-second-role { font-size: .78rem; color: var(--muted); font-style: italic; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--border); }
     /* School logos: official files, resized only. No filter, opacity or recolouring; the card behind them is white. */
     .school-logos {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-      gap: 1.25rem; margin: 1rem 0 .25rem;
+      gap: 1.25rem; margin: 1.5rem 0;
     }
     .school-logo-link { display: block; max-width: 46%; }
     .school-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
@@ -2433,7 +2430,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     {% endif %}
     {% if site.research_statement %}<p class="hero-statement">{{ site.research_statement }}</p>{% endif %}
     {% if job_market %}<p class="hero-market">{{ job_market }}</p>{% endif %}
-    {% if jmp %}<p class="hero-jmp">Job market paper: <a href="#essay-{{ jmp.number }}"><em>{{ jmp.short_title }}</em></a></p>{% endif %}
     <div class="hero-ctas">
       <a href="{{ site.cv_url }}" class="btn btn-primary">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>

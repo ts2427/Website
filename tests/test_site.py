@@ -293,10 +293,10 @@ class SearchAndSharing(unittest.TestCase):
         self.assertNotIn("ssrn.com", ld)
 
     def test_home_round3(self):
-        """Round 3, Step 7: job market paper line, no stat strip, teaching wording, JSON-LD, CV in the sitemap."""
+        """Round 3, Step 7 (hero job market paper line removed 2026-12-18): no stat strip, teaching wording, JSON-LD, CV in the sitemap."""
         import json
         home = read("index.html")
-        self.assertIn('<p class="hero-jmp">Job market paper: <a href="#essay-1"><em>Records Are Not Events</em></a></p>', home)
+        self.assertNotIn('hero-jmp', home)
         self.assertNotIn("about-stat-row", home.split("</style>")[-1])
         self.assertIn("Prepared to teach (graduate coursework through the MBA):", home)
         self.assertIn("He teaches face-to-face, live online and asynchronous online", home)
